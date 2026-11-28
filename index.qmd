@@ -1,0 +1,12 @@
+## Preface {.unnumbered}
+
+
+## License {.unnumbered}
+
+Text and original images are licensed under
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). 
+You may share it with credit and a link back, and not for money. No edited versions.
+Code examples are under the [MIT license](LICENSE-CODE)
+and can be used in any project, including commercial ones.
+Game screenshots, third-party images and quoted engine code belong to their owners
+and are credited in their captions.

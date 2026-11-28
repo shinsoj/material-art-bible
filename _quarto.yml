@@ -1,0 +1,37 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Material Art Bible"
+  subtitle: "Material art in Unreal Engine"
+  author: "Irina (Shinsoj) Katnikova"
+  date: "29 November 2026"
+  navbar: 
+    title: ""
+    search: true
+  page-footer: "© 2026 Irina Katnikova · License: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) · Made with [Quarto](https://quarto.org/docs/books)"
+  chapters:
+    - index.qmd
+    - part: "Part 1: Foundations"
+      chapters:
+        - chapters\basics.qmd
+        - chapters\base-color.qmd
+    - part: "Part 2: The PBR Channels"
+      chapters:
+        - chapters\specular.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      dark: [darkly, custom.scss]
+      light: [flatly, custom.scss]
+    number-sections: true
+    code-copy: true
+    code-annotations: hover
+    html-math-method: katex
+    lightbox: true
+
