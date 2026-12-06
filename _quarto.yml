@@ -15,16 +15,22 @@ book:
   page-footer: "© 2026 Irina Katnikova · License: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) · Made with [Quarto](https://quarto.org/docs/books)"
   chapters:
     - index.qmd
-    - part: "Part 1: Foundations"
+    - part: "Part I: Foundations"
       chapters:
         - chapters/basics.qmd
 
-    - part: "Part 2: The PBR Channels"
+    - part: "Part II: The PBR channels"
       chapters:
         - chapters/base-color.qmd
         - chapters/specular.qmd
         - chapters/metallic.qmd
+    - part: "Part III: The Unreal material toolkit"
+    - part: "Part IV: Surface types"
+    - part: "Part V: Characters"
+    - part: "Part VI: Substrate"
+      chapters:
         - chapters/substrate.qmd
+    - part: "Part VII: Production"
     - references.qmd
   appendices:
     - appendices/changelog.qmd
