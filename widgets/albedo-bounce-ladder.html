@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albedo and bounced light in Lumen</title>
+<link rel="stylesheet" href="widget-theme.css">
+<style>*{box-sizing:border-box}
+body{background:transparent;color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding:4px 2px 8px}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+p{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:640px){.grid3{grid-template-columns:1fr}}
+.h{display:block;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.box{min-width:0;display:flex;flex-direction:column;gap:8px}
+.val{font:500 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.sw{height:28px;border-radius:6px;border:1px solid var(--line)}
+input[type=range]{accent-color:var(--accent);width:100%;margin:0}
+button{font:500 13px var(--f-body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.readout div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.readout b{display:block;font:500 11px var(--f-mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.readout span{font:500 18px var(--f-mono);font-variant-numeric:tabular-nums}
+.readout small{display:block;font:400 11px var(--f-mono);color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+svg .gl{stroke:var(--grid);stroke-width:1} svg .ax{stroke:var(--muted);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:12px;border-radius:2px;flex:none}
+.note{font-size:12.5px;color:var(--muted);max-width:90ch}
+</style></head>
+<body>
+<main>
+  <div class="row" id="pre"></div>
+  <div class="grid3">
+    <div class="box">
+      <span class="h">Albedo (sRGB gray, non-metal)</span>
+      <div class="sw" id="swA"></div>
+      <input id="slA" type="range" min="1" max="250" step="1" value="60" aria-label="Albedo as sRGB gray value">
+      <div class="val" id="vA"></div>
+    </div>
+    <div class="box">
+      <span class="h">Material Specular (default 0.5)</span>
+      <input id="slS" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Material Specular input">
+      <div class="val" id="vS"></div>
+    </div>
+    <div class="box">
+      <span class="h">Diffuse Color Boost (default 1, off)</span>
+      <input id="slB" type="range" min="1" max="4" step="0.1" value="1" aria-label="Lumen Diffuse Color Boost post process setting">
+      <div class="val" id="vB"></div>
+    </div>
+  </div>
+  <svg id="svg" viewBox="0 0 560 300" role="img" aria-label="Light left after each bounce: ideal Lambert, Lumen Software and Hardware Ray Tracing with Surface Cache, and Hardware Ray Tracing with Hit Lighting"></svg>
+  <div class="legend">
+    <span><i style="background:transparent;border:1.5px solid var(--muted)"></i>Ideal Lambert, albedo ^ n</span>
+    <span><i style="background:var(--accent)"></i>Lumen Software RT, and Hardware RT with Surface Cache (identical)</span>
+    <span><i style="background:var(--high)"></i>Lumen Hardware RT with Hit Lighting</span>
+  </div>
+  <div class="readout" id="readout"></div>
+  <p class="note" id="note"></p>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const toLin=s=>{s/=255;return s<=0.04045?s/12.92:Math.pow((s+0.055)/1.055,2.4)};
+let sA=60,spec=0.5,boost=1;
+/* Epic measured brightness, see the albedo chapter. */
+const PRE=[['Charcoal 0.02',.02],['Worn asphalt 0.08',.08],['Bare soil 0.13',.13],['Green grass 0.21',.21],['Desert sand 0.36',.36],['Fresh concrete 0.51',.51],['Fresh snow 0.81',.81]];
+const toS=l=>Math.round(255*(l<=0.0031308?12.92*l:1.055*Math.pow(l,1/2.4)-0.055));
+PRE.forEach(([n,l])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.title='Set the albedo';b.onclick=()=>{sA=clamp(toS(l),1,250);$('slA').value=sA;render()};$('pre').appendChild(b)});
+$('slA').oninput=e=>{sA=+e.target.value;render()};
+$('slS').oninput=e=>{spec=+e.target.value;render()};
+$('slB').oninput=e=>{boost=+e.target.value;render()};
+const pct=x=>x>=.1?(x*100).toFixed(0)+'%':(x>=.001?(x*100).toFixed(1)+'%':(x*100).toFixed(2)+'%');
+const f3=x=>x.toFixed(3);
+/* LumenDiffuseColorBoost.ush: shader value is 1 / boost; a gray value goes to min(a ^ (1/boost), 0.99) when boost > 1 */
+const applyBoost=a=>boost>1?Math.min(Math.pow(a,1/boost),0.99):a;
+function bounces1(f){let n=1;while(f(n)>=.01&&n<999)n++;return n}
+function render(){
+  const a=toLin(sA),F0=0.08*spec;
+  /* LumenCardBasePass.ush 115-117: DiffuseColor += 0.45 * SpecularColor, stored in the card albedo; decoded and boosted in CombineFinalLighting */
+  const aC=applyBoost(a+0.45*F0);
+  /* Hit Lighting (LumenHardwareRayTracingCommon.ush 854, 867, 947-950): the hit's own material colour is boosted first, then 0.45 * F0 is added */
+  const rhoHL=applyBoost(a)+0.45*F0;
+  const dHL=applyBoost(a);
+  const ideal=n=>Math.pow(a,n);
+  const sw=n=>Math.pow(aC,n);
+  const hl=n=>n===1?dHL:rhoHL*Math.pow(aC,n-1);
+  $('vA').textContent=`sRGB ${sA} = linear ${f3(a)}`;
+  $('vS').textContent=`Specular ${spec.toFixed(2)}, F0 ${F0.toFixed(3)}`;
+  $('vB').textContent=boost>1?`boost ${boost.toFixed(1)}, shader value ${(1/boost).toFixed(2)}`:'off';
+  $('swA').style.background=`rgb(${sA},${sA},${sA})`;
+  const W=560,H=300,L=52,R=10,T=14,Bm=40,N=8,pw=(W-L-R)/N;
+  const Y=v=>T+(1-v)*(H-T-Bm);
+  let s='';
+  [0,.25,.5,.75,1].forEach(v=>s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`);
+  s+=`<line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${H-Bm}"/><line class="ax" x1="${L}" x2="${W-R}" y1="${H-Bm}" y2="${H-Bm}"/>`;
+  const bw=pw*.26,gap=2;
+  for(let n=1;n<=N;n++){
+    const x0=L+(n-1)*pw+pw*.09;
+    const vi=ideal(n),vs=sw(n),vh=hl(n);
+    const bar=(x,v,attrs)=>`<rect x="${x}" y="${Y(v)}" width="${bw}" height="${Math.max(0,H-Bm-Y(v))}" ${attrs}/>`;
+    s+=bar(x0,vi,'fill="none" stroke="var(--muted)" stroke-width="1.5"');
+    s+=bar(x0+bw+gap,vs,'fill="var(--accent)"');
+    s+=bar(x0+2*(bw+gap),vh,'fill="var(--high)"');
+    s+=`<text x="${L+(n-.5)*pw}" y="${H-Bm+16}" text-anchor="middle">${n}</text>`;
+    if(vs>=.03)s+=`<text x="${x0+bw*1.5+gap}" y="${Y(vs)-4}" text-anchor="middle" style="fill:var(--fg)">${pct(vs)}</text>`;
+  }
+  s+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">bounce number (1 = first reflection of the direct light)</text>`;
+  s+=`<text transform="rotate(-90)" x="${-(T+(H-T-Bm)/2)}" y="13" text-anchor="middle" style="fill:var(--fg)">light left (% of what arrived)</text>`;
+  $('svg').innerHTML=s;
+  $('readout').innerHTML=
+   `<div><b>Albedo Lumen stores</b><span>${f3(aC)}</span><small>yours: ${f3(a)}${boost>1?' (boost applied)':', +'+f3(0.45*F0)+' from 0.45 × F0'}</small></div>`+
+   `<div><b>Left after bounce 3</b><span>${pct(sw(3))}</span><small>ideal: ${pct(ideal(3))}</small></div>`+
+   `<div><b>Bounced light vs direct</b><span>${pct(aC/(1-aC))}</span><small>ideal: ${pct(a/(1-a))}</small></div>`+
+   `<div><b>Bounces until under 1%</b><span>${bounces1(sw)}</span><small>ideal: ${bounces1(ideal)}</small></div>`;
+  $('note').innerHTML=`<b>Software and Hardware Ray Tracing:</b> the bounces after the first one are computed by Lumen Radiosity from the surface cache, with the same code and the same cache albedo in both modes, so the bars are identical. The two modes differ in the geometry they trace against, which this graph does not show. <b>Hit Lighting</b> (Hardware RT only, off by default) replaces only the first reflection: it takes the live material and the real direct lighting, so the third bar for bounce 1 shows just the diffuse part, ${f3(dHL)}, and the real specular response comes on top of it, depending on view angle and roughness. From bounce 2 on, the light goes through the same cache.`;
+}
+function fit(){try{const f=window.frameElement;if(f)f.style.height=(Math.ceil(document.body.getBoundingClientRect().height)+6)+'px'}catch(e){}}
+new ResizeObserver(fit).observe(document.body);window.addEventListener('load',fit);
+render();
+})();
+</script>
+</body></html>

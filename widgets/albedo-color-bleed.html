@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albedo and color bleed</title>
+<link rel="stylesheet" href="widget-theme.css">
+<style>*{box-sizing:border-box}
+body{background:transparent;color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding:4px 2px 8px}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+p{margin:0}
+.h{display:block;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=color]{width:46px;height:34px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}
+input[type=text]{width:110px;height:34px;font:500 14px var(--f-mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+button{font:500 13px var(--f-body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.val{font:500 14px var(--f-mono);font-variant-numeric:tabular-nums}
+svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+svg .gl{stroke:var(--grid);stroke-width:1} svg .ax{stroke:var(--muted);stroke-width:1}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.strip i{display:block;height:34px;border-radius:6px;border:1px solid var(--line)}
+.strip span{display:block;font:400 11px var(--f-mono);color:var(--muted);text-align:center;margin-top:3px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.readout div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.readout b{display:block;font:500 11px var(--f-mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.readout span{font:500 18px var(--f-mono);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:12px;border-radius:2px}
+</style></head>
+<body>
+<main>
+  <div class="row" id="pre"></div>
+  <div>
+    <span class="h">Albedo color (sRGB)</span>
+    <div class="pick"><input id="cp" type="color" aria-label="Color picker"><input id="hex" type="text" maxlength="7" spellcheck="false" aria-label="Hex code"><span class="val" id="lin"></span></div>
+  </div>
+  <svg id="svg" viewBox="0 0 560 280" role="img" aria-label="Light left per color channel after each bounce"></svg>
+  <div class="legend"><span><i style="background:var(--ch-r)"></i>Red</span><span><i style="background:var(--ch-g)"></i>Green</span><span><i style="background:var(--ch-b)"></i>Blue</span></div>
+  <div>
+    <span class="h">Color of the bounced light after each bounce</span>
+    <div class="strip" id="s1"></div>
+  </div>
+  <div class="readout" id="readout"></div>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const toLin=s=>{s/=255;return s<=0.04045?s/12.92:Math.pow((s+0.055)/1.055,2.4)};
+const toS=l=>{l=clamp(l,0,1);return 255*(l<=0.0031308?12.92*l:1.055*Math.pow(l,1/2.4)-0.055)};
+const css=a=>`rgb(${a.map(x=>Math.round(toS(x))).join(',')})`;
+const h2=n=>Math.round(n).toString(16).padStart(2,'0');
+let A=[.8,.2,.2];
+const PRE=[['Red wall (0.8, 0.2, 0.2)',[.8,.2,.2]],['Terracotta',[toLin(190),toLin(110),toLin(80)]],['Green',[toLin(104),toLin(118),toLin(78)]],['Blue-gray',[toLin(104),toLin(124),toLin(138)]],['Neutral gray (0.5)',[.5,.5,.5]]];
+PRE.forEach(([n,v])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{A=v.slice();render()};$('pre').appendChild(b)});
+$('cp').oninput=e=>{const h=e.target.value;A=[1,3,5].map(i=>toLin(parseInt(h.slice(i,i+2),16)));render('cp')};
+$('hex').oninput=e=>{let h=e.target.value.trim();if(h[0]!=='#')h='#'+h;if(/^#[0-9a-fA-F]{6}$/.test(h)){A=[1,3,5].map(i=>toLin(parseInt(h.slice(i,i+2),16)));render('hex')}};
+function render(skip){
+  const si=A.map(x=>Math.round(toS(x)));
+  const hx='#'+si.map(h2).join('').toUpperCase();
+  if(skip!=='hex')$('hex').value=hx;if(skip!=='cp')$('cp').value=hx.toLowerCase();
+  $('lin').textContent=`linear ${A.map(x=>x.toFixed(3)).join(', ')}`;
+  const W=560,H=280,L=52,R=10,T=14,Bm=40,N=6,pw=(W-L-R)/N,Y=v=>T+(1-v)*(H-T-Bm);
+  let s='';
+  [0,.25,.5,.75,1].forEach(v=>s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`);
+  s+=`<line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${H-Bm}"/><line class="ax" x1="${L}" x2="${W-R}" y1="${H-Bm}" y2="${H-Bm}"/>`;
+  const cols=['--ch-r','--ch-g','--ch-b'];
+  let s1='';
+  for(let n=1;n<=N;n++){
+    const x0=L+(n-1)*pw+pw*.1,bw=pw*.26;
+    const v=A.map(a=>Math.pow(a,n));
+    v.forEach((val,i)=>{s+=`<rect x="${x0+i*(bw+2)}" y="${Y(val)}" width="${bw}" height="${Math.max(0,H-Bm-Y(val))}" fill="var(${cols[i]})"/>`});
+    s+=`<text x="${L+(n-.5)*pw}" y="${H-Bm+16}" text-anchor="middle">${n}</text>`;
+    s1+=`<div><i style="background:${css(v)}"></i><span>${n}</span></div>`;
+  }
+  s+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">bounce number (1 = first hit)</text>`;
+  s+=`<text transform="rotate(-90)" x="${-(T+(H-T-Bm)/2)}" y="13" text-anchor="middle" style="fill:var(--fg)">light left per channel</text>`;
+  $('svg').innerHTML=s;$('s1').innerHTML=s1;
+  const hi=A.indexOf(Math.max(...A)),lo=A.indexOf(Math.min(...A));
+  const name=['red','green','blue'];
+  const ratio=n=>Math.pow(A[hi]/Math.max(A[lo],1e-6),n);
+  const v3=A.map(a=>Math.pow(a,3)),sum3=v3[0]+v3[1]+v3[2];
+  $('readout').innerHTML=
+   `<div><b>Strongest vs weakest channel</b><span>${name[hi]} : ${name[lo]}</span></div>`+
+   `<div><b>After 1 / 2 / 3 bounces</b><span>${ratio(1).toFixed(1)} : ${ratio(2).toFixed(1)} : ${ratio(3).toFixed(1)}</span></div>`+
+   `<div><b>${name[hi]} share of the light, bounce 3</b><span>${sum3>0?Math.round(v3[hi]/sum3*100):0}%</span></div>`;
+}
+function fit(){try{const f=window.frameElement;if(f)f.style.height=(Math.ceil(document.body.getBoundingClientRect().height)+6)+'px'}catch(e){}}
+new ResizeObserver(fit).observe(document.body);window.addEventListener('load',fit);
+render();
+})();
+</script>
+</body></html>

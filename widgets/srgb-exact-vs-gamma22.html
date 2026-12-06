@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exact sRGB conversion versus the gamma 2.2 shortcut</title>
+<link rel="stylesheet" href="widget-theme.css">
+<style>*{box-sizing:border-box}
+body{background:transparent;color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding:4px 2px 8px}
+main{max-width:1040px;margin:0 auto}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.row>*{min-width:0}
+button{font:500 13px var(--f-body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:12.5px;color:var(--muted);max-width:80ch}
+.plots{display:flex;flex-direction:column;gap:16px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+svg .gl{stroke:var(--grid);stroke-width:1} svg .ax{stroke:var(--muted);stroke-width:1}
+svg .ex{fill:none;stroke:var(--accent);stroke-width:2.5}
+svg .gm{fill:none;stroke:var(--high);stroke-width:2.5;stroke-dasharray:6 4}
+svg .dot{stroke:var(--panel);stroke-width:2}
+svg .mk{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+</style></head>
+<body>
+<main>
+<section>
+  <div class="plots">
+    <svg id="svgA" viewBox="0 0 560 300" role="img" aria-label="sRGB to linear: exact formula and gamma 2.2 shortcut"></svg>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const exact=s=>{s/=255;return s<=0.04045?s/12.92:Math.pow((s+0.055)/1.055,2.4)};
+const gamma=s=>Math.pow(s/255,2.2);
+let hover=null;
+const $=id=>document.getElementById(id);
+const svgA=$('svgA');
+const PA={l:60,r:14,t:12,b:34,W:560,H:300};
+function axes(s,P,xmax,yTicks,yFmt,yy,xx,xTicks){
+  yTicks.forEach(v=>{const y=yy(v);s.push(`<line class="gl" x1="${P.l}" x2="${P.W-P.r}" y1="${y}" y2="${y}"/><text x="${P.l-6}" y="${y+4}" text-anchor="end">${yFmt(v)}</text>`)});
+  xTicks.forEach(d=>s.push(`<line class="gl" x1="${xx(d)}" x2="${xx(d)}" y1="${P.t}" y2="${P.H-P.b}"/><text x="${xx(d)}" y="${P.H-P.b+16}" text-anchor="middle">${d}</text>`));
+  s.push(`<line class="ax" x1="${P.l}" x2="${P.l}" y1="${P.t}" y2="${P.H-P.b}"/><line class="ax" x1="${P.l}" x2="${P.W-P.r}" y1="${P.H-P.b}" y2="${P.H-P.b}"/>`);
+  s.push(`<text x="${(P.l+P.W-P.r)/2}" y="${P.H-4}" text-anchor="middle">sRGB value (0 to 255)</text>`);
+}
+function draw(){
+  const full=true,xmax=255,ymax=1;
+  /* plot A */
+  let s=[];const xx=d=>PA.l+d/xmax*(PA.W-PA.l-PA.r),yy=v=>PA.t+(1-v/ymax)*(PA.H-PA.t-PA.b);
+  axes(s,PA,xmax,full?[0,.2,.4,.6,.8,1]:[0,.01,.02,.03,.04,.05],v=>v.toFixed(full?1:2),yy,xx,full?[0,50,100,150,200,255]:[0,16,32,48,64]);
+  s.push(`<text transform="rotate(-90)" x="${-(PA.t+(PA.H-PA.t-PA.b)/2)}" y="13" text-anchor="middle" style="fill:var(--fg)">Linear value (0 to 1)</text>`);
+  const pathA=f=>{let d='';for(let a=0;a<=xmax;a+=full?1:.25)d+=(a?'L':'M')+xx(a).toFixed(1)+','+yy(Math.min(f(a),ymax)).toFixed(1);return d};
+  s.push(`<path class="ex" d="${pathA(exact)}"/><path class="gm" d="${pathA(gamma)}"/>`);
+  s.push(`<line class="ex" x1="${PA.l+14}" x2="${PA.l+40}" y1="${PA.t+16}" y2="${PA.t+16}"/><text x="${PA.l+46}" y="${PA.t+20}">exact sRGB formula</text>`);
+  s.push(`<line class="gm" x1="${PA.l+14}" x2="${PA.l+40}" y1="${PA.t+34}" y2="${PA.t+34}"/><text x="${PA.l+46}" y="${PA.t+38}">gamma 2.2 shortcut, L = S ^ 2.2</text>`);
+  s.push(`<line class="mk" x1="${PA.l+14}" x2="${PA.l+40}" y1="${PA.t+52}" y2="${PA.t+52}"/><text x="${PA.l+46}" y="${PA.t+56}">safe range, sRGB 56 to 240</text>`);
+  s.push(`<line class="mk" x1="${xx(56)}" x2="${xx(56)}" y1="${PA.t}" y2="${PA.H-PA.b}"/><text x="${xx(56)+6}" y="${PA.t+130}">56</text>`);
+  s.push(`<line class="mk" x1="${xx(240)}" x2="${xx(240)}" y1="${PA.t}" y2="${PA.H-PA.b}"/><text x="${xx(240)-6}" y="${PA.t+24}" text-anchor="end">240</text>`);
+  const err=a=>{const e=exact(a);return e>0?(gamma(a)-e)/e*100:0};
+  /* hover */
+  if(hover!==null){
+    const h=Math.round(clamp(hover,1,xmax));
+    s.push(`<line class="mk" x1="${xx(h)}" x2="${xx(h)}" y1="${PA.t}" y2="${PA.H-PA.b}"/><circle class="dot" fill="var(--accent)" cx="${xx(h)}" cy="${yy(Math.min(exact(h),ymax))}" r="5"/><circle class="dot" fill="var(--high)" cx="${xx(h)}" cy="${yy(Math.min(gamma(h),ymax))}" r="4"/>`);
+    const e=err(h),tx=PA.W-PA.r-8,ty=PA.H-PA.b-56;
+    s.push(`<text x="${tx}" y="${ty}" text-anchor="end" style="fill:var(--fg)">sRGB ${h}</text><text x="${tx}" y="${ty+14}" text-anchor="end" style="fill:var(--accent)">exact ${exact(h).toFixed(4)}</text><text x="${tx}" y="${ty+28}" text-anchor="end" style="fill:var(--high)">shortcut ${gamma(h).toFixed(4)}</text><text x="${tx}" y="${ty+42}" text-anchor="end" style="fill:var(--fg)">error ${e>0?'+':'−'}${Math.abs(e).toFixed(1)}% vs exact</text>`);
+  }
+  svgA.innerHTML=s.join('');
+}
+function bind(svg,P,xmaxFn){svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*P.W;hover=clamp((px-P.l)/(P.W-P.l-P.r)*xmaxFn(),0,255);draw()});svg.addEventListener('pointerleave',()=>{hover=null;draw()})}
+bind(svgA,PA,()=>255);
+function fit(){try{const f=window.frameElement;if(f)f.style.height=(Math.ceil(document.body.getBoundingClientRect().height)+8)+'px'}catch(e){}}
+new ResizeObserver(fit).observe(document.body);window.addEventListener('load',fit);
+draw();
+})();
+</script>
+</body></html>

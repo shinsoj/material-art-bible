@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schlick approximation versus the Fresnel equations</title>
+<link rel="stylesheet" href="widget-theme.css">
+<style>*{box-sizing:border-box}
+body{background:transparent;color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding:4px 2px 8px}
+main{max-width:1040px;margin:0 auto}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.row>*{min-width:0}
+label{font-size:13px;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);width:100%;min-width:140px}
+button{font:500 13px var(--f-body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--muted);max-width:80ch}
+.plots{display:flex;flex-direction:column;gap:16px}
+svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+svg .gl{stroke:var(--grid);stroke-width:1} svg .ax{stroke:var(--muted);stroke-width:1}
+svg .sch{fill:none;stroke:var(--accent);stroke-width:2.5}
+svg .fre{fill:none;stroke:var(--high);stroke-width:2.5}
+svg .dot{stroke:var(--panel);stroke-width:2}
+table.anch{border-collapse:collapse;table-layout:fixed;width:100%;min-width:588px;font:12px var(--f-mono);font-variant-numeric:tabular-nums}
+table.anch td,table.anch th{padding:4px 8px 4px 0;border-bottom:1px solid var(--grid);text-align:left;font-weight:400;white-space:nowrap}
+table.anch th{color:var(--muted);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.anch-wrap{overflow-x:auto}
+</style></head>
+<body>
+<main>
+<section>
+  <div class="row"><span class="note">Example uses the default F0: Specular 0.5, F0 4% (IOR 1.5).</span></div>
+  <div class="plots">
+    <svg id="svg" viewBox="0 0 560 330" role="img" aria-label="Schlick approximation and Fresnel equations, reflectance versus viewing angle"></svg>
+    <div class="anch-wrap"><table class="anch" id="anch"></table></div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+const f0Of=s=>0.08*s, iorOf=f0=>2/(1-Math.sqrt(f0))-1;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const S=.5; /* typical non-metal: F0 4%, IOR 1.5 */
+let hover=null;
+/* Schlick with F90 = 1, to compare the approximation itself */
+const schlick=(F0,deg)=>{const c=Math.cos(deg*Math.PI/180);return F0+(1-F0)*Math.pow(1-c,5)};
+/* Full Fresnel for a dielectric (air to IOR n), unpolarized light: average of s and p */
+const fresnel=(n,deg)=>{
+  const ci=Math.cos(deg*Math.PI/180); if(ci<1e-9)return 1;
+  const si=Math.sin(deg*Math.PI/180), st=si/n, ct=Math.sqrt(Math.max(0,1-st*st));
+  const rs=Math.pow((ci-n*ct)/(ci+n*ct),2), rp=Math.pow((n*ci-ct)/(n*ci+ct),2);
+  return (rs+rp)/2;
+};
+const svg=document.getElementById('svg');
+const P={l:60,r:14,t:12,b:34,W:560,H:330};
+const yS=v=>P.t+(1-v)*(P.H-P.t-P.b), xS=d=>P.l+d/90*(P.W-P.l-P.r);
+function draw(){
+  const F0=f0Of(S), n=iorOf(F0);
+  let s='';
+  [0,.2,.4,.6,.8,1].forEach(v=>{const y=yS(v);s+=`<line class="gl" x1="${P.l}" x2="${P.W-P.r}" y1="${y}" y2="${y}"/><text x="${P.l-6}" y="${y+4}" text-anchor="end">${(v*100).toFixed(0)}%</text>`});
+  for(let d=0;d<=90;d+=15)s+=`<line class="gl" x1="${xS(d)}" x2="${xS(d)}" y1="${P.t}" y2="${P.H-P.b}"/><text x="${xS(d)}" y="${P.H-P.b+16}" text-anchor="middle">${d}°</text>`;
+  s+=`<line class="ax" x1="${P.l}" x2="${P.l}" y1="${P.t}" y2="${P.H-P.b}"/><line class="ax" x1="${P.l}" x2="${P.W-P.r}" y1="${P.H-P.b}" y2="${P.H-P.b}"/>`;
+  s+=`<text x="${(P.l+P.W-P.r)/2}" y="${P.H-4}" text-anchor="middle">viewing angle from the normal (0° = face-on, 90° = grazing)</text>`;
+  s+=`<text transform="rotate(-90)" x="${-(P.t+(P.H-P.t-P.b)/2)}" y="13" text-anchor="middle" style="fill:var(--fg)">Reflectance (% of light reflected)</text>`;
+  const path=f=>{let d='';for(let a=0;a<=90;a++)d+=(a?'L':'M')+xS(a).toFixed(1)+','+yS(f(a)).toFixed(1);return d};
+  s+=`<path class="fre" d="${path(a=>fresnel(n,a))}"/>`;
+  s+=`<path class="sch" d="${path(a=>schlick(F0,a))}"/>`;
+  const x0=xS(0),y0=yS(F0),x9=xS(90),y9=yS(1);
+  s+=`<circle class="dot" fill="var(--accent)" cx="${x0}" cy="${y0}" r="5"/><text x="${x0+10}" y="${y0-9}" style="fill:var(--fg)">F0 = ${(F0*100).toFixed(1)}%  (face-on, 0°)</text>`;
+  s+=`<circle class="dot" fill="var(--accent)" cx="${x9}" cy="${y9}" r="5"/><text x="${x9-10}" y="${y9+16}" text-anchor="end" style="fill:var(--fg)">F90 = 100%  (grazing, 90°)</text>`;
+  s+=`<line class="sch" x1="${P.l+14}" x2="${P.l+40}" y1="${P.t+52}" y2="${P.t+52}"/><text x="${P.l+46}" y="${P.t+56}">Schlick approximation (F90 = 1)</text>`;
+  s+=`<line class="fre" x1="${P.l+14}" x2="${P.l+40}" y1="${P.t+70}" y2="${P.t+70}"/><text x="${P.l+46}" y="${P.t+74}">full Fresnel equations (IOR ${n.toFixed(2)})</text>`;
+  if(hover!==null){
+    const a=schlick(F0,hover), b=fresnel(n,hover);
+    s+=`<line class="ax" stroke-dasharray="3 3" x1="${xS(hover)}" x2="${xS(hover)}" y1="${P.t}" y2="${P.H-P.b}"/>`;
+    s+=`<circle class="dot" fill="var(--high)" cx="${xS(hover)}" cy="${yS(b)}" r="5"/><circle class="dot" fill="var(--accent)" cx="${xS(hover)}" cy="${yS(a)}" r="4"/>`;
+    const left=hover>45, tx=xS(hover)+(left?-10:10), ty=yS(.55), an=left?'end':'start';
+    s+=`<text x="${tx}" y="${ty}" text-anchor="${an}" style="fill:var(--fg)">${hover.toFixed(0)}°</text><text x="${tx}" y="${ty+14}" text-anchor="${an}" style="fill:var(--accent)">Schlick ${(a*100).toFixed(1)}%</text><text x="${tx}" y="${ty+28}" text-anchor="${an}" style="fill:var(--high)">Fresnel ${(b*100).toFixed(1)}%</text>`;
+  }
+  svg.innerHTML=s;
+  const A=[0,45,60,75,85,90];
+  const fm=v=>(v*100).toFixed(1)+'%';
+  const dm=(a,b)=>{const d=(a-b)*100;if(Math.abs(d)<0.05)return '0.0';return (d>0?'+':'−')+Math.abs(d).toFixed(1)};
+  document.getElementById('anch').innerHTML='<tr><th>Angle</th>'+A.map(a=>`<th>${a}°</th>`).join('')+'</tr>'
+   +'<tr><th>Schlick</th>'+A.map(a=>`<td>${fm(schlick(F0,a))}</td>`).join('')+'</tr>'
+   +'<tr><th>Fresnel</th>'+A.map(a=>`<td>${fm(fresnel(n,a))}</td>`).join('')+'</tr>'
+   +'<tr><th>Diff. (pts)</th>'+A.map(a=>`<td>${dm(schlick(F0,a),fresnel(n,a))}</td>`).join('')+'</tr>';
+}
+svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*P.W;hover=clamp((px-P.l)/(P.W-P.l-P.r)*90,0,90);draw()});
+svg.addEventListener('pointerleave',()=>{hover=null;draw()});
+function fit(){try{const f=window.frameElement;if(f)f.style.height=(Math.ceil(document.body.getBoundingClientRect().height)+6)+'px'}catch(e){}}
+new ResizeObserver(fit).observe(document.body);window.addEventListener('load',fit);
+draw();
+})();
+</script>
+</body></html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same room, two albedos</title>
+<link rel="stylesheet" href="widget-theme.css">
+<style>*{box-sizing:border-box}
+body{background:transparent;color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding:4px 2px 8px}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+p{margin:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.h{display:block;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.box{min-width:0;display:flex;flex-direction:column;gap:8px}
+.val{font:500 14px var(--f-mono);font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--accent);width:100%;margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.readout div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.readout b{display:block;font:500 11px var(--f-mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.readout span{font:500 18px var(--f-mono);font-variant-numeric:tabular-nums}
+.readout small{display:block;font:400 11px var(--f-mono);color:var(--muted)}
+</style></head>
+<body>
+<main>
+  <div class="grid2">
+    <div class="box">
+      <span class="h">Left room: albedo (sRGB gray)</span>
+      <input id="slA" type="range" min="1" max="250" step="1" value="60" aria-label="Left room albedo as sRGB gray value">
+      <div class="val" id="vA"></div>
+      <svg id="svgA" viewBox="0 0 400 262" role="img" aria-label="Left room, light after bounces"></svg>
+    </div>
+    <div class="box">
+      <span class="h">Right room: albedo (sRGB gray)</span>
+      <input id="slB" type="range" min="1" max="250" step="1" value="188" aria-label="Right room albedo as sRGB gray value">
+      <div class="val" id="vB"></div>
+      <svg id="svgB" viewBox="0 0 400 262" role="img" aria-label="Right room, light after bounces"></svg>
+    </div>
+  </div>
+  <div>
+    <span class="h">Bounces shown</span>
+    <input id="slN" type="range" min="1" max="7" step="1" value="3" aria-label="Number of bounces shown">
+    <div class="val" id="vN"></div>
+  </div>
+  <div class="readout" id="readout"></div>
+  <p class="val" style="font-weight:400;color:var(--muted);font-size:12.5px">Same exposure for both rooms, raised so the bounced light is visible. Light enters through the window and hits the floor; the window itself is open, so some light leaves.</p>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const toLin=s=>{s/=255;return s<=0.04045?s/12.92:Math.pow((s+0.055)/1.055,2.4)};
+const toS=l=>{l=clamp(l,0,1);return Math.round(255*(l<=0.0031308?12.92*l:1.055*Math.pow(l,1/2.4)-0.055))};
+/* ---- 2D room, perimeter patches, radiosity ---- */
+const RW=10,RH=6,PS=.25,WIN=[4.0,5.2],ANG=40*Math.PI/180,GAIN=6,INF=40;
+const P=[];
+function add(x0,y0,x1,y1,nx,ny){const n=Math.round(Math.hypot(x1-x0,y1-y0)/PS);for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n;P.push({x0:x0+(x1-x0)*t0,y0:y0+(y1-y0)*t0,x1:x0+(x1-x0)*t1,y1:y0+(y1-y0)*t1,nx,ny})}}
+add(0,0,RW,0,0,1);add(RW,0,RW,RH,-1,0);add(RW,RH,0,RH,0,-1);add(0,RH,0,0,1,0);
+P.forEach(p=>{p.mx=(p.x0+p.x1)/2;p.my=(p.y0+p.y1)/2;p.len=Math.hypot(p.x1-p.x0,p.y1-p.y0);p.win=(p.nx===-1&&p.my>WIN[0]&&p.my<WIN[1]);p.lit=0});
+const litX0=RW-WIN[1]/Math.tan(ANG),litX1=RW-WIN[0]/Math.tan(ANG);
+P.forEach(p=>{if(p.ny===1&&p.my===0&&p.mx>litX0&&p.mx<litX1)p.lit=1});
+const n=P.length,F=P.map(()=>new Float64Array(n));
+for(let i=0;i<n;i++){let sum=0;for(let j=0;j<n;j++){if(i===j)continue;const dx=P[j].mx-P[i].mx,dy=P[j].my-P[i].my,r=Math.hypot(dx,dy);const ci=(P[i].nx*dx+P[i].ny*dy)/r,cj=-(P[j].nx*dx+P[j].ny*dy)/r;if(ci<=0||cj<=0)continue;const f=ci*cj/(2*r)*P[j].len;F[i][j]=f;sum+=f}if(sum>0)for(let j=0;j<n;j++)F[i][j]/=sum}
+function solve(a,K){ /* returns B after K bounces (K=1: direct-lit surfaces only) */
+  let B=P.map(p=>p.win?0:a*p.lit);
+  for(let k=1;k<K;k++){const nb=new Float64Array(n);for(let i=0;i<n;i++){if(P[i].win){nb[i]=0;continue}let s=0;for(let j=0;j<n;j++)s+=F[i][j]*B[j];nb[i]=a*(P[i].lit+s)}B=nb}
+  return B;
+}
+/* ---- drawing ---- */
+const SC=36,OX=20,OY=22,TH=12;
+const X=x=>OX+x*SC,Y=y=>OY+(RH-y)*SC;
+function room(svg,B){
+  let s=`<rect x="${X(0)}" y="${Y(RH)}" width="${RW*SC}" height="${RH*SC}" fill="var(--panel)"/>`;
+  const wx=X(RW),wy0=Y(WIN[1]),wy1=Y(WIN[0]);
+  /* beam */
+  s+=`<polygon points="${wx},${wy0} ${wx},${wy1} ${X(litX1)},${Y(0)} ${X(litX0)},${Y(0)}" fill="var(--accent-soft)" opacity=".75"/>`;
+  s+=`<line x1="${wx}" y1="${wy0}" x2="${X(litX0)}" y2="${Y(0)}" stroke="var(--accent)" stroke-dasharray="4 3"/><line x1="${wx}" y1="${wy1}" x2="${X(litX1)}" y2="${Y(0)}" stroke="var(--accent)" stroke-dasharray="4 3"/>`;
+  P.forEach((p,i)=>{
+    if(p.win)return;
+    const v=toS(B[i]*GAIN),c=`rgb(${v},${v},${v})`;
+    const ox=-p.nx*TH,oy=p.ny*TH; /* outward in screen space */
+    const x0=X(p.x0),y0=Y(p.y0),x1=X(p.x1),y1=Y(p.y1);
+    s+=`<polygon points="${x0},${y0} ${x1},${y1} ${x1+ox},${y1+oy} ${x0+ox},${y0+oy}" fill="${c}" stroke="${c}" stroke-width=".6"/>`;
+  });
+  s+=`<text x="${wx-6}" y="${wy0-5}" text-anchor="end">window</text>`;
+  s+=`<text x="${X(litX0+(litX1-litX0)/2)}" y="${Y(0)-6}" text-anchor="middle" style="fill:var(--fg)">sun patch</text>`;
+  svg.innerHTML=s;
+}
+let sA=60,sB=188,K=3;
+$('slA').oninput=e=>{sA=+e.target.value;render()};$('slB').oninput=e=>{sB=+e.target.value;render()};$('slN').oninput=e=>{K=+e.target.value;render()};
+const desc=(s,a)=>`sRGB ${s} = linear ${a.toFixed(3)}`;
+function stats(B){let sum=0,c=0,mx=0;P.forEach((p,i)=>{if(!p.win){sum+=B[i];c++;mx=Math.max(mx,B[i])}});return{avg:sum/c}}
+function render(){
+  const a=toLin(sA),b=toLin(sB),kk=K===7?INF:K;
+  $('vA').textContent=desc(sA,a);$('vB').textContent=desc(sB,b);
+  $('vN').textContent=K===1?'1: only the sun patch is lit (direct light only)':(K===7?'many (about 40): the final result':`${K}: light that bounced ${K-1} time${K>2?'s':''} is added`);
+  const BA=solve(a,kk),BB=solve(b,kk);
+  room($('svgA'),BA);room($('svgB'),BB);
+  const SA=stats(BA),SB=stats(BB);
+  const ratio=SA.avg>0?SB.avg/SA.avg:Infinity;
+  $('readout').innerHTML=
+   `<div><b>Left: average wall brightness</b><span>${SA.avg.toFixed(4)}</span><small>linear, same light</small></div>`+
+   `<div><b>Right: average wall brightness</b><span>${SB.avg.toFixed(4)}</span><small>linear, same light</small></div>`+
+   `<div><b>Right compared with left</b><span>${isFinite(ratio)?(ratio>=100?Math.round(ratio)+'×':ratio.toFixed(1)+'×'):'n/a'}</span><small>brighter on average</small></div>`;
+}
+function fit(){try{const f=window.frameElement;if(f)f.style.height=(Math.ceil(document.body.getBoundingClientRect().height)+6)+'px'}catch(e){}}
+new ResizeObserver(fit).observe(document.body);window.addEventListener('load',fit);
+render();
+})();
+</script>
+</body></html>

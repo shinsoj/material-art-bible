@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albedo range explorer (vertical)</title>
+<link rel="stylesheet" href="widget-theme.css">
+<style>*{box-sizing:border-box}
+body{background:transparent;color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding:4px 2px 8px}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+p{margin:0}
+section{background:transparent;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sub{color:var(--muted);font-size:13.5px;max-width:78ch}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.row>*{min-width:0}
+label{font-size:13px;color:var(--muted)}
+input[type=number]{width:84px;font:500 14px var(--f-mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.chip{display:inline-block;width:34px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px}
+.scroll{overflow-x:auto;padding-bottom:4px}
+
+#vx{position:relative;user-select:none;touch-action:none;cursor:ns-resize;min-width:560px}
+#vx svg.lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#vx .lab{position:absolute;font:500 12.5px/1.25 var(--f-body);padding:4px 8px;border-radius:5px;border:1px solid;background:var(--panel);text-align:left;box-sizing:border-box;display:flex;align-items:center;gap:8px}
+#vx .lab.low{border-color:var(--low);color:var(--low)} #vx .lab.mid{border-color:var(--mid);color:var(--fg)} #vx .lab.high{border-color:var(--high);color:var(--high)}
+#vx .lab small{font:400 11px/1.3 var(--f-mono);color:var(--muted);white-space:nowrap;text-align:right}
+#vx .lab .nm{flex:1;min-width:0}
+#vx .th{position:absolute;font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg);transform:translateX(-50%)}
+#vx .tl{position:absolute;font:400 11px var(--f-mono);color:var(--muted);transform:translateY(-50%);white-space:nowrap;text-align:center}
+#vx .zone{position:absolute;left:0;width:100%;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);pointer-events:none}
+#vx .zlabel{position:absolute;font:400 10.5px var(--f-mono);color:var(--muted);white-space:nowrap;pointer-events:none}
+#vx .brk{position:absolute;left:0;right:0;border-top:1px dashed var(--muted);pointer-events:none}
+#vx .handle{position:absolute;height:2px;background:var(--accent);pointer-events:none}
+#vx .badge{position:absolute;transform:translateY(-50%);font:500 11px var(--f-mono);background:var(--accent);color:var(--bg);padding:3px 7px;border-radius:4px;white-space:nowrap;pointer-events:none;display:flex;gap:6px;align-items:center}
+#vx .badge i{display:inline-block;width:14px;height:10px;border:1px solid var(--bg);border-radius:2px}
+</style></head>
+<body>
+<section id="s1">
+  <div class="row">
+    <label>sRGB <input id="in-s" type="number" min="0" max="255" step="1"></label>
+    <label>Linear <input id="in-l" type="number" min="0" max="1" step="0.01"></label>
+    <span id="chip" class="chip"></span><span id="hex" class="mono" style="font-size:13px;color:var(--muted)"></span>
+  </div>
+  <div class="scroll"><div id="vx"></div></div>
+</section>
+<script>
+(function(){
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const l2s=L=>255*(L<=0.0031308?12.92*L:1.055*Math.pow(L,1/2.4)-0.055);
+const s2l=s=>{s/=255;return s<=0.04045?s/12.92:Math.pow((s+0.055)/1.055,2.4)};
+const hexOf=s=>{const v=Math.round(clamp(s,0,255)).toString(16).padStart(2,'0');return '#'+v+v+v};
+const SAFE_LO=l2s(0.04), SAFE_HI=240; /* bottom line at linear 0.04 */
+
+/* [name, linear low, linear high, article sRGB text, note]. Numbers from the article's albedo table. */
+const ROWS=[
+ ['Sand (wet - dry)',.23,.4,'131-168','Table row: Sand, wet - dry'],
+ ['Charcoal',.02,.04,'','Epic measured 0.02, up to linear 0.04'],
+ ['Mid gray (18% card)',.18,.18,'','Photographic 18% gray card'],
+ ['Grass',.20,.25,'123-136','Table row: Short green grass'],
+ ['Moss',.1,.1,'90',''],
+ ['Leaves (wet - dry)',.07,.2,'75-123',''],
+ ['Snow',.81,.81,'232','Epic measured, fresh snow'],
+ ['Tar and gravel',.33,.33,'154',''],
+ ['Asphalt, worn',.10,.18,'90-117','Table row: Aged asphalt'],
+ ['Asphalt, fresh',.04,.05,'59-65','Table row: New asphalt'],
+ ['Brick, red',.2,.4,'123-168',''],
+ ['Terracotta',.28,.28,'143','Table row: Terracotta tile'],
+ ['Rust',.05,.09,'65-85',''],
+ ['Paper',.6,.7,'202-217','Table row: White paper sheet'],
+ ['Concrete',.51,.51,'','Luminance of base color (0.51, 0.51, 0.51)'],
+ ['Porcelain',.743,.743,'','Luminance of base color (0.745, 0.745, 0.723)'],
+ ['Metals',.503,.959,'','Luminance of base color: titanium (darkest) to silver (brightest), Epic measured values'],
+].map(r=>({n:r[0],lo:r[1],hi:r[2],art:r[3],note:r[4],slo:l2s(r[1]),shi:l2s(r[2])}));
+ROWS.forEach(r=>{r.fam=r.slo<SAFE_LO?'low':(r.shi>SAFE_HI?'high':'mid');
+  r.pos=r.slo<SAFE_LO&&r.shi<SAFE_LO?'below the safe range':r.slo<SAFE_LO?'partly below the safe range':r.shi>SAFE_HI&&r.slo>SAFE_HI?'above the safe range':r.shi>SAFE_HI?'partly above the safe range':'inside the safe range'});
+
+const TOP=44, BOT=14, SMIN=0;
+let PPU=3.1;
+const yOf=s=>TOP+(255-s)*PPU;
+const sFromY=y=>clamp(255-(y-TOP)/PPU,SMIN,255);
+let S=128;
+const vx=document.getElementById('vx');
+const fmt=(a,b,d)=>a===b?a.toFixed(d):a.toFixed(d)+' - '+b.toFixed(d);
+function groups(){
+  const g=new Map();
+  ROWS.forEach(r=>{const k=r.lo+'-'+r.hi;if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
+  return [...g.entries()].map(([k,a])=>({k,lo:a[0].lo,hi:a[0].hi,slo:a[0].slo,shi:a[0].shi,fam:a[0].fam,items:a})).sort((a,b)=>(b.slo+b.shi)-(a.slo+a.shi));
+}
+function labelHTML(g){
+  const c1=hexOf(g.slo),c2=hexOf(g.shi);
+  return '<span class="chip" style="background:linear-gradient(90deg,'+c1+','+c2+')"></span><span class="nm">'+g.items.map(i=>i.n).join(' + ')+'</span><small>'+(g.lo===g.hi?g.lo:g.lo+'-'+g.hi)+'<br>sRGB '+(Math.round(g.slo)===Math.round(g.shi)?Math.round(g.slo):Math.round(g.slo)+'-'+Math.round(g.shi))+'</small>';
+}
+function build(){
+  vx.innerHTML='';
+  const W=vx.clientWidth, xA=150;
+  const G=groups();
+  // lanes for range bars
+  const lanes=[];
+  [...G].sort((a,b)=>a.slo-b.slo).forEach(g=>{let i=0;while(lanes[i]!==undefined&&lanes[i]>g.slo-3)i++;lanes[i]=g.shi;g.lane=i});
+  const nl=Math.max(...G.map(g=>g.lane))+1;
+  const xL=xA+16+nl*8+34, labW=W-xL;
+  // stretch the axis until the packed labels end at the axis bottom (sRGB 0)
+  const hs=G.map(g=>{const d=document.createElement('div');d.className='lab '+g.fam;d.innerHTML=labelHTML(g);d.style.left=xL+'px';d.style.maxWidth=Math.min(labW,380)+'px';d.style.visibility='hidden';vx.appendChild(d);const h=d.offsetHeight;d.remove();return h});
+  let p=3.1;
+  for(;p<14;p+=0.05){let prev=-1e9;G.forEach((g,i)=>{const mid=TOP+(255-(g.slo+g.shi)/2)*p;const top=Math.max(mid-hs[i]/2,prev+5);prev=top+hs[i]});if(prev<=TOP+255*p)break}
+  PPU=p;
+  const H=yOf(SMIN)+BOT; vx.style.height=H+'px';
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','lines');svg.setAttribute('width',W);svg.setAttribute('height',H);vx.appendChild(svg);
+  const mk=(t,at)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e};
+  const line=(x1,y1,x2,y2,c,w)=>mk('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||1});
+  const col={low:css('--low'),mid:css('--mid'),high:css('--high')};
+  const el=(cls,txt,st)=>{const e=document.createElement('div');e.className=cls;if(txt!=null)e.textContent=txt;Object.assign(e.style,st||{});vx.appendChild(e);return e};
+  // safe range zones
+  el('zone','',{top:yOf(255)+'px',height:(yOf(SAFE_HI)-yOf(255))+'px'});
+  el('zone','',{top:yOf(SAFE_LO)+'px',height:(yOf(SMIN)-yOf(SAFE_LO))+'px'});
+  el('brk','',{top:yOf(SAFE_HI)+'px'});el('brk','',{top:yOf(SAFE_LO)+'px'});
+  el('zlabel','Above safe range (sRGB 240)',{right:'6px',top:(yOf(SAFE_HI)-16)+'px'});
+  el('zlabel','Below safe range (linear 0.04, sRGB 56)',{right:'6px',top:(yOf(SAFE_LO)+4)+'px'});
+  // axis
+  line(xA,TOP-8,xA,yOf(SMIN)+4,css('--fg'),2);
+  [['Linear',xA-86],['sRGB',xA-38]].forEach(([t,x])=>el('th',t,{left:x+'px',top:'8px'}));
+  [0,32,64,96,128,160,192,224,255].forEach(s=>{const y=yOf(s);line(xA-6,y,xA,y,css('--fg'));el('tl',String(s),{left:(xA-54)+'px',top:y+'px',width:'32px'})});
+  [0.01,0.02,0.05,0.1,0.2,0.3,0.5,0.7,1].forEach(L=>{const s=l2s(L);if(s<SMIN)return;const y=yOf(s);line(xA-6,y,xA,y,css('--fg'));el('tl',L<0.1?String(L):L.toFixed(1),{left:(xA-102)+'px',top:y+'px',width:'32px'})});
+  // labels
+  const labs=G.map(g=>{
+    const d=document.createElement('div');d.className='lab '+g.fam;
+    d.innerHTML=labelHTML(g);
+    d.style.left=xL+'px';d.style.maxWidth=Math.min(labW,380)+'px';
+    d.addEventListener('pointerdown',e=>e.stopPropagation());
+    vx.appendChild(d);return {g,d,h:d.offsetHeight};
+  });
+  let prev=-1e9;const gap=5;
+  labs.forEach(L=>{const mid=(yOf(L.g.slo)+yOf(L.g.shi))/2;const top=Math.max(mid-L.h/2,prev+gap);L.top=top;L.d.style.top=top+'px';prev=top+L.h});
+  const need=prev+10; if(need>H){vx.style.height=need+'px';svg.setAttribute('height',need)}
+  labs.forEach(L=>{
+    const g=L.g,c=col[g.fam],bx=xA+12+g.lane*8;
+    const ya=yOf(g.shi),yb=yOf(g.slo),ym=(ya+yb)/2,yc=L.top+L.h/2;
+    if(g.shi-g.slo<2.5){mk('circle',{cx:bx+2,cy:ym,r:3.2,fill:c})}
+    else mk('rect',{x:bx,y:ya,width:4,height:yb-ya,rx:1.5,fill:c});
+    mk('polyline',{points:[[xL,yc],[xL-10,yc],[bx+8,ym],[bx+5,ym]].map(q=>q.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':1,opacity:.75});
+  });
+  const h=el('handle','',{left:'0',width:(xA+12+nl*8)+'px'});h.id='h';
+  const b=el('badge','');b.id='badge';b.style.left='0';
+  place();
+}
+function place(){
+  const h=document.getElementById('h');if(!h)return;
+  const y=yOf(S);h.style.top=(y-1)+'px';
+  const b=document.getElementById('badge');b.style.top=y+'px';
+  b.innerHTML='<i style="background:'+hexOf(S)+'"></i>'+Math.round(S)+' | '+s2l(S).toFixed(3);
+  const set=(id,v)=>{const e=document.getElementById(id);if(document.activeElement!==e)e.value=v};
+  set('in-s',Math.round(S));set('in-l',s2l(S).toFixed(3));
+  document.getElementById('chip').style.background=hexOf(S);document.getElementById('hex').textContent=hexOf(S).toUpperCase();
+}
+function setFromY(cy){const r=vx.getBoundingClientRect();S=sFromY(cy-r.top);place()}
+let drag=false;
+vx.addEventListener('pointerdown',e=>{drag=true;vx.setPointerCapture(e.pointerId);setFromY(e.clientY)});
+vx.addEventListener('pointermove',e=>{if(drag)setFromY(e.clientY)});
+vx.addEventListener('pointerup',()=>drag=false);
+document.getElementById('in-s').oninput=e=>{S=clamp(+e.target.value||0,SMIN,255);place();build()};
+document.getElementById('in-l').oninput=e=>{S=clamp(l2s(clamp(+e.target.value||0,0,1)),SMIN,255);place();build()};
+new ResizeObserver(()=>build()).observe(document.getElementById('s1'));
+function fit(){try{const f=window.frameElement;if(f)f.style.height=(Math.ceil(document.body.getBoundingClientRect().height)+6)+'px'}catch(e){}}
+new ResizeObserver(fit).observe(document.body);window.addEventListener('load',fit);
+build();
+})();
+</script>
+</body></html>
