@@ -8,7 +8,7 @@ book:
   title: "Material Art Bible"
   subtitle: "Material art in Unreal Engine"
   author: "Irina (Shinsoj) Katnikova"
-  date: "29 November 2026"
+  date: last-modified
   navbar:
     title: ""
     search: true
@@ -31,6 +31,9 @@ book:
 
 bibliography: references.bib
 
+language:
+  title-block-published: "Last updated"
+
 format:
   html:
     theme: [darkly, customization/custom.scss, customization/theme-dark.scss]
@@ -40,4 +43,5 @@ format:
     code-annotations: hover
     html-math-method: katex
     lightbox: true
+    date-format: "D MMMM YYYY"
 

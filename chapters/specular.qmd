@@ -51,6 +51,8 @@ How reflection changes with angle.
 :::
 :::
 
+### Specular range
+
 Real materials projected on Specular range.
 
 ::: {.content-visible when-format="html"}
@@ -65,3 +67,82 @@ Specular, F0 and IOR on one axis. Every material with its own value has its own 
 The table below lists every material with its Specular, F0 and IOR. The online book has an interactive version of it.
 
 :::
+
+The exceptions are easy to remember:
+
+- low-IOR materials such as water, ice, skin are lower.
+- Gemstones are higher.
+- For everything else — leave the default and spend your time on roughness.
+
+You don’t need to memorize hair value as it’s using its own shading model and it uses correct keratin IOR.
+
+### Cavity
+
+One specific valid reason to adjust default Specular is a cavity map.
+
+Small-scale geometry that exists only in the high-poly mesh and is baked into the normal map never gets real-time shadows. To bring that small-scale shadowing back, Epic suggests multiplying a cavity map (an AO map with a very short trace distance) into both outputs: Base Color = Cavity × old Base Color, and Specular = Cavity × 0.5.
+
+Keep it subtle, because darkening both outputs strongly in the same crevices makes them look dirty and flat.
+
+### When values go wrong
+
+Sometimes Artists are reasoning the change of Specular in various ways.
+
+#### Specular too low
+
+Lowered to get a matte look, to hide a too-bright base color, or to calm noisy highlights. Or a Specular texture imported with sRGB on.
+
+Some examples:
+
+- “I want it more matte”
+- “It is dusty”
+- “I dim it for fabric\concrete”
+- “I dim it because lighting is broken”
+
+How it looks: Chalky, flat, “dead” surface. Reflections of the environment disappear and the form is lost, especially at grazing angles.
+
+Go back to 0.5 (or material’s correct value from the chart).
+
+Raise roughness for matte. Check the base color. Fix noisy highlights in the normal and roughness. Fix lighting, especially check the reflections with a chrome sphere.
+
+The more you hack, the more difficult and time consuming it gets to fix everything later, because more and more dependencies are created between each hacked solution, which start to fall apart as you try to fix one of them.
+
+#### Specular zero
+
+Zero looks like no reflection at all, unlit, fake and painted on.
+
+Never do 0 for a real material — use high roughness. (Unless you’re doing something highly stylized on purpose)
+
+#### Specular too high
+
+Examples:
+
+- “I want it shinier”
+- “It is wet”
+
+How it looks: The highlight gets brighter, which looks like a plastic coating or a glow. Lower the roughness instead.
+
+Go back to 0.5 (or material’s correct value from the chart).
+
+Wetness lowers roughness and darkens the base color. Glossy look comes from the smooth surface, not from Specular.
+
+## Hair ️Shading model
+
+**Keratin** (the structural protein in human hair, nails, skin’s outer layer, and bird feathers) is commonly assigned an index of refraction of 1.55.
+
+In Unreal, the hair model does not use `F0 = 0.08 × Specular`. Its Fresnel term has a fixed index of refraction of 1.55 written into the shader, which is `F0 = ((1 − 1.55) / (1 + 1.55))²`, about 4.65%. So the physics is already in the model. Specular only multiplies the primary reflection lobe by 2 × Specular. At the default 0.5 the factor is exactly 1, so 0.5 is neutral, and 0.6 would make the main highlight 20% brighter.
+
+```c
+// Engine/Shaders/Private/HairBsdf.ush
+float Hair_F(float CosTheta)
+{
+  const float n = 1.55;
+  const float F0 = Pow2((1 - n) / (1 + n));
+  return F0 + (1 - F0) * Pow5(1 - CosTheta);
+}
+
+// in the R (primary reflection) lobe:
+float Fp = Hair_F(sqrt(saturate(0.5 + 0.5 * VoL)));
+S += Mp * Np * Fp * (GBuffer.Specular * 2) * lerp(1, Backlit, saturate(-VoL));
+```
+
