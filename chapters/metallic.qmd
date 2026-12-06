@@ -1,0 +1,13 @@
+# Metallic {#sec-metallic}
+
+::: {.content-visible when-format="html"}
+::: {#fig-metal-fresnel}
+<iframe src="../widgets/metal-fresnel-curve.html" title="Reflectance of metals by viewing angle" width="100%" height="1030" style="border:0" loading="lazy"></iframe>
+
+Reflectance of a metal by viewing angle, per color channel, against a non-metal. Pick a metal, then move Metallic to see F0 blend between the two recipes.
+:::
+:::
+
+::: {.content-visible unless-format="html"}
+A metal reflects 55 to 100 percent of the light face-on, in color, while a typical non-metal reflects 4 percent in gray. The online book has an interactive chart of both.
+:::

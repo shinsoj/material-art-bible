@@ -1,0 +1,39 @@
+/* =====================================================================
+   Colors and fonts for all interactive widgets
+   ---------------------------------------------------------------------
+   Every file in widgets/ loads it with
+   <link rel="stylesheet" href="widget-theme.css">.
+
+   The book has one theme, always dark.
+   These colors match customization/theme-dark.scss.
+   When changing a color there, change the matching one here.
+
+   Token guide
+     --bg            page background behind the widget (not painted in the book)
+     --panel         labels and boxes drawn on top of the background
+     --fg            main text, axes, the selected label
+     --muted         secondary text, tick numbers, legends
+     --line          borders of boxes and fields
+     --grid          chart gridlines, hatched zones, table row lines
+     --accent        live handle, current-value dots, the main curve
+     --accent-soft   pressed-button background
+     --low           materials below the 0.5 default (ice, water, skin, oil)
+     --mid           the 0.5 default group
+     --high          materials above the default (quartz, gems)
+     --warn          warning color (reserved)
+     --sphere-bg     background behind the rendered spheres
+     --sphere-albedo base color of the rendered spheres (hex, sRGB)
+     --ch-r --ch-g --ch-b   red, green and blue channel curves (metal Fresnel chart)
+   ===================================================================== */
+
+:root{
+  --bg:#1e1e1e; --panel:#252526; --fg:#cccccc; --muted:#9d9d9d; --line:#3c3c3c; --grid:#2b2b2b;
+  --accent:#4ec9b0; --accent-soft:#29443e;
+  --low:#569cd6; --mid:#b0b0b0; --high:#ce9178; --warn:#e07b7b;
+  --sphere-bg:#181818; --sphere-albedo:#808b9c;
+  --ch-r:#e07a6b; --ch-g:#8cc07a; --ch-b:#6a9fd8;
+  --f-head:'Space Grotesk','Inter',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}

@@ -1,1 +1,150 @@
 # Base Color {#sec-base-color}
+
+## Importance of color
+
+Base color (also called diffuse color) not only defines the color of the material but also how this surface reflects light. That’s why it’s important to keep the values in correct ranges.
+
+Materials on the scene should represent the real materials, this will help you to avoid completely relighting the scene when proper materials appear. Working with bad materials may affect the lighting quality significantly. Having albedo values too dark is a common mistake, out of range values would not give enough of GI, breaking the lighting. Doesn't matter if your game is stylized or not, following PBR workflow will improve your lighting quality and help you achieve your stylized yet believable result.
+
+Even seemingly flat-colored materials should have variety of hues, some paint splashes, glitter that adds realism to the sand accumulated in the crevices, some use and wear should be shown on the surface, it should not be perfect. Without it the surface would feel very flat, superficial and boring.
+
+## sRGB and Linear color spaces
+
+The texture stores numbers in sRGB. The engine converts them to linear before any lighting math, because light adds up in linear.
+
+::: {.content-visible when-format="html"}
+::: {#fig-srgb-linear}
+<iframe src="../widgets/srgb-linear-converter.html" title="sRGB and linear color converter" width="100%" height="300" style="border:0" loading="lazy"></iframe>
+
+Converting a color between sRGB (what you paint) and linear (what the lighting math and material color fields use). Edit either side.
+:::
+:::
+
+If you switch sRGB off on a texture, the colors will be washed out. Example below shows what happens to the color if the texture is saved incorrectly.
+
+::: {.content-visible when-format="html"}
+::: {#fig-srgb-misread}
+<iframe src="../widgets/srgb-misread.html" title="What happens to a color when the sRGB flag is off" width="100%" height="320" style="border:0" loading="lazy"></iframe>
+
+A color texture imported with the sRGB flag off. Left: the color as painted in sRGB. Right: what the lighting math reads from the same numbers, and what that looks like on screen.
+:::
+:::
+
+### Which numbers are sRGB and which are linear in the editor
+
+This is where most confusion comes from, because both are used at the same time.
+
+- **Color textures** (base color) are sRGB.
+- **Data textures** (roughness, metallic, normal, ambient occlusion, masks) are linear. Turn sRGB off.
+- **Color constants, parameters** and light colors are using linear values, while Hex is in sRGB by default (you can change that to linear as well). The preview is also sRGB by default.
+
+![The color picker uses linear values on channels, but Hex and Preview are in sRGB by default. Which is why mid-grey is set as 0.18.](../images/base-color/color-picker.png){#fig-color-picker}
+
+### sRGB to Linear conversion
+
+sRGB to Linear conversion:
+
+$$
+L = \begin{cases} \dfrac{S}{12.92} & S \le 0.04045 \\[6pt] \left(\dfrac{S + 0.055}{1.055}\right)^{2.4} & S > 0.04045 \end{cases}
+$$
+
+Below is HLSL from GammaCorrectionCommon.ush:
+
+```jsx
+half3 sRGBToLinear( half3 Color )
+{
+    return select(Color > 0.04045,
+                  pow( abs(Color) * (1.0 / 1.055) + 0.0521327, 2.4 ),
+                  Color * (1.0 / 12.92));
+}
+```
+
+and linear to sRGB would be:
+
+$$
+S = \begin{cases} 12.92\,L & L \le 0.0031308 \\[6pt] 1.055\,L^{1/2.4} - 0.055 & L > 0.0031308 \end{cases}
+$$
+
+#### The gamma 2.2 shortcut
+
+A common simplification replaces both formulas with these:
+
+$$
+L \approx S^{2.2} \qquad S \approx L^{1/2.2}
+$$
+
+Just keep in mind that this shortcut has certain error, mainly in the darker values:
+
+::: {.content-visible when-format="html"}
+::: {#fig-srgb-exact-gamma}
+<iframe src="../widgets/srgb-exact-vs-gamma22.html" title="Exact sRGB to linear conversion compared with the gamma 2.2 shortcut" width="100%" height="560" style="border:0" loading="lazy"></iframe>
+
+Exact sRGB to linear conversion compared with the gamma 2.2 shortcut
+:::
+:::
+
+## Albedo and PBR {#sec-albedo}
+
+### Measuring albedo
+
+**Luminance** is used to find the albedo value, it weights the channels by how much each one contributes to perceived brightness. 
+
+Luminance Y of an image is calculated by applying a weighted formula to the linear RGB values of each pixel to match human perception, heavily favoring green:
+
+$$
+Y = (0.2126 * linearR + 0.7152 * linearG + 0.0722 * linearB)
+$$
+
+The formula is a dot product. Desaturation node with default parameters gives exactly the same result:
+
+![Alt text](../images/base-color/desaturation-node.png){#fig-desaturation-node}
+
+Which means all these options would give the same result:
+
+![How to calculate luminance](../images/base-color/luminance-nodes.png){#fig-luminance-nodes}
+
+### Albedo range
+
+- A range for albedo for non-metals is from 0.04 to 0.87 (56-240 sRGB).
+- Albedo values for metals range from 0.5 to 0.98 (180 to 250 sRGB).
+
+![The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.](../images/base-color/albedo-tiers.png){#fig-albedo-tiers fig-alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."}
+
+Summary:
+
+- **Albedo that is too dark** does not give a good global illumination. Very dark surfaces return almost no indirect light, it dies after one or two bounces, shadows go black, and the scene needs extra fill lights to look right.
+- **Albedo that is too bright** keeps too much light in the scene. Indirect light stays strong, contrast flattens, and highlights clip.
+- **The effect is cumulative.** One dark material barely matters. A whole environment of dark materials changes the lighting of everything in it.
+
+This is true whether the game is realistic or stylized. A stylized look built on believable albedo values gets better lighting for free, and the style comes from color and shape, not from breaking the light.
+
+::: {.content-visible when-format="html"}
+::: {#fig-albedo-range}
+<iframe src="../widgets/albedo-range-explorer-vertical.html" title="Albedo of common surfaces against the safe range" width="100%" height="1070" style="border:0" loading="lazy"></iframe>
+
+Albedo of common non-metal surfaces on an sRGB axis. The hatched areas outside the dashed lines are beyond the safe range, from coal (linear 0.04, sRGB 56) up to sRGB 240. Drag the handle to read an sRGB value and its linear equivalent.
+:::
+:::
+
+For a non-metal, base color is the diffuse color. For a metal, there is no diffuse at all, and base color is the reflectance: how much light the surface reflects at each wavelength when you look straight at it. That is why metals sit in a narrow band on top of the range.
+
+The table below lists Epic’s measured linear values and their sRGB equivalents:
+
+| Metal | Swatch | Linear R, G, B (Epic measured) | sRGB | Hex |
+| --- | --- | --- | --- | --- |
+| Iron | $\textcolor{#C5C7C8}{\rule{2.5em}{1em}}$ | 0.560, 0.570, 0.580 | 197, 199, 200 | #C5C7C8 |
+| Silver | $\textcolor{#FCFAF5}{\rule{2.5em}{1em}}$ | 0.972, 0.960, 0.915 | 252, 250, 245 | #FCFAF5 |
+| Aluminum | $\textcolor{#F5F6F6}{\rule{2.5em}{1em}}$ | 0.913, 0.921, 0.925 | 245, 246, 246 | #F5F6F6 |
+| Gold | $\textcolor{#FFE39D}{\rule{2.5em}{1em}}$ | 1.000, 0.766, 0.336 | 255, 227, 157 | #FFE39D |
+| Copper | $\textcolor{#FAD1C2}{\rule{2.5em}{1em}}$ | 0.955, 0.637, 0.538 | 250, 209, 194 | #FAD1C2 |
+| Chromium | $\textcolor{#C4C5C4}{\rule{2.5em}{1em}}$ | 0.550, 0.556, 0.554 | 196, 197, 196 | #C4C5C4 |
+| Nickel | $\textcolor{#D4CDC0}{\rule{2.5em}{1em}}$ | 0.660, 0.609, 0.526 | 212, 205, 192 | #D4CDC0 |
+| Titanium | $\textcolor{#C2BBB3}{\rule{2.5em}{1em}}$ | 0.542, 0.497, 0.449 | 194, 187, 179 | #C2BBB3 |
+| Cobalt | $\textcolor{#D5D4D0}{\rule{2.5em}{1em}}$ | 0.662, 0.655, 0.634 | 213, 212, 208 | #D5D4D0 |
+| Platinum | $\textcolor{#D6D1C9}{\rule{2.5em}{1em}}$ | 0.672, 0.637, 0.585 | 214, 209, 201 | #D6D1C9 |
+
+## From Base Color to the light you see
+
+Each color channel loses light separately, so bounced light becomes more saturated with every bounce.
+
+What you get at the end is an amount of light, in linear numbers. Before it reaches your screen it is multiplied by the exposure, passed through the tone mapper and converted back to sRGB.

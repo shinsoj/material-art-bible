@@ -1,0 +1,57 @@
+/*-- scss:defaults --*/
+// COLORS FOR THE BOOK (based on darkly).
+// The book has one theme, always dark (light theme removed 2026-12-03).
+// Keep widgets/widget-theme.css in step when you change colors here.
+// Palette: Muted. 
+// Neutral charcoal grays like the VS Code interface, soft aqua for links and accents,
+// salmon pink for inline code, muted callout colors.
+// Lines starting with // are switched off. 
+
+// --- Page -----------------------------------------------------------
+$body-bg: #1e1e1e;                    // page background 
+$body-color: #cccccc;                 // main text
+$headings-color: #e2e2e2;             // headings
+$text-muted: #9d9d9d;                 // secondary text: captions, dates
+$border-color: #2f2f2f;               // lines, table borders, dividers
+
+// --- Accent and links -----------------------------------------------
+$primary: #4ec9b0;                    // accent: active items, buttons, highlights
+$link-color: #4ec9b0;                 // links (soft aqua)
+$link-hover-color: #7fdcc8;           // links on hover
+
+// --- Navbar (top bar) -----------------------------------------------
+$navbar-bg: #181818;                  // navbar background 
+$navbar-fg: #cccccc;                  // navbar text and icons
+$navbar-hl: #ffffff;                  // navbar hover and current page
+
+// --- Sidebar (chapter list) -----------------------------------------
+$sidebar-bg: #181818;                 // sidebar background 
+$sidebar-fg: #a8a8a8;                 // chapter names
+$sidebar-hl: #4ec9b0;                 // current chapter and hover
+
+// --- Footer ---------------------------------------------------------
+$footer-bg: #181818;                  // footer background
+$footer-fg: #9d9d9d;                  // footer text
+
+// --- "On this page" list (right side) -------------------------------
+$toc-color: #4ec9b0;                  // current section marker
+
+// --- Code -----------------------------------------------------------
+$code-block-bg: #252526;              // code block background
+// $code-block-border-left: #4ec9b0;  // colored stripe on the left of code blocks (off by default)
+$code-bg: #252526;                    // inline code background
+$code-color: #ce9178;                 // inline code text (salmon pink)
+$btn-code-copy-color: #9d9d9d;        // copy button
+$btn-code-copy-color-active: #4ec9b0; // copy button on hover
+
+// --- Callout boxes (book conventions in brackets) -------------------
+$callout-color-note: #c586c0;         // note (Under the hood): muted pink-violet
+$callout-color-tip: #4ec9b0;          // tip (Do): soft aqua
+$callout-color-important: #d16969;    // important (Substrate): muted wine red
+$callout-color-caution: #ce9178;      // caution (Don't): salmon
+$callout-color-warning: #d7ba7d;      // warning (Unverified): muted gold
+
+// --- Small elements -------------------------------------------------
+$popover-bg: #252526;                 // footnote and citation previews
+$input-bg: #252526;                   // search box
+

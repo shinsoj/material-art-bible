@@ -1,5 +1,6 @@
 ## Preface {.unnumbered}
 
+Book is currently in WIP, weekly updates are planned.
 
 ## License {.unnumbered}
 

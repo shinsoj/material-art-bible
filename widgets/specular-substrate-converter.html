@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classic to Substrate converter</title>
+<link rel="stylesheet" href="widget-theme.css">
+<style>*{box-sizing:border-box}
+body{background:transparent;color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding:4px 2px 8px}
+main{max-width:1040px;margin:0 auto}
+p{margin:0}
+.tag{display:inline-block;font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 7px;border-radius:4px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font:500 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.field{margin-bottom:16px}
+input{width:100%;font:16px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.hint{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.big{font:600 44px/1 var(--f-head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cap{font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.rgb{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.rgb span{font:13px/1 var(--f-mono);font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:4px;padding:6px 9px;color:var(--muted)}
+.rgb b{color:var(--fg);font-weight:600}
+.math{font:13px/1.4 var(--f-mono);color:var(--muted);margin-top:10px;font-variant-numeric:tabular-nums}
+.notes{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.note{font-size:14px;border-left:3px solid var(--line);padding:2px 0 2px 12px;color:var(--fg)}
+.note.warn{border-color:var(--high)}
+.note.info{border-color:var(--accent)}
+.note b{font-weight:600}
+.stale .big{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+</style></head><body>
+<main>
+<span class="tag">Classic → Substrate</span>
+<div class="grid">
+  <div>
+    <div class="field"><label for="m">Material</label><input id="m" list="mats" placeholder="Type or pick, e.g. Water" autocomplete="off"><datalist id="mats"></datalist></div>
+    <div class="field"><label for="s">Classic Specular</label><input id="s" type="number" step="0.01" min="0" max="3" inputmode="decimal"></div>
+    <div class="field"><label for="n">IOR</label><input id="n" type="number" step="0.01" min="1" max="3" inputmode="decimal"></div>
+    <p class="hint">Fill in any one of the three. The other two follow. F0 = 0.08 × Specular, and IOR = 2 ÷ (1 − √F0) − 1.</p>
+  </div>
+  <div>
+    <label>Substrate F0 (gray, same in R, G, B)</label>
+    <div class="card" id="card">
+      <div class="big" id="big">0.040</div>
+      <div class="rgb" id="rgb"></div>
+      <div class="math" id="math"></div>
+    </div>
+    <div class="notes" id="notes"></div>
+  </div>
+</div>
+</main>
+<script>
+(function(){
+const ROWS=[
+ ['Ice','1.31','1.8%','0.22',.22,'Epic: 0.224'],
+ ['Water','1.33','2%','0.255',.255,'Epic measured'],
+ ['Eyes (cornea)','1.376','2.5%','0.31',.31,'Leave at 0.5'],
+ ['Skin','~1.4','2.8%','0.35',.35,'Epic measured'],
+ ['Polymers','1.45-1.6','4-5%','0.5',.5,''],
+ ['Oil','~1.47','3.6%','0.45',.45,''],
+ ['Wood','~1.5','4%','0.5',.5,''],
+ ['Glass','1.5','4%','0.5',.5,'Dense flint: 0.67-0.84'],
+ ['Rubber','~1.5','4%','0.5',.5,''],
+ ['Concrete','~1.5','4%','0.5',.5,''],
+ ['Leather','~1.5','4%','0.5',.5,'Finish = roughness'],
+ ['Paint and varnish','~1.5','4%','0.5',.5,'Clear Coat: top fixed'],
+ ['Soil, sand, mud','1.5-1.55','4-5%','0.5',.5,'Roughness near 1'],
+ ['Stone','1.5-1.6','4-5%','0.5',.5,''],
+ ['Ceramics','1.5-1.6','4-5%','0.5',.5,''],
+ ['Textiles','1.5-1.6','4-5%','0.5',.5,''],
+ ['Grass and leaves','~1.51','4.1%','0.5',.5,''],
+ ['Quartz','1.54','4.6%','0.57',.57,''],
+ ['Amethyst','1.54','4.6%','0.57',.57,''],
+ ['Hair and fur','1.54-1.56','4.5-4.8%','0.56-0.60',.58,'Leave at 0.5 + slight variety'],
+ ['Emerald','1.58','5.0%','0.63',.63,''],
+ ['Aquamarine','1.58','5.0%','0.63',.63,''],
+ ['Topaz','1.62','5.6%','0.70',.70,''],
+ ['Peridot','1.68','6.4%','0.80',.80,''],
+ ['Spinel','1.72','7.0%','0.88',.88,''],
+ ['Pyrope garnet','1.74','7.3%','0.91',.91,''],
+ ['Ruby','1.76','7.6%','0.95',.95,''],
+ ['Sapphire','1.76','7.6%','0.95',.95,''],
+ ['Almandine garnet','1.79','8.0%','1.00',1.0,'Slider maximum'],
+ ['Zircon','1.95','10.4%','1.30',1.30,'Beyond slider'],
+ ['Cubic zirconia','2.17','13.5%','1.69',1.69,'Beyond slider'],
+ ['Diamond','2.42','17.2%','2.15',2.15,'Beyond slider'],
+].map(r=>({n:r[0],ior:r[1],f0:r[2],sp:r[3],s:r[4],note:r[5]}));
+const $=id=>document.getElementById(id);
+const f0Of=s=>0.08*s, iorOf=f=>2/(1-Math.sqrt(f))-1, f0FromIor=n=>Math.pow((n-1)/(n+1),2);
+const fmt=(x,d)=>(+x).toFixed(d);
+const f3=f=>f.toFixed(3);
+$('mats').innerHTML=ROWS.map(r=>'<option value="'+r.n+'">').join('');
+let mat=null; // selected ROWS entry or null
+function render(S){
+  const F=f0Of(S), card=$('card');
+  const isEye=mat&&mat.n==='Eyes (cornea)', isHair=mat&&mat.n==='Hair and fur';
+  card.classList.toggle('stale',!!(isEye||isHair));
+  $('big').textContent=f3(F);
+  $('rgb').innerHTML=['R','G','B'].map(c=>'<span>'+c+' <b>'+f3(F)+'</b></span>').join('');
+  $('math').textContent='0.08 × '+fmt(S,3).replace(/0+$/,'').replace(/\.$/,'')+' = '+fmt(F,4)+'  ·  F0 '+fmt(F*100,2)+'%';
+  const notes=[];
+  if(isEye)notes.push(['warn','<b>Eye: this value does not carry over.</b> The Substrate Eye BSDF uses its own fixed F0 of 0.028 (IOR 1.40) and does not read the Specular input, so there is nothing to type in for the cornea. The number above is the physical F0 of the cornea (IOR 1.376), useful only if you build the eye yourself from a regular Slab.']);
+  if(isHair)notes.push(['warn','<b>Hair: this value does not carry over.</b> The hair code has a fixed IOR of 1.55 in the shader (F0 about 4.65%). Specular only scales the main highlight by 2 × Specular, so 0.5 is neutral and there is no gray F0 to enter. Keep the Specular value as it was.']);
+  if(S>1)notes.push(['info','<b>Beyond the classic slider.</b> Classic Specular is clamped to 1 (F0 0.08), so this material cannot be matched there. In Substrate, F0 is clamped to 0–1, not to 0.08, so '+f3(F)+' works as it is.']);
+  if(F<0.02-1e-9&&F>=0)notes.push(['info','<b>F0 under 2%.</b> The engine fades the grazing reflection here: F90 is multiplied by saturate(50 × F0), which is '+fmt(Math.min(1,50*F)*100,0)+'% at this value. Leave the F90 input at 1.']);
+  if(Math.abs(S-0.5)<1e-9&&!isEye&&!isHair)notes.push(['info','<b>Default.</b> Specular 0.5 is F0 0.04, the usual Substrate value for a non-metal. Enter it as a gray value.']);
+  $('notes').innerHTML=notes.map(n=>'<div class="note '+n[0]+'">'+n[1]+'</div>').join('');
+  fit();
+}
+function setFromS(S,keepMat){
+  if(!keepMat)mat=null;
+  if(document.activeElement!==$('s'))$('s').value=+fmt(S,4);
+  if(document.activeElement!==$('n'))$('n').value=fmt(iorOf(f0Of(S)),3);
+  if(!mat&&document.activeElement!==$('m'))$('m').value='';
+  render(S);
+}
+// The browser filters the list by the text in the box, so clear it on focus/click to show every material
+const clearM=()=>{if(mat&&$('m').value===mat.n)$('m').value=''};
+$('m').addEventListener('focus',clearM);$('m').addEventListener('click',clearM);
+$('m').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase();
+  const r=ROWS.find(x=>x.n.toLowerCase()===v);
+  if(r){mat=r;setFromS(r.s,true)}
+});
+$('s').addEventListener('input',e=>{const v=+e.target.value;if(e.target.value===''||!(v>=0))return;mat=null;$('m').value='';setFromS(Math.min(v,3))});
+$('n').addEventListener('input',e=>{const n=+e.target.value;if(!(n>=1))return;mat=null;$('m').value='';setFromS(Math.min(f0FromIor(n)/0.08,3))});
+['m','s','n'].forEach(id=>$(id).addEventListener('blur',()=>{if(mat)$('m').value=mat.n;setFromS(+$('s').value||0,!!mat)}));
+function fit(){try{const f=window.frameElement;if(f)f.style.height=(Math.ceil(document.body.getBoundingClientRect().height)+6)+'px'}catch(e){}}
+new ResizeObserver(fit).observe(document.body);window.addEventListener('load',fit);
+mat=ROWS.find(r=>r.n==='Water');$('m').value=mat.n;setFromS(mat.s,true);
+})();
+</script>
+</body></html>

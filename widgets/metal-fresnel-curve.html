@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metal reflectance by viewing angle</title>
+<link rel="stylesheet" href="widget-theme.css">
+<style>*{box-sizing:border-box}
+body{background:transparent;color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding:4px 2px 8px}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.row>*{min-width:0}
+label{font-size:13px;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);display:block;width:100%;min-width:0;margin:4px 0 0}
+button{font:500 13px var(--f-body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--muted);max-width:80ch}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.readout div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.readout b{display:block;font:500 11px var(--f-mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.readout span{font:500 18px var(--f-mono);font-variant-numeric:tabular-nums}
+.sw{display:flex;gap:6px;margin-top:3px}
+.sw i{display:block;flex:1;height:24px;border-radius:4px;border:1px solid var(--line)}
+svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+svg .gl{stroke:var(--grid);stroke-width:1} svg .ax{stroke:var(--muted);stroke-width:1}
+svg .c{fill:none;stroke-width:2.4} svg .cr{stroke:var(--ch-r)} svg .cg{stroke:var(--ch-g)} svg .cb{stroke:var(--ch-b)}
+svg .alt{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4}
+svg .dot{stroke:var(--panel);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:22px;height:0;border-top:2.4px solid}
+.legend i.d{border-top:1.8px dashed var(--muted)}
+.anch-wrap{overflow-x:auto}
+table.anch{border-collapse:collapse;width:100%;font:11.5px var(--f-mono);font-variant-numeric:tabular-nums}
+table.anch td,table.anch th{padding:4px 6px 4px 0;border-bottom:1px solid var(--grid);text-align:left;font-weight:400;white-space:nowrap}
+table.anch th{color:var(--muted);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+</style></head>
+<body>
+<main>
+  <div class="row" id="pre"></div>
+  <div class="row">
+    <label style="flex:1 1 220px">Metallic <span class="mono" id="vM">1.00</span><input id="slM" type="range" min="0" max="1" step="0.01" value="1"></label>
+    <label style="flex:1 1 220px">Specular of the non-metal reference <span class="mono" id="vS">0.50</span><input id="slS" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+  </div>
+  <p class="note" id="note"></p>
+  <div class="readout" id="readout"></div>
+  <svg id="svg" viewBox="0 0 560 330" role="img" aria-label="Reflectance of a metal and a non-metal versus viewing angle"></svg>
+  <div class="legend">
+    <span><i style="border-color:var(--ch-r)"></i>Red</span>
+    <span><i style="border-color:var(--ch-g)"></i>Green</span>
+    <span><i style="border-color:var(--ch-b)"></i>Blue</span>
+    <span><i class="d"></i>Non-metal (F0 = 0.08 × Specular)</span>
+  </div>
+  <div class="anch-wrap"><table class="anch" id="anch"></table></div>
+</main>
+<script>
+(function(){
+/* Linear F0 of clean metals: Epic Physically Based Materials / Adobe table. */
+const METALS=[['Iron',[.560,.570,.580]],['Silver',[.972,.960,.915]],['Aluminum',[.913,.922,.924]],['Gold',[1,.766,.336]],['Copper',[.955,.638,.538]],['Titanium',[.542,.497,.449]]];
+let mi=3,M=1,S=.5,hoverDeg=null;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const refl=(F0,F90,deg)=>{const c=Math.cos(deg*Math.PI/180);return F0+(F90-F0)*Math.pow(1-c,5)};
+const f90Of=F0=>Math.min(1,50*F0);                 /* engine: F90 = saturate(50 x F0) */
+const toS=v=>{v=clamp(v,0,1);return Math.round(255*(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055))};
+const rgb=a=>`rgb(${toS(a[0])},${toS(a[1])},${toS(a[2])})`;
+const $=id=>document.getElementById(id);
+const pre=$('pre');
+METALS.forEach(([n,c],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.dataset.i=i;b.onclick=()=>{mi=i;draw()};pre.appendChild(b)});
+$('slM').oninput=e=>{M=+e.target.value;draw()};
+$('slS').oninput=e=>{S=+e.target.value;draw()};
+const svg=$('svg'),P={l:60,r:14,t:12,b:34,W:560,H:330};
+const yS=v=>P.t+(1-v)*(P.H-P.t-P.b), xS=d=>P.l+d/90*(P.W-P.l-P.r);
+function f0s(){const m=METALS[mi][1],n=.08*S;return m.map(c=>lerp(n,c,M))}
+function at(deg){const F0=f0s();const R=F0.map(f=>refl(f,f90Of(f),deg));const N=refl(.08*S,f90Of(.08*S),deg);return{F0,R,N}}
+function draw(){
+  $('vM').textContent=M.toFixed(2);$('vS').textContent=S.toFixed(2);
+  [...pre.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===mi));
+  const F0=f0s(),nF0=.08*S;
+  let s='';
+  [0,.2,.4,.6,.8,1].forEach(v=>s+=`<line class="gl" x1="${P.l}" x2="${P.W-P.r}" y1="${yS(v)}" y2="${yS(v)}"/><text x="${P.l-6}" y="${yS(v)+4}" text-anchor="end">${(v*100).toFixed(0)}%</text>`);
+  for(let d=0;d<=90;d+=15)s+=`<line class="gl" x1="${xS(d)}" x2="${xS(d)}" y1="${P.t}" y2="${P.H-P.b}"/><text x="${xS(d)}" y="${P.H-P.b+16}" text-anchor="middle">${d}°</text>`;
+  s+=`<line class="ax" x1="${P.l}" x2="${P.l}" y1="${P.t}" y2="${P.H-P.b}"/><line class="ax" x1="${P.l}" x2="${P.W-P.r}" y1="${P.H-P.b}" y2="${P.H-P.b}"/>`;
+  s+=`<text x="${(P.l+P.W-P.r)/2}" y="${P.H-4}" text-anchor="middle">viewing angle from the normal (0° = face-on, 90° = grazing)</text>`;
+  s+=`<text transform="rotate(-90)" x="${-(P.t+(P.H-P.t-P.b)/2)}" y="13" text-anchor="middle" style="fill:var(--fg)">Reflectance (% of light reflected)</text>`;
+  const path=(f)=>{const F90=f90Of(f);let d='';for(let a=0;a<=90;a++)d+=(a?'L':'M')+xS(a).toFixed(1)+','+yS(refl(f,F90,a)).toFixed(1);return d};
+  s+=`<path class="alt" d="${path(nF0)}"/>`;
+  ['cr','cg','cb'].forEach((k,i)=>s+=`<path class="c ${k}" d="${path(F0[i])}"/>`);
+  const ang=hoverDeg===null?0:hoverDeg;
+  const x=xS(ang);
+  if(hoverDeg!==null)s+=`<line class="ax" stroke-dasharray="3 3" x1="${x}" x2="${x}" y1="${P.t}" y2="${P.H-P.b}"/>`;
+  const v=at(ang);
+  ['--ch-r','--ch-g','--ch-b'].forEach((c,i)=>s+=`<circle class="dot" cx="${x}" cy="${yS(v.R[i])}" r="4.5" style="fill:var(${c})"/>`);
+  s+=`<circle class="dot" cx="${x}" cy="${yS(v.N)}" r="4.5" style="fill:var(--muted)"/>`;
+  svg.innerHTML=s;
+  const p=x=>(x*100).toFixed(1)+'%';
+  $('readout').innerHTML=`<div><b>Angle</b><span>${ang.toFixed(0)}°</span></div><div><b>Red</b><span>${p(v.R[0])}</span></div><div><b>Green</b><span>${p(v.R[1])}</span></div><div><b>Blue</b><span>${p(v.R[2])}</span></div><div><b>Non-metal</b><span>${p(v.N)}</span></div><div><b>Metal | non-metal</b><div class="sw" style="padding:0;border:0;background:none"><i style="background:${rgb(v.R)}"></i><i style="background:${rgb([v.N,v.N,v.N])}"></i></div></div>`;
+  const A=[0,45,60,75,85,90];
+  const row=(n,f)=>`<tr><th>${n}</th>`+A.map(a=>`<td>${(refl(f,f90Of(f),a)*100).toFixed(1)}%</td>`).join('')+'</tr>';
+  $('anch').innerHTML='<tr><th>Angle</th>'+A.map(a=>`<th>${a}°</th>`).join('')+'</tr>'+row('Red',F0[0])+row('Green',F0[1])+row('Blue',F0[2])+row('Non-metal',nF0);
+  $('note').textContent=M>=.995?`${METALS[mi][0]}, Metallic 1: F0 = Base Color (${F0.map(f=>f.toFixed(2)).join(', ')}). The Specular input is not read, so it only moves the dashed curve.`:(M<=.005?'Metallic 0: all three channels fall back to the gray non-metal F0, so the colored curves lie on the dashed one.':`Metallic ${M.toFixed(2)}: F0 = lerp(0.08 × Specular, Base Color, Metallic). In a real material this mix only exists where a pixel covers both metal and non-metal.`);
+}
+svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*P.W;hoverDeg=clamp((px-P.l)/(P.W-P.l-P.r)*90,0,90);draw()});
+svg.addEventListener('pointerleave',()=>{hoverDeg=null;draw()});
+function fit(){try{const f=window.frameElement;if(f)f.style.height=(Math.ceil(document.body.getBoundingClientRect().height)+8)+'px'}catch(e){}}
+new ResizeObserver(fit).observe(document.body);window.addEventListener('load',fit);
+draw();
+})();
+</script>
+</body></html>

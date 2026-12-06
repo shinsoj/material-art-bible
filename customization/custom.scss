@@ -1,0 +1,43 @@
+/*-- scss:defaults --*/
+// FONTS, SIZES AND STYLE RULES.
+// The book has one theme, always dark. Colors are in theme-dark.scss.
+
+// A font only shows if the reader has it installed, unless it is loaded
+// from a web font service.
+
+// $font-family-sans-serif: "Segoe UI", system-ui, -apple-system, sans-serif; // main text
+// $headings-font-family: "Segoe UI", system-ui, sans-serif;  // headings
+// $headings-font-weight: 600;                                // heading boldness (400 normal, 700 bold)
+// $font-family-monospace: Consolas, "Cascadia Code", monospace; // code
+// $font-size-root: 17px;                                     // base text size, everything scales with it
+// $line-height-base: 1.6;                                    // line spacing
+// $toc-font-size: 0.85rem;                                   // "On this page" list
+
+/*-- scss:rules --*/
+/* Keep book parts always expanded in the sidebar */
+.sidebar-navigation .sidebar-section.collapse {
+  display: block !important;
+  height: auto !important;
+  visibility: visible !important;
+}
+
+/* Hide only the fold arrow icon, keep the part title */
+.sidebar-navigation .sidebar-item-toggle .bi,
+.sidebar-navigation .sidebar-item-toggle i {
+  display: none !important;
+}
+
+/* Part titles are plain labels: no click, no hover, no hand cursor */
+.sidebar-navigation [data-bs-toggle="collapse"],
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Chapter numbers: same color and weight as the chapter name
+   (page titles, sidebar, previous/next links) */
+.chapter-number {
+  color: inherit !important;
+  font-weight: inherit !important;
+  opacity: 1 !important;
+}

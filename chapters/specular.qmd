@@ -1,0 +1,67 @@
+# Specular {#sec-specular}
+
+## What Specular actually is
+
+Specular is the strength of the reflection when you look straight at the surface of a non-metal.
+
+Physically, it is the **reflectance at normal incidence**, called **F0**, and F0 is set by the material’s refractive index (IOR), not by how the surface looks or feels.
+
+**What F0 and F90 are**:
+
+- F0 is the reflectance when you look straight at the surface, along the normal (face-on, 0°). The name means “Fresnel at 0 degrees”.
+- F90 is the reflectance when you look at a grazing angle (90° from the normal). Physically, nearly every smooth surface reflects close to 100% there, so F90 is 1.
+
+The engine **converts the Specular input to F0** with one multiplication:
+
+$$
+F_0 = 0.08 \times \text{Specular}
+$$
+
+That is why the slider covers 0% to 8%. Specular 0.5 gives F0 = 0.04, which means that 4% of the light hitting the surface head-on is reflected. And that is a reflectance of most common materials. 
+
+It then blends that value with Base Color by Metallic. For a non-metal, F0 is a gray number, and for a metal, F0 is the Base Color itself, and Specular is not read.
+
+
+
+::: {.content-visible when-format="html"}
+::: {#fig-schlick-fresnel}
+<iframe src="../widgets/specular-schlick-vs-fresnel.html" title="Schlick approximation versus Fresnel equations" width="100%" height="700" style="border:0" loading="lazy"></iframe>
+
+Schlick approximation against the full Fresnel equations for the same Specular.
+:::
+:::
+
+### **F90 drops below 0.25 Specular**
+
+**Textbook F90 usually equals 1**, so every ordinary material reaches full reflection at grazing angles. Unreal uses:
+
+$$
+F_{90} = \text{saturate}(50 \times F_0)
+$$
+
+But, **for anything below 2% F0 (Specular 0.25 and lower)**, F90 falls: `F90 = 4 × Specular`. Specular 0.125 gives half the grazing reflection, 0.05 gives 20%, and 0 gives none. The engine treats a reflectance under 2% as “physically impossible” and handles it as micro-occlusion that blocks the reflection.
+
+Diagrams below shows how reflectance and F90 specifically changes with Specular in Unreal.
+
+::: {.content-visible when-format="html"}
+::: {#fig-specular-range}
+<iframe src="../widgets/specular-fresnel-curve.html" title="Fresnel curve" width="100%" height="950" style="border:0" loading="lazy"></iframe>
+
+How reflection changes with angle.
+:::
+:::
+
+Real materials projected on Specular range.
+
+::: {.content-visible when-format="html"}
+::: {#fig-specular-range}
+<iframe src="../widgets/specular-range-explorer-vertical.html" title="Specular, F0 and IOR on one axis, with every material marked" width="100%" height="950" style="border:0" loading="lazy"></iframe>
+
+Specular, F0 and IOR on one axis. Every material with its own value has its own marker, and materials that share a value share one marker. Drag the axis or type a value to read the three numbers together. The shaded area is where the engine lowers F90.
+:::
+:::
+
+::: {.content-visible unless-format="html"}
+The table below lists every material with its Specular, F0 and IOR. The online book has an interactive version of it.
+
+:::

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reflectance by viewing angle</title>
+<link rel="stylesheet" href="widget-theme.css">
+<style>*{box-sizing:border-box}
+body{background:transparent;color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding:4px 2px 8px}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font:600 30px/1.1 var(--f-head);margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 20px/1.2 var(--f-head);margin:0 0 4px;text-wrap:balance}
+p{margin:0}
+.lede{color:var(--muted);max-width:68ch}
+.tag{display:inline-block;font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 7px;border-radius:4px;margin-bottom:10px}
+section{background:transparent;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sub{color:var(--muted);font-size:13.5px;max-width:74ch}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.row>*{min-width:0}
+label{font-size:13px;color:var(--muted)}
+input[type=number]{width:84px;font:500 14px var(--f-mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+input[type=range]{accent-color:var(--accent);width:100%;min-width:140px}
+button,.btn{font:500 13px var(--f-body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.readout div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.readout b{display:block;font:500 11px var(--f-mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.readout span{font:500 18px var(--f-mono);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;padding-bottom:4px}
+/* 1: range explorer */
+#rx{position:relative;min-width:760px;user-select:none;touch-action:none;cursor:ew-resize}
+#rx .chip{position:absolute;white-space:nowrap;font:500 12px/1 var(--f-body);padding:5px 8px;border-radius:5px;border:1px solid;background:var(--panel);cursor:pointer;transform:translateX(-50%)}
+#rx .chip.low{border-color:var(--low);color:var(--low)} #rx .chip.mid{border-color:var(--mid);color:var(--fg)} #rx .chip.high{border-color:var(--high);color:var(--high)}
+#rx .chip small{font:400 11px var(--f-mono);color:var(--muted);margin-left:5px}
+#rx .chip.sel{background:var(--fg);color:var(--bg);border-color:var(--fg)} #rx .chip.sel small{color:var(--bg)}
+#rx .stem{position:absolute;width:1px;background:var(--line)}
+#rx .stem.low{background:var(--low)} #rx .stem.mid{background:var(--mid)} #rx .stem.high{background:var(--high)}
+#rx .axisline{position:absolute;height:2px;background:var(--fg);left:0;right:0}
+#rx .tick{position:absolute;width:1px;height:6px;background:var(--fg)}
+#rx .tl{position:absolute;font:400 11px var(--f-mono);color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+#rx .rowname{position:absolute;left:0;font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#rx .band{position:absolute;height:8px;border-radius:4px;opacity:.45}
+#rx .handle{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);pointer-events:none}
+#rx .handle::after{content:"";position:absolute;bottom:-5px;left:-6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--panel)}
+#rx .zone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--grid) 6px 7px);pointer-events:none}
+#rx .zlabel{position:absolute;font:400 10.5px var(--f-mono);color:var(--muted);white-space:nowrap}
+#detail{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:13.5px;min-height:56px}
+#detail ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px}
+#detail li{color:var(--muted)} #detail li b{color:var(--fg);font-weight:500}
+/* 2: fresnel */
+.plots{display:flex;flex-direction:column;gap:16px}
+svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+svg .gl{stroke:var(--grid);stroke-width:1} svg .ax{stroke:var(--muted);stroke-width:1}
+svg .cur{fill:none;stroke:var(--accent);stroke-width:2.5} svg .alt{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4}
+svg .dot{fill:var(--accent);stroke:var(--panel);stroke-width:2}
+table.anch{border-collapse:collapse;table-layout:fixed;width:100%;min-width:588px;font:12px var(--f-mono);font-variant-numeric:tabular-nums}
+table.anch td,table.anch th{padding:4px 8px 4px 0;border-bottom:1px solid var(--grid);text-align:left;font-weight:400;white-space:nowrap}
+table.anch th{color:var(--muted);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.anch-wrap{overflow-x:auto}
+/* 3: grid */
+.lab3{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.lab3{grid-template-columns:1fr}}
+canvas{display:block;max-width:100%;border-radius:8px;background:var(--sphere-bg)}
+#grid{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:5px;align-items:center}
+#grid .cell{border:2px solid transparent;border-radius:9px;padding:0;background:none;cursor:pointer;line-height:0}
+#grid .cell[aria-pressed=true]{border-color:var(--accent)}
+#grid canvas{width:100%;height:auto;aspect-ratio:1}
+#grid .hd{font:500 11px var(--f-mono);color:var(--muted);text-align:center;line-height:1.2}
+.note{font-size:12.5px;color:var(--muted);max-width:80ch}
+</style></head>
+<body>
+<section id="s2">
+  
+  <div class="row">
+    <label style="flex:1 1 220px">Specular <span class="mono" id="v2">0.50</span><input id="sl2" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+    <span id="pre2" class="row" style="gap:6px"></span>
+  </div>
+  <div class="row">
+    <span class="note" id="f90note"></span>
+  </div>
+  <div class="plots">
+    <svg id="svg2" viewBox="0 0 560 330" role="img" aria-label="Reflectance versus viewing angle"></svg>
+    <svg id="svg2b" viewBox="0 0 560 260" role="img" aria-label="F90 versus Specular"></svg>
+    <div class="anch-wrap"><table class="anch" id="anch"></table></div>
+  </div>
+</section>
+<script>
+(function(){
+/* ---------- shared formulas (chapter) ---------- */
+const f0Of=s=>0.08*s, sOf=f0=>f0/0.08;
+const iorOf=f0=>2/(1-Math.sqrt(Math.min(f0,0.99)))-1;
+const f0FromIor=n=>((n-1)/(n+1))**2;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+
+/* ---------- 2. Fresnel ---------- */
+let S2=.5,eng=true,logy=false;
+const PRE=[['Ice',.22],['Water',.25],['Skin',.35],['Default',.5],['Ruby',.95]];
+const pre2=document.getElementById('pre2');
+PRE.forEach(([n,s])=>{const b=document.createElement('button');b.type='button';b.textContent=n+' '+s;b.onclick=()=>{S2=s;sl2.value=s;draw2()};pre2.appendChild(b)});
+const sl2=document.getElementById('sl2');sl2.oninput=()=>{S2=+sl2.value;draw2()};
+const refl=(F0,F90,deg)=>{const c=Math.cos(deg*Math.PI/180);return F0+(F90-F0)*Math.pow(1-c,5)};
+const f90Of=F0=>Math.min(1,50*F0);
+const svg2=document.getElementById('svg2');
+const P={l:60,r:14,t:12,b:34,W:560,H:330};
+let hoverDeg=null,hoverSpec=null;const Q={l:60,r:14,t:12,b:34,W:560,H:260};
+function yS(v){const h=P.H-P.t-P.b;if(!logy)return P.t+(1-v)*h;const lv=Math.log10(clamp(v,.005,1));return P.t+(-lv/ (Math.log10(1/.005)))*h}
+function xS(d){return P.l+d/90*(P.W-P.l-P.r)}
+function draw2(){
+  document.getElementById('v2').textContent=S2.toFixed(2);
+  const F0=f0Of(S2),F90e=f90Of(F0);
+  let s='';
+  const yt=logy?[.005,.01,.02,.05,.1,.2,.5,1]:[0,.2,.4,.6,.8,1];
+  yt.forEach(v=>{const y=yS(v);s+=`<line class="gl" x1="${P.l}" x2="${P.W-P.r}" y1="${y}" y2="${y}"/><text x="${P.l-6}" y="${y+4}" text-anchor="end">${(v*100).toFixed(v<.01?1:0)}%</text>`});
+  for(let d=0;d<=90;d+=15){s+=`<line class="gl" x1="${xS(d)}" x2="${xS(d)}" y1="${P.t}" y2="${P.H-P.b}"/><text x="${xS(d)}" y="${P.H-P.b+16}" text-anchor="middle">${d}°</text>`}
+  s+=`<line class="ax" x1="${P.l}" x2="${P.l}" y1="${P.t}" y2="${P.H-P.b}"/><line class="ax" x1="${P.l}" x2="${P.W-P.r}" y1="${P.H-P.b}" y2="${P.H-P.b}"/>`;
+  s+=`<text x="${(P.l+P.W-P.r)/2}" y="${P.H-4}" text-anchor="middle">viewing angle from the normal (0° = face-on, 90° = grazing)</text>`;
+  const path=(F90)=>{let d='';for(let a=0;a<=90;a+=1){d+=(a?'L':'M')+xS(a).toFixed(1)+','+yS(refl(F0,F90,a)).toFixed(1)}return d};
+  const altF90=eng?1:f90Of(F0);
+  if(Math.abs(altF90-F90e)>1e-6||!eng){ /* show the other mode dashed when they differ */ }
+  const used=eng?F90e:1, other=eng?1:F90e;
+  if(Math.abs(used-other)>1e-6)s+=`<path class="alt" d="${path(other)}"/>`;
+  s+=`<path class="cur" d="${path(used)}"/>`;
+  const hd=hoverDeg;
+  if(hd!==null){const v=refl(F0,used,hd);s+=`<line class="ax" stroke-dasharray="3 3" x1="${xS(hd)}" x2="${xS(hd)}" y1="${P.t}" y2="${P.H-P.b}"/><circle class="dot" cx="${xS(hd)}" cy="${yS(v)}" r="5"/><text x="${Math.min(xS(hd)+8,P.W-96)}" y="${Math.max(yS(v)-8,P.t+12)}" style="fill:var(--fg)">${hd.toFixed(0)}° → ${(v*100).toFixed(1)}%</text>`}
+  s+=`<text transform="rotate(-90)" x="${-(P.t+(P.H-P.t-P.b)/2)}" y="13" text-anchor="middle" style="fill:var(--fg)">Reflectance (% of light reflected)</text>`;
+  const x0=xS(0),y0=yS(refl(F0,used,0)),x9=xS(90),y9=yS(refl(F0,used,90));
+  s+=`<circle class="dot" cx="${x0}" cy="${y0}" r="5"/><text x="${x0+10}" y="${y0-9}" style="fill:var(--fg)">F0 = ${(F0*100).toFixed(1)}%  (face-on, 0°)</text>`;
+  s+=`<circle class="dot" cx="${x9}" cy="${y9}" r="5"/><text x="${x9-10}" y="${y9+(used>=.99?16:4)}" text-anchor="end" style="fill:var(--fg)">F90 = ${(used*100).toFixed(0)}%  (grazing, 90°)</text>`;
+  s+=`<line class="cur" x1="${P.l+14}" x2="${P.l+40}" y1="${P.t+52}" y2="${P.t+52}"/><text x="${P.l+46}" y="${P.t+56}">engine curve (F90 = ${(used*100).toFixed(0)}%)</text>`;
+  if(Math.abs(used-other)>1e-6)s+=`<line class="alt" x1="${P.l+14}" x2="${P.l+40}" y1="${P.t+70}" y2="${P.t+70}"/><text x="${P.l+46}" y="${P.t+74}">if F90 stayed 1 (no fade)</text>`;
+  svg2.innerHTML=s;
+  document.getElementById('f90note').textContent=Math.abs(used-other)>1e-6?`Below F0 2% (Specular 0.25) the engine lowers F90, so the solid curve ends under 100%.`:'At F0 2% and above, F90 stays at 100%.';
+  // anchors table
+  const A=[0,45,60,75,85,90];
+  document.getElementById('anch').innerHTML='<tr><th>Angle</th>'+A.map(a=>`<th>${a}°</th>`).join('')+'</tr><tr><th>Reflect.</th>'+A.map(a=>`<td>${(refl(F0,used,a)*100).toFixed(1)}%</td>`).join('')+'</tr>';
+  // F90 panel: same style and hover as the main plot
+  const b=document.getElementById('svg2b');
+  const X=v=>Q.l+v*(Q.W-Q.l-Q.r),Y=v=>Q.t+(1-v)*(Q.H-Q.t-Q.b);
+  let q=`<rect x="${X(0)}" y="${Q.t}" width="${X(.25)-X(0)}" height="${Q.H-Q.t-Q.b}" fill="var(--grid)" opacity=".7"/>`;
+  [0,.2,.4,.6,.8,1].forEach(v=>q+=`<line class="gl" x1="${Q.l}" x2="${Q.W-Q.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${Q.l-6}" y="${Y(v)+4}" text-anchor="end">${(v*100).toFixed(0)}%</text>`);
+  [0,.25,.5,.75,1].forEach(v=>q+=`<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${Q.t}" y2="${Q.H-Q.b}"/><text x="${X(v)}" y="${Q.H-Q.b+16}" text-anchor="middle">${v}</text>`);
+  q+=`<line class="ax" x1="${Q.l}" x2="${Q.l}" y1="${Q.t}" y2="${Q.H-Q.b}"/><line class="ax" x1="${Q.l}" x2="${Q.W-Q.r}" y1="${Q.H-Q.b}" y2="${Q.H-Q.b}"/>`;
+  q+=`<text transform="rotate(-90)" x="${-(Q.t+(Q.H-Q.t-Q.b)/2)}" y="13" text-anchor="middle" style="fill:var(--fg)">F90 (reflectance at grazing angle)</text>`;
+  q+=`<text x="${(Q.l+Q.W-Q.r)/2}" y="${Q.H-4}" text-anchor="middle">Specular input (0.25 = F0 2%)</text>`;
+  q+=`<line class="alt" x1="${X(0)}" x2="${X(1)}" y1="${Y(1)}" y2="${Y(1)}"/>`;
+  q+=`<path class="cur" d="M${X(0)},${Y(0)} L${X(.25)},${Y(1)} L${X(1)},${Y(1)}"/>`;
+  q+=`<line class="cur" x1="${X(.3)}" x2="${X(.3)+26}" y1="${Y(.62)}" y2="${Y(.62)}"/><text x="${X(.3)+32}" y="${Y(.62)+4}">engine F90 = min(1, 4 × Specular)</text>`;
+  q+=`<line class="alt" x1="${X(.3)}" x2="${X(.3)+26}" y1="${Y(.5)}" y2="${Y(.5)}"/><text x="${X(.3)+32}" y="${Y(.5)+4}">if F90 stayed 1 (no fade)</text>`;
+  q+=`<text x="${X(0)+6}" y="${Y(.1)}">fade zone</text>`;
+  q+=`<circle class="dot" cx="${X(S2)}" cy="${Y(F90e)}" r="5"/>`;
+  if(hoverSpec!==null){const hs=hoverSpec,hv=Math.min(1,4*hs);q+=`<line class="ax" stroke-dasharray="3 3" x1="${X(hs)}" x2="${X(hs)}" y1="${Q.t}" y2="${Q.H-Q.b}"/><circle class="dot" cx="${X(hs)}" cy="${Y(hv)}" r="5"/><text x="${Math.min(X(hs)+8,Q.W-190)}" y="${Math.min(Y(hv)+22,Q.H-Q.b-6)}" style="fill:var(--fg)">Specular ${hs.toFixed(2)} → F90 ${(hv*100).toFixed(0)}%</text>`}
+  b.innerHTML=q;
+}
+svg2.addEventListener('pointermove',e=>{const r=svg2.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*P.W;hoverDeg=clamp((px-P.l)/(P.W-P.l-P.r)*90,0,90);draw2()});
+svg2.addEventListener('pointerleave',()=>{hoverDeg=null;draw2()});
+const svg2b=document.getElementById('svg2b');
+svg2b.addEventListener('pointermove',e=>{const r=svg2b.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*Q.W;hoverSpec=clamp((px-Q.l)/(Q.W-Q.l-Q.r),0,1);draw2()});
+svg2b.addEventListener('pointerleave',()=>{hoverSpec=null;draw2()});
+
+
+
+/* Grow the iframe to fit the widget (same origin only). */
+function fit(){try{const f=window.frameElement;if(f)f.style.height=(Math.ceil(document.body.getBoundingClientRect().height)+6)+'px'}catch(e){}}
+new ResizeObserver(fit).observe(document.body);window.addEventListener('load',fit);
+
+draw2();
+})();
+</script>
+</body></html>

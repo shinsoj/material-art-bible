@@ -1,6 +1,6 @@
 ## License
 
-© 2026 Your Name.
+© 2026 Irina Katnikova.
 
 - **Text and original images:** [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Full text in [LICENSE](LICENSE).
 - **Code examples:** [MIT](LICENSE-CODE). Free to use in any project, including commercial games.

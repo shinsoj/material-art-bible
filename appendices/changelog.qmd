@@ -1,0 +1,12 @@
+# Changelog {#sec-changelog .unnumbered}
+
+What changed in the book, newest first.
+
+## 2026-12-06 {#sec-changelog-2026-12-06 .unnumbered}
+
+- Added Base Color and Specular drafts with diagrams, Metallic reflectance diagram.
+- Color theme set up.
+
+## 2026-11-29 {#sec-changelog-2026-11-29 .unnumbered}
+
+- The online book is live (but empty).
