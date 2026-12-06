@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Material Art Bible",
     "section": "",
-    "text": "Preface\nBook is currently in WIP, weekly updates are planned.",
+    "text": "Preface\nBook is currently WIP, weekly updates are planned.",
     "crumbs": [
       "Preface"
     ]
@@ -26,7 +26,7 @@
     "section": "",
     "text": "2.1 Importance of color\nBase color (also called diffuse color) not only defines the color of the material but also how this surface reflects light. That’s why it’s important to keep the values in correct ranges.\nMaterials on the scene should represent the real materials, this will help you to avoid completely relighting the scene when proper materials appear. Working with bad materials may affect the lighting quality significantly. Having albedo values too dark is a common mistake, out of range values would not give enough of GI, breaking the lighting. Doesn’t matter if your game is stylized or not, following PBR workflow will improve your lighting quality and help you achieve your stylized yet believable result.\nEven seemingly flat-colored materials should have variety of hues, some paint splashes, glitter that adds realism to the sand accumulated in the crevices, some use and wear should be shown on the surface, it should not be perfect. Without it the surface would feel very flat, superficial and boring.",
     "crumbs": [
-      "Part 2: The PBR Channels",
+      "Part II: The PBR channels",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Base Color</span>"
     ]
   },
@@ -37,7 +37,7 @@
     "section": "2.2 sRGB and Linear color spaces",
     "text": "2.2 sRGB and Linear color spaces\nThe texture stores numbers in sRGB. The engine converts them to linear before any lighting math, because light adds up in linear.\n\n\n\n\n\n\n\nFigure 2.1: Converting a color between sRGB (what you paint) and linear (what the lighting math and material color fields use). Edit either side.\n\n\n\nIf you switch sRGB off on a texture, the colors will be washed out. Example below shows what happens to the color if the texture is saved incorrectly.\n\n\n\n\n\n\n\nFigure 2.2: A color texture imported with the sRGB flag off. Left: the color as painted in sRGB. Right: what the lighting math reads from the same numbers, and what that looks like on screen.\n\n\n\n\n2.2.1 Which numbers are sRGB and which are linear in the editor\nThis is where most confusion comes from, because both are used at the same time.\n\nColor textures (base color) are sRGB.\nData textures (roughness, metallic, normal, ambient occlusion, masks) are linear. Turn sRGB off.\nColor constants, parameters and light colors are using linear values, while Hex is in sRGB by default (you can change that to linear as well). The preview is also sRGB by default.\n\n\n\n\n\n\n\nFigure 2.3: The color picker uses linear values on channels, but Hex and Preview are in sRGB by default. Which is why mid-grey is set as 0.18.\n\n\n\n\n\n2.2.2 sRGB to Linear conversion\nsRGB to Linear conversion:\n\nL = \\begin{cases} \\dfrac{S}{12.92} & S \\le 0.04045 \\\\[6pt] \\left(\\dfrac{S + 0.055}{1.055}\\right)^{2.4} & S &gt; 0.04045 \\end{cases}\n\nBelow is HLSL from GammaCorrectionCommon.ush:\nhalf3 sRGBToLinear( half3 Color )\n{\n    return select(Color &gt; 0.04045,\n                  pow( abs(Color) * (1.0 / 1.055) + 0.0521327, 2.4 ),\n                  Color * (1.0 / 12.92));\n}\nand linear to sRGB would be:\n\nS = \\begin{cases} 12.92\\,L & L \\le 0.0031308 \\\\[6pt] 1.055\\,L^{1/2.4} - 0.055 & L &gt; 0.0031308 \\end{cases}\n\n\nThe gamma 2.2 shortcut\nA common simplification replaces both formulas with these:\n\nL \\approx S^{2.2} \\qquad S \\approx L^{1/2.2}\n\nJust keep in mind that this shortcut has certain error, mainly in the darker values:\n\n\n\n\n\n\n\nFigure 2.4: Exact sRGB to linear conversion compared with the gamma 2.2 shortcut",
     "crumbs": [
-      "Part 2: The PBR Channels",
+      "Part II: The PBR channels",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Base Color</span>"
     ]
   },
@@ -48,7 +48,7 @@
     "section": "2.3 Albedo and PBR",
     "text": "2.3 Albedo and PBR\n\n2.3.1 Measuring albedo\nLuminance is used to find the albedo value, it weights the channels by how much each one contributes to perceived brightness.\nLuminance Y of an image is calculated by applying a weighted formula to the linear RGB values of each pixel to match human perception, heavily favoring green:\n\nY = (0.2126 * linearR + 0.7152 * linearG + 0.0722 * linearB)\n\nThe formula is a dot product. Desaturation node with default parameters gives exactly the same result:\n\n\n\n\n\n\nFigure 2.5: Alt text\n\n\n\nWhich means all these options would give the same result:\n\n\n\n\n\n\nFigure 2.6: How to calculate luminance\n\n\n\n\n\n2.3.2 Albedo range\n\nA range for albedo for non-metals is from 0.04 to 0.87 (56-240 sRGB).\nAlbedo values for metals range from 0.5 to 0.98 (180 to 250 sRGB).\n\n\n\n\n\n\n\nFigure 2.7: The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.\n\n\n\nSummary:\n\nAlbedo that is too dark does not give a good global illumination. Very dark surfaces return almost no indirect light, it dies after one or two bounces, shadows go black, and the scene needs extra fill lights to look right.\nAlbedo that is too bright keeps too much light in the scene. Indirect light stays strong, contrast flattens, and highlights clip.\nThe effect is cumulative. One dark material barely matters. A whole environment of dark materials changes the lighting of everything in it.\n\nThis is true whether the game is realistic or stylized. A stylized look built on believable albedo values gets better lighting for free, and the style comes from color and shape, not from breaking the light.\n\n\n\n\n\n\n\nFigure 2.8: Albedo of common non-metal surfaces on an sRGB axis. The hatched areas outside the dashed lines are beyond the safe range, from coal (linear 0.04, sRGB 56) up to sRGB 240. Drag the handle to read an sRGB value and its linear equivalent.\n\n\n\nFor a non-metal, base color is the diffuse color. For a metal, there is no diffuse at all, and base color is the reflectance: how much light the surface reflects at each wavelength when you look straight at it. That is why metals sit in a narrow band on top of the range.\nThe table below lists Epic’s measured linear values and their sRGB equivalents:\n\n\n\n\n\n\n\n\n\n\nMetal\nSwatch\nLinear R, G, B (Epic measured)\nsRGB\nHex\n\n\n\n\nIron\n\\textcolor{#C5C7C8}{\\rule{2.5em}{1em}}\n0.560, 0.570, 0.580\n197, 199, 200\n#C5C7C8\n\n\nSilver\n\\textcolor{#FCFAF5}{\\rule{2.5em}{1em}}\n0.972, 0.960, 0.915\n252, 250, 245\n#FCFAF5\n\n\nAluminum\n\\textcolor{#F5F6F6}{\\rule{2.5em}{1em}}\n0.913, 0.921, 0.925\n245, 246, 246\n#F5F6F6\n\n\nGold\n\\textcolor{#FFE39D}{\\rule{2.5em}{1em}}\n1.000, 0.766, 0.336\n255, 227, 157\n#FFE39D\n\n\nCopper\n\\textcolor{#FAD1C2}{\\rule{2.5em}{1em}}\n0.955, 0.637, 0.538\n250, 209, 194\n#FAD1C2\n\n\nChromium\n\\textcolor{#C4C5C4}{\\rule{2.5em}{1em}}\n0.550, 0.556, 0.554\n196, 197, 196\n#C4C5C4\n\n\nNickel\n\\textcolor{#D4CDC0}{\\rule{2.5em}{1em}}\n0.660, 0.609, 0.526\n212, 205, 192\n#D4CDC0\n\n\nTitanium\n\\textcolor{#C2BBB3}{\\rule{2.5em}{1em}}\n0.542, 0.497, 0.449\n194, 187, 179\n#C2BBB3\n\n\nCobalt\n\\textcolor{#D5D4D0}{\\rule{2.5em}{1em}}\n0.662, 0.655, 0.634\n213, 212, 208\n#D5D4D0\n\n\nPlatinum\n\\textcolor{#D6D1C9}{\\rule{2.5em}{1em}}\n0.672, 0.637, 0.585\n214, 209, 201\n#D6D1C9",
     "crumbs": [
-      "Part 2: The PBR Channels",
+      "Part II: The PBR channels",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Base Color</span>"
     ]
   },
@@ -59,7 +59,7 @@
     "section": "2.4 From Base Color to the light you see",
     "text": "2.4 From Base Color to the light you see\nEach color channel loses light separately, so bounced light becomes more saturated with every bounce.\nWhat you get at the end is an amount of light, in linear numbers. Before it reaches your screen it is multiplied by the exposure, passed through the tone mapper and converted back to sRGB.",
     "crumbs": [
-      "Part 2: The PBR Channels",
+      "Part II: The PBR channels",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Base Color</span>"
     ]
   },
@@ -70,7 +70,7 @@
     "section": "",
     "text": "3.1 What Specular actually is\nSpecular is the strength of the reflection when you look straight at the surface of a non-metal.\nPhysically, it is the reflectance at normal incidence, called F0, and F0 is set by the material’s refractive index (IOR), not by how the surface looks or feels.\nWhat F0 and F90 are:\nThe engine converts the Specular input to F0 with one multiplication:\nF_0 = 0.08 \\times \\text{Specular}\nThat is why the slider covers 0% to 8%. Specular 0.5 gives F0 = 0.04, which means that 4% of the light hitting the surface head-on is reflected. And that is a reflectance of most common materials.\nIt then blends that value with Base Color by Metallic. For a non-metal, F0 is a gray number, and for a metal, F0 is the Base Color itself, and Specular is not read.",
     "crumbs": [
-      "Part 2: The PBR Channels",
+      "Part II: The PBR channels",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Specular</span>"
     ]
   },
@@ -81,7 +81,7 @@
     "section": "",
     "text": "F0 is the reflectance when you look straight at the surface, along the normal (face-on, 0°). The name means “Fresnel at 0 degrees”.\nF90 is the reflectance when you look at a grazing angle (90° from the normal). Physically, nearly every smooth surface reflects close to 100% there, so F90 is 1.\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 3.1: Schlick approximation against the full Fresnel equations for the same Specular.\n\n\n\n\n3.1.1 F90 drops below 0.25 Specular\nTextbook F90 usually equals 1, so every ordinary material reaches full reflection at grazing angles. Unreal uses:\n\nF_{90} = \\text{saturate}(50 \\times F_0)\n\nBut, for anything below 2% F0 (Specular 0.25 and lower), F90 falls: F90 = 4 × Specular. Specular 0.125 gives half the grazing reflection, 0.05 gives 20%, and 0 gives none. The engine treats a reflectance under 2% as “physically impossible” and handles it as micro-occlusion that blocks the reflection.\nDiagrams below shows how reflectance and F90 specifically changes with Specular in Unreal.\n\n\n\n\n\n\n\nFigure 3.2: How reflection changes with angle.\n\n\n\n\n\n3.1.2 Specular range\nReal materials projected on Specular range.\n\n\n\n\n\n\n\nFigure 3.3: Specular, F0 and IOR on one axis. Every material with its own value has its own marker, and materials that share a value share one marker. Drag the axis or type a value to read the three numbers together. The shaded area is where the engine lowers F90.\n\n\n\nThe exceptions are easy to remember:\n\nlow-IOR materials such as water, ice, skin are lower.\nGemstones are higher.\nFor everything else — leave the default and spend your time on roughness.\n\nYou don’t need to memorize hair value as it’s using its own shading model and it uses correct keratin IOR.\n\n\n3.1.3 Cavity\nOne specific valid reason to adjust default Specular is a cavity map.\nSmall-scale geometry that exists only in the high-poly mesh and is baked into the normal map never gets real-time shadows. To bring that small-scale shadowing back, Epic suggests multiplying a cavity map (an AO map with a very short trace distance) into both outputs: Base Color = Cavity × old Base Color, and Specular = Cavity × 0.5.\nKeep it subtle, because darkening both outputs strongly in the same crevices makes them look dirty and flat.\n\n\n3.1.4 When values go wrong\nSometimes Artists are reasoning the change of Specular in various ways.\n\nSpecular too low\nLowered to get a matte look, to hide a too-bright base color, or to calm noisy highlights. Or a Specular texture imported with sRGB on.\nSome examples:\n\n“I want it more matte”\n“It is dusty”\n“I dim it for fabric”\n“I dim it because lighting is broken”\n\nHow it looks: Chalky, flat, “dead” surface. Reflections of the environment disappear and the form is lost, especially at grazing angles.\nGo back to 0.5 (or material’s correct value from the chart).\nRaise roughness for matte. Check the base color. Fix noisy highlights in the normal and roughness. Fix lighting, especially check the reflections with a chrome sphere.\nThe more you hack, the more difficult and time consuming it gets to fix everything later, because more and more dependencies are created between each hacked solution, which start to fall apart as you try to fix one of them.\n\n\nSpecular zero\nZero looks like no reflection at all, unlit, fake and painted on.\nNever do 0 for a real material — use high roughness. (Unless you’re doing something highly stylized on purpose)\n\n\nSpecular too high\nExamples:\n\n“I want it shinier”\n“It is wet”\n\nHow it looks: The highlight gets brighter, which looks like a plastic coating or a glow. Lower the roughness instead.\nGo back to 0.5 (or material’s correct value from the chart).\nWetness lowers roughness and darkens the base color. Glossy look comes from the smooth surface, not from Specular.",
     "crumbs": [
-      "Part 2: The PBR Channels",
+      "Part II: The PBR channels",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Specular</span>"
     ]
   },
@@ -92,7 +92,7 @@
     "section": "3.2 Hair ️Shading model",
     "text": "3.2 Hair ️Shading model\nKeratin (the structural protein in human hair, nails, skin’s outer layer, and bird feathers) is commonly assigned an index of refraction of 1.55.\nIn Unreal, the hair model does not use F0 = 0.08 × Specular. Its Fresnel term has a fixed index of refraction of 1.55 written into the shader, which is F0 = ((1 − 1.55) / (1 + 1.55))², about 4.65%. So the physics is already in the model. Specular only multiplies the primary reflection lobe by 2 × Specular. At the default 0.5 the factor is exactly 1, so 0.5 is neutral, and 0.6 would make the main highlight 20% brighter.\n// Engine/Shaders/Private/HairBsdf.ush\nfloat Hair_F(float CosTheta)\n{\n  const float n = 1.55;\n  const float F0 = Pow2((1 - n) / (1 + n));\n  return F0 + (1 - F0) * Pow5(1 - CosTheta);\n}\n\n// in the R (primary reflection) lobe:\nfloat Fp = Hair_F(sqrt(saturate(0.5 + 0.5 * VoL)));\nS += Mp * Np * Fp * (GBuffer.Specular * 2) * lerp(1, Backlit, saturate(-VoL));",
     "crumbs": [
-      "Part 2: The PBR Channels",
+      "Part II: The PBR channels",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Specular</span>"
     ]
   },
@@ -103,7 +103,7 @@
     "section": "",
     "text": "Figure 4.1: Reflectance of a metal by viewing angle, per color channel, against a non-metal. Pick a metal, then move Metallic to see F0 blend between the two recipes.",
     "crumbs": [
-      "Part 2: The PBR Channels",
+      "Part II: The PBR channels",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Metallic</span>"
     ]
   },
@@ -114,7 +114,7 @@
     "section": "",
     "text": "Figure 5.1: Classic Specular to Substrate F0. Type a material, a Specular value or an IOR, and read the gray F0 to enter in Substrate.",
     "crumbs": [
-      "Part 2: The PBR Channels",
+      "Part VI: Substrate",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Substrate</span>"
     ]
   },
