@@ -18,6 +18,7 @@ book:
     - part: "Part I: Foundations"
       chapters:
         - chapters/basics.qmd
+        - chapters/texture.qmd
 
     - part: "Part II: The PBR channels"
       chapters:

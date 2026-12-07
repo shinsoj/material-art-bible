@@ -8,6 +8,10 @@ Materials on the scene should represent the real materials, this will help you t
 
 Even seemingly flat-colored materials should have variety of hues, some paint splashes, glitter that adds realism to the sand accumulated in the crevices, some use and wear should be shown on the surface, it should not be perfect. Without it the surface would feel very flat, superficial and boring.
 
+### **Guidance**
+
+Colors are also used to guide the player. Certain colors and decals are often selected by developers to mark the interactables and ledges. For example, in God of War Ragnarök, yellow color is showing something we can move, and decals of runes showing the ledges.
+
 ## sRGB and Linear color spaces
 
 The texture stores numbers in sRGB. The engine converts them to linear before any lighting math, because light adds up in linear.
@@ -83,7 +87,7 @@ Exact sRGB to linear conversion compared with the gamma 2.2 shortcut
 :::
 :::
 
-## Albedo and PBR {#sec-albedo}
+## Albedo and PBR
 
 ### Measuring albedo
 
@@ -148,3 +152,5 @@ The table below lists Epic’s measured linear values and their sRGB equivalents
 Each color channel loses light separately, so bounced light becomes more saturated with every bounce.
 
 What you get at the end is an amount of light, in linear numbers. Before it reaches your screen it is multiplied by the exposure, passed through the tone mapper and converted back to sRGB.
+
+![Alt text](../images/base-color/bounce-grid.png){#fig-bounce-grid}

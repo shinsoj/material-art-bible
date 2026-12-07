@@ -1,0 +1,44 @@
+# Texture {#sec-texture}
+
+## What is a texture
+
+### A texture describes the surface, not the picture
+
+A photograph records light that arrived at a camera. A material texture records what the surface is made of, so the renderer can work out the light later. That difference decides what goes into the texture. Shadows, ambient occlusion, and highlights that are baked into base color are lighting stored in the wrong place: the engine will add its own shadows and reflections on top, and the surface ends up lit twice. The chapter on albedo covers how to measure whether a base color texture is clean.
+
+It helps to treat each map as the answer to one question:
+
+| Map | Question it answers at each point |
+| --- | --- |
+| Base color | What color does this surface scatter diffusely (or, for a metal, reflect)? |
+| Roughness | How spread out is the reflection? |
+| Metallic | Is this point metal or not? |
+| Normal | Which way does the small-scale surface face? |
+| Ambient occlusion | How hidden is this point from ambient light? |
+| Mask | Which layer, or which part of an effect, applies here? |
+
+### Texture and scale
+
+A texture size such as 2048 by 2048 means nothing until you say how large the surface is. The useful number is texels per meter, called texel density:
+
+$$
+\text{texel density} = \frac{\text{texels across}}{\text{meters across}}
+$$
+
+The same 2048 texel texture across a 2 meter door gives 1024 texels per meter, about one texel per millimeter. Stretched across a 20 meter wall it gives 102.4 texels per meter, about one texel per centimeter. Same file, same compression, very different sharpness. The Texel Density chapter covers how to choose and enforce a number. For this chapter the point is that every texture carries an unspoken claim about size, and a good texture matches the size of the object it is on.
+
+Scale also tells you which tool should carry which detail. As a guideline, large forms belong in the mesh, medium relief belongs in the normal map, and the finest variation belongs in roughness and base color.
+
+- How far is the gameplay camera?
+- Are there any closeups?
+- Are there cinematics that require higher quality of the materials?
+
+The same wall is seen from one meter and from fifty. At fifty meters, many texels fall inside one screen pixel, so the pixel can only show their average. Fine contrast that looked rich up close fades into a flat tone at a distance. That means you should not only focus on the finest details visible only when you're staring at it up close, but also on larger shapes that woiuld give a good detail on the distance, rather than noise.
+
+If you're working on a project with a very distant camera, then spending time on microdetail is a waste of time, and you should focus of larger detail of the scene.
+
+If you're working on a project with a lot of closeups, you should consider having a transition between micto and macro details in materials to support different distances of camera.
+
+### Tiling or unique
+
+A tiling texture repeats across a surface and gets its variety from the material. A unique texture is painted or baked for one object. Tiling saves memory and keeps density high. Unique textures give control over every area and cost memory in proportion to their size. Real projects use both, and the tiling and breakup chapter is where the working methods live.
