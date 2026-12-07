@@ -25,7 +25,6 @@ input[type=number]{width:84px;font:500 14px var(--f-mono);background:var(--bg);c
 #vx .lab .nm{flex:1;min-width:0}
 #vx .th{position:absolute;font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg);transform:translateX(-50%)}
 #vx .tl{position:absolute;font:400 11px var(--f-mono);color:var(--muted);transform:translateY(-50%);white-space:nowrap;text-align:center}
-#vx .zone{position:absolute;left:0;width:100%;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);pointer-events:none}
 #vx .zlabel{position:absolute;font:400 10.5px var(--f-mono);color:var(--muted);white-space:nowrap;pointer-events:none}
 #vx .brk{position:absolute;left:0;right:0;border-top:1px dashed var(--muted);pointer-events:none}
 #vx .handle{position:absolute;height:2px;background:var(--accent);pointer-events:none}
@@ -110,12 +109,17 @@ function build(){
   const line=(x1,y1,x2,y2,c,w)=>mk('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||1});
   const col={low:css('--low'),mid:css('--mid'),high:css('--high')};
   const el=(cls,txt,st)=>{const e=document.createElement('div');e.className=cls;if(txt!=null)e.textContent=txt;Object.assign(e.style,st||{});vx.appendChild(e);return e};
-  // safe range zones
-  el('zone','',{top:yOf(255)+'px',height:(yOf(SAFE_HI)-yOf(255))+'px'});
-  el('zone','',{top:yOf(SAFE_LO)+'px',height:(yOf(SMIN)-yOf(SAFE_LO))+'px'});
+  // range end lines: safe range for non-metals (muted), range of metals (metals node color)
+  const mg=G.find(g=>g.items.some(i=>i.n==='Metals')), mcol=col[mg.fam];
   el('brk','',{top:yOf(SAFE_HI)+'px'});el('brk','',{top:yOf(SAFE_LO)+'px'});
-  el('zlabel','Above safe range (sRGB 240)',{right:'6px',top:(yOf(SAFE_HI)-16)+'px'});
-  el('zlabel','Below safe range (linear 0.04, sRGB 56)',{right:'6px',top:(yOf(SAFE_LO)+4)+'px'});
+  el('zlabel','Safe range for non-metals, upper limit',{right:'6px',top:(yOf(SAFE_HI)+4)+'px'});
+  el('zlabel','Safe range for non-metals, lower limit',{right:'6px',top:(yOf(SAFE_LO)+4)+'px'});
+  const ACC_LO=l2s(0.02);
+  el('brk','',{top:yOf(ACC_LO)+'px',borderTopColor:col.low});
+  el('zlabel','Acceptable range for non-metals, lower limit',{right:'6px',top:(yOf(ACC_LO)+4)+'px',color:col.low});
+  el('brk','',{top:yOf(mg.shi)+'px',borderTopColor:mcol});el('brk','',{top:yOf(mg.slo)+'px',borderTopColor:mcol});
+  el('zlabel','Metals, brightest',{right:'6px',top:(yOf(mg.shi)-16)+'px',color:mcol});
+  el('zlabel','Metals, darkest',{right:'6px',top:(yOf(mg.slo)+4)+'px',color:mcol});
   // axis
   line(xA,TOP-8,xA,yOf(SMIN)+4,css('--fg'),2);
   [['Linear',xA-86],['sRGB',xA-38]].forEach(([t,x])=>el('th',t,{left:x+'px',top:'8px'}));
