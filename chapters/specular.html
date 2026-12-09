@@ -282,8 +282,18 @@ window.Quarto = {
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">Part VII: Production</span></span>
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII: Production</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/material-artist-role.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Material Artist Role</span></span></a>
+  </div>
+</li>
+      </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
@@ -328,7 +338,7 @@ window.Quarto = {
   <li><a href="#cavity" id="toc-cavity" class="nav-link" data-scroll-target="#cavity"><span class="header-section-number">6.1.3</span> Cavity</a></li>
   <li><a href="#when-values-go-wrong" id="toc-when-values-go-wrong" class="nav-link" data-scroll-target="#when-values-go-wrong"><span class="header-section-number">6.1.4</span> When values go wrong</a></li>
   </ul></li>
-  <li><a href="#hair-shading-model" id="toc-hair-shading-model" class="nav-link" data-scroll-target="#hair-shading-model"><span class="header-section-number">6.2</span> Hair ️Shading model</a></li>
+  <li><a href="#specular-in-hair-shading-model" id="toc-specular-in-hair-shading-model" class="nav-link" data-scroll-target="#specular-in-hair-shading-model"><span class="header-section-number">6.2</span> Specular in Hair ️Shading model</a></li>
   </ul>
 </nav>
     </div>
@@ -399,6 +409,7 @@ Figure&nbsp;6.2: How reflection changes with angle.
 </figcaption>
 </figure>
 </div>
+<p>That’s why when you’re setting low Specular values, the object loses its highlights and its Fresnel rim. It reads dull, flat and fake.</p>
 </section>
 <section id="specular-range" class="level3" data-number="6.1.2">
 <h3 data-number="6.1.2" class="anchored" data-anchor-id="specular-range"><span class="header-section-number">6.1.2</span> Specular range</h3>
@@ -430,42 +441,70 @@ Figure&nbsp;6.3: Specular, F0 and IOR on one axis. Every material with its own v
 </section>
 <section id="when-values-go-wrong" class="level3" data-number="6.1.4">
 <h3 data-number="6.1.4" class="anchored" data-anchor-id="when-values-go-wrong"><span class="header-section-number">6.1.4</span> When values go wrong</h3>
-<p>Sometimes Artists are reasoning the change of Specular in various ways.</p>
-<section id="specular-too-low" class="level4">
-<h4 class="anchored" data-anchor-id="specular-too-low">Specular too low</h4>
-<p>Lowered to get a matte look, to hide a too-bright base color, or to calm noisy highlights. Or a Specular texture imported with sRGB on.</p>
-<p>Some examples:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mistake</th>
+<th>What it looks like</th>
+<th>Usual cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Too low</strong> (below about 0.3 on a non-metal)</td>
+<td>Chalky, flat, “dead” surface. Reflections of the environment disappear and the form is lost, especially at grazing angles.</td>
+<td>Lowered to get a matte look, to hide a too-bright base color, or to calm noisy highlights. Or a Specular texture imported with sRGB on.</td>
+<td>Back to 0.5. Raise roughness for matte. Check the base color. Fix noisy highlights in the normal and roughness.</td>
+</tr>
+<tr class="even">
+<td><strong>Zero</strong></td>
+<td>The material loses its reflection entirely and looks unlit and painted on.</td>
+<td>Set to 0 on diffuse surfaces such as fabric, dust, or concrete.</td>
+<td>Never use 0 for a real material. Use high roughness.</td>
+</tr>
+<tr class="odd">
+<td><strong>Too high</strong> (above about 0.65 on a non-metal)</td>
+<td>Plastic-coated, shrink-wrapped, glowing edges.</td>
+<td>Raised to get “more shine,” or carried over from an older specular-map workflow.</td>
+<td>Back to 0.5. Lower roughness for shine and add roughness variation.</td>
+</tr>
+<tr class="even">
+<td><strong>Fake metal</strong></td>
+<td>Pale, hard reflections that are neither metal nor plastic.</td>
+<td>Specular pushed to 1 to make something look metallic.</td>
+<td>Use the Metallic input with a black and white mask.</td>
+</tr>
+<tr class="odd">
+<td><strong>Specular on metals</strong></td>
+<td>No change at all.</td>
+<td>Specular does nothing at Metallic 1.</td>
+<td>Control a metal with base color and roughness.</td>
+</tr>
+</tbody>
+</table>
+<p>Sometimes Artists are reasoning the change of Specular in various ways. Some examples:</p>
 <ul>
 <li>“I want it more matte”</li>
 <li>“It is dusty”</li>
 <li>“I dim it for fabric”</li>
 <li>“I dim it because lighting is broken”</li>
-</ul>
-<p>How it looks: Chalky, flat, “dead” surface. Reflections of the environment disappear and the form is lost, especially at grazing angles.</p>
-<p>Go back to 0.5 (or material’s correct value from the chart).</p>
-<p>Raise roughness for matte. Check the base color. Fix noisy highlights in the normal and roughness. Fix lighting, especially check the reflections with a chrome sphere.</p>
-<p>The more you hack, the more difficult and time consuming it gets to fix everything later, because more and more dependencies are created between each hacked solution, which start to fall apart as you try to fix one of them.</p>
-</section>
-<section id="specular-zero" class="level4">
-<h4 class="anchored" data-anchor-id="specular-zero">Specular zero</h4>
-<p>Zero looks like no reflection at all, unlit, fake and painted on.</p>
-<p>Never do 0 for a real material — use high roughness. (Unless you’re doing something highly stylized on purpose)</p>
-</section>
-<section id="specular-too-high" class="level4">
-<h4 class="anchored" data-anchor-id="specular-too-high">Specular too high</h4>
-<p>Examples:</p>
-<ul>
 <li>“I want it shinier”</li>
 <li>“It is wet”</li>
 </ul>
-<p>How it looks: The highlight gets brighter, which looks like a plastic coating or a glow. Lower the roughness instead.</p>
-<p>Go back to 0.5 (or material’s correct value from the chart).</p>
-<p>Wetness lowers roughness and darkens the base color. Glossy look comes from the smooth surface, not from Specular.</p>
+<p>The more you hack, the more difficult and time consuming it gets to fix everything later, because more and more dependencies are created between each hacked solution, which start to fall apart as you try to fix one of them.</p>
+<p>Check the base color. Fix noisy highlights in the normal and roughness. Fix lighting, especially check the reflections with a chrome sphere.</p>
+<p><strong>Never work around a broken lighting by breaking materials.</strong></p>
 </section>
 </section>
-</section>
-<section id="hair-shading-model" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="hair-shading-model"><span class="header-section-number">6.2</span> Hair ️Shading model</h2>
+<section id="specular-in-hair-shading-model" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="specular-in-hair-shading-model"><span class="header-section-number">6.2</span> Specular in Hair ️Shading model</h2>
 <p><strong>Keratin</strong> (the structural protein in human hair, nails, skin’s outer layer, and bird feathers) is commonly assigned an index of refraction of 1.55.</p>
 <p>In Unreal, the hair model does not use <code>F0 = 0.08 × Specular</code>. Its Fresnel term has a fixed index of refraction of 1.55 written into the shader, which is <code>F0 = ((1 − 1.55) / (1 + 1.55))²</code>, about 4.65%. So the physics is already in the model. Specular only multiplies the primary reflection lobe by 2 × Specular. At the default 0.5 the factor is exactly 1, so 0.5 is neutral, and 0.6 would make the main highlight 20% brighter.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Engine/Shaders/Private/HairBsdf.ush</span></span>
