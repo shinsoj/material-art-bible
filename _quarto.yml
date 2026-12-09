@@ -18,6 +18,8 @@ book:
     - part: "Part I: Foundations"
       chapters:
         - chapters/basics.qmd
+        - chapters/references-research.qmd
+        - chapters/art-bible.qmd
         - chapters/texture.qmd
 
     - part: "Part II: The PBR channels"
@@ -35,6 +37,7 @@ book:
     - references.qmd
   appendices:
     - appendices/changelog.qmd
+    - appendices/progress.qmd
 
 bibliography: references.bib
 

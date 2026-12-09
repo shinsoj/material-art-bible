@@ -1,1 +1,132 @@
 # Basics {#sec-basics}
+
+As an Artist, you need to have a strong background in Art History, Color Theory, Composition. These are the basics.
+
+Art theory can sound far away from node graphs and texture sets, but almost every piece of feedback a material artist gets is art theory in disguise. “It looks noisy” is about visual hierarchy. “It reads as plastic” is about light and surface response. “It doesn’t sit in the scene” is about color and value. These are the areas worth studying, what each one gives you, and a simple way to practice it.
+
+## Art Background
+
+#### Value, light and form
+
+Value is how light or dark something is, separate from its color. Learn how light falls on form: the light side, the shadow side, the core shadow, reflected light, cast shadows and highlights. Learn how a smooth surface and a rough one respond differently to the same light.
+
+**For materials:** roughness, normal maps and base color all change how a surface breaks up light. A material with good value structure reads clearly in grayscale and at a distance. One without it turns to mush. It also helps you separate what belongs in the material (the surface) from what belongs to the lighting.
+
+**Practice:** look at your materials and references in grayscale, and squint at them. If you can’t tell the main forms and zones apart in grayscale, color won’t save it.
+
+#### Color theory
+
+Hue, saturation and value as separate controls; color temperature; color harmony and schemes; local color versus the color of the light; simultaneous contrast (how neighboring colors change each other); and how atmosphere desaturates and shifts distant colors.
+
+**For materials:** base color is local color, the color of the surface itself without lighting, and it has to work in every lighting condition the game uses. Color theory is also what makes a set of materials feel like one palette instead of a pile of individually nice textures. The Color schemes section of the Base color chapter builds on this.
+
+**Practice:** take a screenshot from a game or film you admire and pick out its palette, five to seven colors. Then check which of your own materials would fit into that palette and which would break it.
+
+#### Shape and form language
+
+The overall shapes of things, their silhouettes and proportions, and the character they carry: sharp and angular versus soft and rounded, heavy versus light.
+
+**For materials:** normal maps, height maps and wear patterns carry shape language too. Chipped, angular damage tells a different story from soft, rounded erosion. Matching the shape language of the art direction is what makes a material belong to the game’s world.
+
+#### Art history and styles
+
+Art movements, architectural styles and decorative arts from different periods and regions.
+
+**For materials:** environments are full of specific styles, and getting them right is what makes a place believable. A 1900s Sicilian interior needs the patterns and color schemes of Stile Liberty, not a generic “old” look. Knowing the history also gives you vocabulary to find better references.
+
+**Practice:** for each project, spend time on the real-world period and region it is based on: architecture, interiors, craft techniques and materials used at the time.
+
+#### How materials behave and age
+
+This is the material science part: how different materials reflect and absorb light, how they react to water, heat, sun and use, and how they were made in the first place.
+
+**For materials:** it is the difference between a texture that looks right and one that is right. Rust, patina, wet surfaces and wear all follow physical rules, covered in the chapters on metals, roughness and wetness.
+
+**Practice:** photograph the same surface in different conditions, dry and wet, in sun and in shade, new and old, and compare what changes.
+
+#### Photography basics
+
+Exposure, white balance, lenses and how a camera sees differently from the eye.
+
+**For materials:** almost every reference you use is a photograph. Knowing how exposure and white balance shift colors and values helps you read references correctly and take your own calibrated ones.
+
+#### The language of critique
+
+The vocabulary to talk about images: value, saturation, contrast, rhythm, focal point, readability.
+
+**For materials:** feedback from a lead or art director is given in this language. If “push the value contrast in the wear” or “it’s too busy at mid-distance” doesn’t translate into concrete changes in your graph, you will struggle with every review. Being able to describe your own work in these terms also makes you a better reviewer for others.
+
+#### Where to start
+
+A few classic books cover most of this:
+
+- *Color and Light*, James Gurney: the most directly useful for material artists.
+- *Interaction of Color*, Josef Albers: how colors affect each other.
+- *Drawing on the Right Side of the Brain*, Betty Edwards: a good start for learning to observe.
+- *Framed Ink*, Marcos Mateu-Mestre: composition, in a way that translates well to games.
+
+
+### **Lack of art background consequences**
+
+Later in my career I started noticing more and more examples when artists seem lacking that actual art background, which is surprising. My assumption is that nowadays the technologies become more and more available, so anyone can start creating, without spending too much time studying.
+
+But we seem to forget that **not the tools are doing the art, we are doing it.**
+
+Even though we’re all working in digital art and a lot of things are done automatically for us — **lack of understanding of art theory is visible in what you do.**
+
+Knowing how to combine few nodes to get some material and apply it on an asset, doesn’t make you a material artist, it’s a “programmers art”, purely technical. A good material artist must have **artistic vision and taste,** which they apply to building those graphs.
+
+If you don’t know the difference between materials, your materials will look superficial, plastic and outdated. **If you don’t know or understand certain art theory, you would not be able to address the feedback given by your Lead or Art Director.** Which is a drawback.
+
+# **What a Material Artist does?**
+
+Here I’m focusing on Unreal-based work, since it’s my field of expertise. Requirements may vary in other studios with proprietary engines. This list is compiled from multiple jobs requirements, to represent most common overview of Material Artist work.
+
+In different projects you can be in different team - Environment Art or Tech Art. Depending on that, you may be asked for a different skillset, but even as a part of Environment Art team you must know all the technical details, to be able to support the team with advanced materials, not only with textures making.
+
+Your daily tasks may include:
+
+- Creating high-quality **textures** using tools, such as Substance Designer / Painter, ZBrush & Photoshop.
+- Making **different types of surfaces** (for example architectural or organic)
+- Making **smart materials** in Substance
+- Creating **UVs** and **baking** textures
+- Making game-ready master materials (ability to **develop complex advanced shaders, or a material system for a project** is required for Senior\Principal)
+- Building and maintaining a high-quality **PBR material library**
+- **Optimization** of shaders, understanding of how shaders affect the performance and how to keep them within budgets
+- Defining studio texturing **standards**
+- **Profiling** materials
+- Writing **documentation and standards**
+
+**Collaboration** is a huge part of daily work. If you’re not a very people-person and prefer to work in your own pace and your own way, a freelance might be a better option rather than trying to fit into a team, where you’ll be expected to communicate and adapt a lot. These are the collaborations you can be having within a team:
+
+- working closely with the **Art Director** and **Art Lead** to achieve a **consistent look for the visuals** (seeking feedback is a must)
+- collaborating with **Tech Art** to develop **advanced shaders** and material art **pipelines,** as well as support on gameplay-related shaders (certain material effects that are triggered in game)
+- collaborating with Technical Artists to **optimize** shader math and ensure **materials run efficiently without sacrificing visual quality**
+- working closely with **Environment \ Level \ 3D Artists** to create either tileable and unique textures and masks
+- **mentorship, artistic and technical guidance** to junior/regular artists (as Senior) as well as **growing together as a team**
+- working with **VFX artists** on shared material functions and gameplay effects that drive material parameters (dissolve, damage, burn, wetness from weather)
+- working with **Character Artists** on skin, hair, eye and cloth materials, and keeping shared master materials consistent between characters and environments
+- working with **Lighting Artists** when a material only breaks under certain light, so the fix lands in the right place: the material or the lighting
+- working with **Rendering Engineers** (together with Tech Art) to keep shader content within performance targets
+- reviewing work from **outsourcing partners**: checking their textures and materials against the project’s PBR values, texel density, naming and compression settings before they go into the game
+
+Requirements for anyone applying to a position:
+
+- a **portfolio** of realistic/stylized, high-quality, game-ready materials/textures
+- skills in **Substance Designer/Substance Painter/ZBrush/Photoshop** (expert skills for Senior position)
+- **strong understanding of PBR** rendering and the interaction between materials and lighting.
+- ability to work with **concepts** and **references**
+- understanding of material **graphs**, modes and how shaders work to be able to maintain them
+- great understanding of next-gen asset creation **workflow**
+- deep understanding of **art fundamentals** and **design**, a keen eye for **composition**, **shape**, **color** and **detail**
+
+If you’re only doing textures, you’re a **texture artist** (this might not be the case in other studios, especially if they are using custom engines where shaders are done entirely by techart, for example, so position name and description might be different).
+
+### Seniority levels
+
+| Level | Scope of work | Material system | Team and communication |
+| --- | --- | --- | --- |
+| Junior | Single textures and material instances, with detailed guidance and regular reviews | Uses existing master materials correctly; learns the project’s  standards | Asks for feedback early and applies it; learns the vocabulary of critique |
+| Mid | Whole material sets for an area or asset type, with little supervision | Extends master materials and material functions; spots performance problems in own work | Takes initiative and explains own decisions; works directly with other departments |
+| Senior | Owns a material domain (for example terrain, architecture, characters) from look to budget | Designs and maintains complex master materials; profiles and optimizes; writes documentation and best practices | Reliable expert in at least one area; mentors juniors; gives feedback; works with Tech Art and Rendering Engineers on performance targets |
+| Lead / Principal | The material quality bar for the whole project | Defines the material and shader architecture and pipelines; sets technical standards | Gives technical direction to other artists; works with Art Direction and Rendering leadership. Lead adds people management; Principal stays on the expert track |

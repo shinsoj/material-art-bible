@@ -1,0 +1,33 @@
+# References {#sec-references}
+
+One of the requirements is “ability to work with concepts and references”, and it might sound basic, but in reality it’s also a skill not everyone has by default.
+
+You need to have good eye on details, be able to deconstruct what you see and **reconstruct** it in a material precisely, **with an artistic touch**, to fit the **art direction**. And for this to happen, you need to a lot of research and train your eye.
+
+## Importance of research
+
+**Study the surfaces under various conditions** — raw vs polished, dry vs wet, weathered, rot, covered with patina etc, to understand how each material behaves in different situations.
+
+Pinterest and Artstation are the most common places to find most of the resources. For more specific research, you’ll need to walk through specific resources for each topic.
+
+<aside>
+
+Image 07-01 placeholder
+
+</aside>
+
+You should gather references from **various sources** — games, movies, photography, fine arts.
+
+Everyone has their own idea in their mind, everyone has their own kind of imagination. Most people don’t imagine perfect pictures of the ideas, and even if a team was told the same idea by an Art Director — each of the team members might imagine something completely different from each other, until they actually see the references and **align on what’s expected**.
+
+It’s even more important, when you’re working on recreating specific areas, biomes, interiors or centuries.
+
+**Ignoring references leads to inefficiency and inconsistency in quality and style.** Without concept and references you would create random materials that might still look nice by it’s own but won’t match each other on the level and **will not create a coherent image.** This will end up in **extended development times** with **reworks** and constant adjustments.
+
+### Quality expectations and feedback
+
+Gathering references from other games also helps you to stay up to date with current tech and possibilities. This will help you understand what’s possible to achieve or see what are the most common issues, and think about how to avoid them.
+
+Quality expectations are very important to establish and follow. If expectation is not set, then you’ll get various results from the artists, and overall confusion among the team. Having an art bible and references ensures everyone is on the same page and understand the direction they should follow.
+
+**Constantly seek the feedback** from Art Lead or Art Director, to have understanding of the expectations and where your materials stand on the range of completion. You should understand if the material is in the right direction or maybe you need to rework it because it’s not aligned with the vision. Earlier you figure it out — the better.

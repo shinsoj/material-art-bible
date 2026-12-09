@@ -1,0 +1,196 @@
+# Writing progress {#sec-progress .unnumbered}
+
+How far along the book is. The numbers are counted live from the published chapter pages every time this page opens, so they are always up to date.
+
+Only the chapter text is counted: headings, paragraphs, lists, tables, callouts and figure captions. Menus, the sidebar, page navigation, code blocks, equations and interactive diagrams are left out. Sources sections are counted separately and don't count toward the goal.
+
+```{=html}
+<div id="mab-progress" class="mab-progress">
+  <p class="mab-loading">Counting words…</p>
+</div>
+
+<style>
+.mab-progress { margin: 1.5rem 0 2rem; }
+.mab-progress .mab-total { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: baseline; margin-bottom: 0.6rem; }
+.mab-progress .mab-big { font-size: 2.2rem; font-weight: 600; line-height: 1.1; }
+.mab-progress .mab-muted { opacity: 0.7; }
+.mab-progress .mab-bar { position: relative; height: 0.7rem; border-radius: 0.35rem; background: rgba(255,255,255,0.08); overflow: hidden; margin: 0.4rem 0 0.3rem; }
+.mab-progress .mab-tick { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.45); }
+.mab-progress .mab-ticks { position: relative; height: 2.6rem; font-size: 0.8rem; margin-bottom: 0.8rem; }
+.mab-progress .mab-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; line-height: 1.25; opacity: 0.7; }
+.mab-progress .mab-ticks span.mab-last { transform: translateX(-100%); text-align: right; }
+.mab-progress .mab-ticks span.mab-done { opacity: 1; color: var(--bs-primary, #4ec9b0); }
+.mab-progress .mab-next { margin: 0 0 1.4rem; }
+.mab-progress .mab-bar > div { height: 100%; background: var(--bs-primary, #4ec9b0); }
+.mab-progress .mab-mini { height: 0.35rem; border-radius: 0.2rem; background: rgba(255,255,255,0.08); overflow: hidden; min-width: 4rem; }
+.mab-progress .mab-mini > div { height: 100%; background: var(--bs-primary, #4ec9b0); }
+.mab-progress .mab-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin-bottom: 1.6rem; }
+.mab-progress .mab-stat { border: 1px solid rgba(255,255,255,0.1); border-radius: 0.4rem; padding: 0.6rem 0.8rem; }
+.mab-progress .mab-stat b { display: block; font-size: 1.25rem; }
+.mab-progress table { width: 100%; }
+.mab-progress td.num, .mab-progress th.num { text-align: right; white-space: nowrap; }
+.mab-progress tr.mab-part td { font-weight: 600; padding-top: 1rem; }
+.mab-progress tr.mab-empty td { opacity: 0.55; font-style: italic; }
+</style>
+
+<script>
+(function () {
+  // Word goals for the main text, smallest first. Add, remove or rename tiers here.
+  var TIERS = [
+    { words: 50000, name: 'Minimum goal' },
+    { words: 80000, name: 'Full goal' }
+  ];
+  var GOAL = TIERS[TIERS.length - 1].words;   // the progress bar runs up to the last tier
+  var WORDS_PER_PAGE = 300;    // page estimate: words / 300 ...
+  var PAGES_PER_IMAGE = 0.5;   // ... + half a page per image or diagram
+  // Pages in the sidebar that are not book text (paths from the book's root folder):
+  var SKIP = ['references.html', 'appendices/changelog.html', 'appendices/progress.html'];
+  // Sections whose heading starts with one of these are counted as sources, not main text:
+  var SOURCES = /^(sources|references|bibliography|further reading|works cited)\b/i;
+  // Sections whose heading contains "notes" are counted as notes, not main text:
+  var NOTES = /\bnotes\b/i;
+  // Parts of a page that are never counted:
+  var IGNORE = [
+    'script', 'style', 'noscript', 'pre', 'div.sourceCode', '.code-copy-outer-scaffold',
+    '.math', '.katex', 'iframe', '.quarto-title-meta', '.quarto-page-breadcrumbs',
+    '.header-section-number', '.chapter-number', '.anchorjs-link', 'button'
+  ].join(',');
+
+  var box = document.getElementById('mab-progress');
+  var root = new URL('../', window.location.href);   // this page is in appendices/
+
+  function rel(url) { return decodeURIComponent(url.pathname.replace(root.pathname, '')); }
+  function countWords(text) {
+    var m = text.match(/[\p{L}\p{N}][\p{L}\p{N}'’\-.]*/gu);
+    return m ? m.length : 0;
+  }
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+
+  // Read the book's structure from the sidebar: parts and their chapters, in order.
+  function readSidebar() {
+    var groups = [];
+    var top = document.querySelectorAll('#quarto-sidebar .sidebar-menu-container > ul > li');
+    top.forEach(function (li) {
+      var isPart = li.classList.contains('sidebar-item-section');
+      var links = Array.prototype.slice.call(li.querySelectorAll('a.sidebar-link[href]'));
+      var pages = links.map(function (a) {
+        var url = new URL(a.getAttribute('href'), window.location.href);
+        url.hash = '';
+        return { url: url.href, path: rel(url), title: a.textContent.replace(/\s+/g, ' ').trim() };
+      }).filter(function (p) { return SKIP.indexOf(p.path) === -1; });
+      if (isPart) {
+        var label = li.querySelector('.menu-text');
+        var name = label ? label.textContent.replace(/\s+/g, ' ').trim() : '';
+        if (pages.length === 0 && links.length > 0) return;   // e.g. Appendices: nothing to count
+        groups.push({ name: name, pages: pages });
+      } else if (pages.length) {
+        groups.push({ name: null, pages: pages });
+      }
+    });
+    return groups;
+  }
+
+  // Count one published page.
+  function countPage(page) {
+    return fetch(page.url, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var main = doc.querySelector('main#quarto-document-content') || doc.querySelector('main');
+        var res = { main: 0, sources: 0, notes: 0, images: 0 };
+        if (!main) return res;
+        // Images: pictures plus interactive diagrams
+        res.images = main.querySelectorAll('img, iframe').length;
+        main.querySelectorAll(IGNORE).forEach(function (el) { el.remove(); });
+        // Bibliography list made by Quarto
+        main.querySelectorAll('#refs, #quarto-bibliography, .references').forEach(function (el) {
+          res.sources += countWords(el.textContent); el.remove();
+        });
+        // Sources and notes sections (outermost matching section only)
+        main.querySelectorAll('section').forEach(function (sec) {
+          if (!sec.isConnected) return;
+          var h = sec.querySelector('h1, h2, h3, h4, h5, h6');
+          if (!h || h.parentElement !== sec) return;
+          var title = h.textContent.replace(/\s+/g, ' ').trim();
+          if (SOURCES.test(title)) { res.sources += countWords(sec.textContent); sec.remove(); }
+          else if (NOTES.test(title)) { res.notes += countWords(sec.textContent); sec.remove(); }
+        });
+        res.main = countWords(main.textContent);
+        return res;
+      })
+      .catch(function () { return { main: 0, sources: 0, notes: 0, images: 0, error: true }; });
+  }
+
+  function render(groups) {
+    var t = { main: 0, sources: 0, notes: 0, images: 0, chapters: 0, started: 0 };
+    groups.forEach(function (g) {
+      g.pages.forEach(function (p) {
+        t.main += p.c.main; t.sources += p.c.sources; t.notes += p.c.notes; t.images += p.c.images;
+        t.chapters += 1; if (p.c.main > 0) t.started += 1;
+      });
+    });
+    var pct = Math.min(100, t.main / GOAL * 100);
+    var pages = (t.main + t.sources + t.notes) / WORDS_PER_PAGE + t.images * PAGES_PER_IMAGE;
+    var maxMain = 1;
+    groups.forEach(function (g) { g.pages.forEach(function (p) { maxMain = Math.max(maxMain, p.c.main); }); });
+
+    var h = '';
+    h += '<div class="mab-total"><span class="mab-big">' + fmt(t.main) + '</span>' +
+         '<span class="mab-muted">words of main text</span></div>';
+    h += '<div class="mab-bar" role="progressbar" aria-valuenow="' + pct.toFixed(1) + '" aria-valuemin="0" aria-valuemax="100"><div style="width:' + pct + '%"></div>';
+    TIERS.forEach(function (tier, i) {
+      if (i < TIERS.length - 1) h += '<span class="mab-tick" style="left:' + (tier.words / GOAL * 100) + '%"></span>';
+    });
+    h += '</div><div class="mab-ticks">';
+    TIERS.forEach(function (tier, i) {
+      var cls = (t.main >= tier.words ? 'mab-done' : '') + (i === TIERS.length - 1 ? ' mab-last' : '');
+      h += '<span class="' + cls + '" style="left:' + (tier.words / GOAL * 100) + '%">' +
+           (t.main >= tier.words ? '✓ ' : '') + tier.name + '<br>' + fmt(tier.words) + '</span>';
+    });
+    h += '</div>';
+    var next = TIERS.filter(function (tier) { return t.main < tier.words; })[0];
+    var reached = TIERS.filter(function (tier) { return t.main >= tier.words; }).pop();
+    h += '<p class="mab-next">' +
+         (reached ? '<b>' + reached.name + ' reached.</b> ' : '') +
+         (next ? fmt(next.words - t.main) + ' words to go until the ' + next.name.toLowerCase() + ' (' + fmt(next.words) + ', ' + (t.main / next.words * 100).toFixed(1) + '% there).'
+               : 'All goals reached!') + '</p>';
+    h += '<div class="mab-stats">' +
+         '<div class="mab-stat"><b>' + fmt(pages) + '</b><span class="mab-muted">pages (estimate)</span></div>' +
+         '<div class="mab-stat"><b>' + t.started + ' / ' + t.chapters + '</b><span class="mab-muted">chapters with text</span></div>' +
+         '<div class="mab-stat"><b>' + fmt(t.images) + '</b><span class="mab-muted">images and diagrams</span></div>' +
+         '<div class="mab-stat"><b>' + fmt(t.sources) + '</b><span class="mab-muted">words in sources (not counted)</span></div>' +
+         '</div>';
+    h += '<table class="table table-sm"><thead><tr><th>Chapter</th><th class="num">Words</th><th></th><th class="num">Sources</th><th class="num">Images</th></tr></thead><tbody>';
+    groups.forEach(function (g) {
+      if (g.name) {
+        var gw = g.pages.reduce(function (s, p) { return s + p.c.main; }, 0);
+        h += '<tr class="mab-part"><td>' + g.name + '</td><td class="num">' + (g.pages.length ? fmt(gw) : '') + '</td><td></td><td></td><td></td></tr>';
+        if (!g.pages.length) h += '<tr class="mab-empty"><td colspan="5">Not started yet</td></tr>';
+      }
+      g.pages.forEach(function (p) {
+        h += '<tr' + (p.c.main ? '' : ' class="mab-empty"') + '><td><a href="' + p.url + '">' + p.title + '</a>' +
+             (p.c.error ? ' <span class="mab-muted">(could not be read)</span>' : '') + '</td>' +
+             '<td class="num">' + fmt(p.c.main) + '</td>' +
+             '<td><div class="mab-mini"><div style="width:' + (p.c.main / maxMain * 100) + '%"></div></div></td>' +
+             '<td class="num">' + (p.c.sources ? fmt(p.c.sources) : '') + '</td>' +
+             '<td class="num">' + (p.c.images ? p.c.images : '') + '</td></tr>';
+      });
+    });
+    h += '</tbody></table>';
+    box.innerHTML = h;
+  }
+
+  function start() {
+    var groups = readSidebar();
+    var all = [];
+    groups.forEach(function (g) { g.pages.forEach(function (p) { all.push(p); }); });
+    if (!all.length) { box.innerHTML = '<p>No chapters found.</p>'; return; }
+    Promise.all(all.map(function (p) { return countPage(p).then(function (c) { p.c = c; }); }))
+      .then(function () { render(groups); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+```

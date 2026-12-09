@@ -2,12 +2,15 @@
 
 What changed in the book, newest first.
 
-## 2026-12-07 {#sec-changelog-2026-12-07 .unnumbered}
+Log will be updated each Sunday, combining all the changes done during the week.
+
+## 2026-12-06 {#sec-changelog-2026-12-09 .unnumbered}
 
 - Update for albedo diagram to look cleaner.
 - Added Texture chapter draft.
 - Added bounce light section to Base Color.
-- Added few placeholder pages.
+- Added References chapter draft.
+- Added Writing Progress counter.
 
 ## 2026-12-06 {#sec-changelog-2026-12-06 .unnumbered}
 
