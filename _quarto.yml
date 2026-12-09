@@ -34,6 +34,8 @@ book:
       chapters:
         - chapters/substrate.qmd
     - part: "Part VII: Production"
+      chapters:
+      - chapters/material-artist-role.qmd
     - references.qmd
   appendices:
     - appendices/changelog.qmd

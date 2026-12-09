@@ -2,15 +2,17 @@
 
 What changed in the book, newest first.
 
-Log will be updated each Sunday, combining all the changes done during the week.
+Log will be updated weekly and combine all the changes done during the week.
 
-## 2026-12-06 {#sec-changelog-2026-12-09 .unnumbered}
+## 2026-12-09 {#sec-changelog-2026-12-09 .unnumbered}
 
 - Update for albedo diagram to look cleaner.
 - Added Texture chapter draft.
 - Added bounce light section to Base Color.
 - Added References chapter draft.
 - Added Writing Progress counter.
+- Added Material Artist Role chapter.
+- Updated Specular chapter.
 
 ## 2026-12-06 {#sec-changelog-2026-12-06 .unnumbered}
 

@@ -51,6 +51,8 @@ How reflection changes with angle.
 :::
 :::
 
+That’s why when you’re setting low Specular values, the object loses its highlights and its Fresnel rim. It reads dull, flat and fake.
+
 ### Specular range
 
 Real materials projected on Specular range.
@@ -86,47 +88,32 @@ Keep it subtle, because darkening both outputs strongly in the same crevices mak
 
 ### When values go wrong
 
-Sometimes Artists are reasoning the change of Specular in various ways.
 
-#### Specular too low
 
-Lowered to get a matte look, to hide a too-bright base color, or to calm noisy highlights. Or a Specular texture imported with sRGB on.
+| Mistake | What it looks like | Usual cause | Fix |
+| --- | --- | --- | --- |
+| **Too low** (below about 0.3 on a non-metal) | Chalky, flat, “dead” surface. Reflections of the environment disappear and the form is lost, especially at grazing angles. | Lowered to get a matte look, to hide a too-bright base color, or to calm noisy highlights. Or a Specular texture imported with sRGB on. | Back to 0.5. Raise roughness for matte. Check the base color. Fix noisy highlights in the normal and roughness. |
+| **Zero** | The material loses its reflection entirely and looks unlit and painted on. | Set to 0 on diffuse surfaces such as fabric, dust, or concrete. | Never use 0 for a real material. Use high roughness. |
+| **Too high** (above about 0.65 on a non-metal) | Plastic-coated, shrink-wrapped, glowing edges. | Raised to get “more shine,” or carried over from an older specular-map workflow. | Back to 0.5. Lower roughness for shine and add roughness variation. |
+| **Fake metal** | Pale, hard reflections that are neither metal nor plastic. | Specular pushed to 1 to make something look metallic. | Use the Metallic input with a black and white mask. |
+| **Specular on metals** | No change at all. | Specular does nothing at Metallic 1. | Control a metal with base color and roughness. |
 
-Some examples:
+Sometimes Artists are reasoning the change of Specular in various ways. Some examples:
 
 - “I want it more matte”
 - “It is dusty”
 - “I dim it for fabric\concrete”
 - “I dim it because lighting is broken”
-
-How it looks: Chalky, flat, “dead” surface. Reflections of the environment disappear and the form is lost, especially at grazing angles.
-
-Go back to 0.5 (or material’s correct value from the chart).
-
-Raise roughness for matte. Check the base color. Fix noisy highlights in the normal and roughness. Fix lighting, especially check the reflections with a chrome sphere.
-
-The more you hack, the more difficult and time consuming it gets to fix everything later, because more and more dependencies are created between each hacked solution, which start to fall apart as you try to fix one of them.
-
-#### Specular zero
-
-Zero looks like no reflection at all, unlit, fake and painted on.
-
-Never do 0 for a real material — use high roughness. (Unless you’re doing something highly stylized on purpose)
-
-#### Specular too high
-
-Examples:
-
 - “I want it shinier”
 - “It is wet”
 
-How it looks: The highlight gets brighter, which looks like a plastic coating or a glow. Lower the roughness instead.
+The more you hack, the more difficult and time consuming it gets to fix everything later, because more and more dependencies are created between each hacked solution, which start to fall apart as you try to fix one of them.
 
-Go back to 0.5 (or material’s correct value from the chart).
+Check the base color. Fix noisy highlights in the normal and roughness. Fix lighting, especially check the reflections with a chrome sphere.
 
-Wetness lowers roughness and darkens the base color. Glossy look comes from the smooth surface, not from Specular.
+**Never work around a broken lighting by breaking materials.**
 
-## Hair ️Shading model
+## Specular in Hair ️Shading model
 
 **Keratin** (the structural protein in human hair, nails, skin’s outer layer, and bird feathers) is commonly assigned an index of refraction of 1.55.
 
