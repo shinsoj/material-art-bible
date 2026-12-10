@@ -2,13 +2,11 @@
 
 ## What is a texture
 
-### A texture describes the surface, not the picture
+Textures define the surface details, colors, style, 
 
-A photograph records light that arrived at a camera. A material texture records what the surface is made of, so the renderer can work out the light later. That difference decides what goes into the texture. Shadows, ambient occlusion, and highlights that are baked into base color are lighting stored in the wrong place: the engine will add its own shadows and reflections on top, and the surface ends up lit twice. The chapter on albedo covers how to measure whether a base color texture is clean.
+A texture represents what the surface is made of, so the renderer can work out the light. Shadows, ambient occlusion, and highlights that are baked into base color are lighting stored in the wrong place: the engine will add its own shadows and reflections on top, and the surface ends up lit twice. The chapter on albedo covers how to measure whether a base color texture is clean.
 
-It helps to treat each map as the answer to one question:
-
-| Map | Question it answers at each point |
+| Map | W |
 | --- | --- |
 | Base color | What color does this surface scatter diffusely (or, for a metal, reflect)? |
 | Roughness | How spread out is the reflection? |
@@ -42,3 +40,23 @@ If you're working on a project with a lot of closeups, you should consider havin
 ### Tiling or unique
 
 A tiling texture repeats across a surface and gets its variety from the material. A unique texture is painted or baked for one object. Tiling saves memory and keeps density high. Unique textures give control over every area and cost memory in proportion to their size. Real projects use both, and the tiling and breakup chapter is where the working methods live.
+
+# Compression settings
+
+| Setting (5.8 display name) | Stored format | Bits per pixel | 2048² with mips, MiB | Channel read from source | Material sampler type | Use for |
+| --- | --- | --- | --- | --- | --- | --- |
+| Default (BC1 or BC3 with A) | BC1, or BC3 if there is alpha | 4 or 8 | 2.67 or 5.33 | RGB(A) | Color if sRGB on, LinearColor if off | Base color, emissive, most color textures |
+| Normalmap (BC5) | BC5 | 8 | 5.33 | RG (Z rebuilt in shader) | Normal (sRGB must be off) | Standard tangent-space normal maps |
+| Masks (no sRGB) | Same as Default | 4 or 8 | 2.67 or 5.33 | RGB(A) | Masks (sRGB must be off) | Packed masks: roughness, metallic, AO, and so on |
+| Grayscale (G8/16) from source R | G8 or G16, uncompressed. If sRGB is set, uncompressed RGBA8 | 8 (G8) | 5.33 | R | Grayscale if sRGB on, LinearGrayscale if off | Single-channel data; the tooltip says prefer BC4 |
+| Displacementmap (G8/16) from source A | G8 or G16, uncompressed | 8 (G8) | 5.33 | A | Color or LinearColor, by sRGB | Legacy displacement. The tooltip says to use TC_Alpha for Nanite displacement |
+| Vector Displacementmap (RGBA8) | RGBA8, uncompressed | 32 | 21.33 | RGBA | Color or LinearColor, by sRGB | Vector displacement |
+| HDR (RGBA16F, no sRGB) | RGBA16F, uncompressed | 64 | 42.67 | RGBA | Color or LinearColor, by sRGB | HDR data. The tooltip says prefer HDR Compressed |
+| Uncompressed (RGBA8) | RGBA8, uncompressed | 32 | 21.33 | RGBA | Color or LinearColor, by sRGB | UI and icons. The tooltip warns of very high memory use and says prefer BC7 or Default |
+| Alpha (no sRGB, BC4) from source R | BC4 | 4 | 2.67 | R | Alpha | Single-channel masks, gray, displacement (per the tooltip) |
+| DistanceFieldFont (G8) from source A | G8, uncompressed | 8 | 5.33 | A | DistanceFieldFont | Distance field fonts |
+| HDR Compressed (BC6H) | BC6H | 8 | 5.33 | RGB | Color or LinearColor, by sRGB | HDR color, such as HDRI and cubemaps |
+| BC7 Compressed (BC7) | BC7 | 8 | 5.33 | RGB(A) | Color or LinearColor, by sRGB | High quality color or packed data. The tooltip says same size as BC3 |
+| Half Float (R16F) | R16F | 16 | 10.67 | R | Color or LinearColor, by sRGB | Single-channel float data |
+| Single Float (R32F) | R32F | 32 | 21.33 | R | Color or LinearColor, by sRGB | Single-channel full-precision float data |
+| HDR High Precision (RGBA32F) | RGBA32F | 128 | 85.33 | RGBA | Color or LinearColor, by sRGB | Full-precision HDR data |

@@ -19,7 +19,6 @@ book:
       chapters:
         - chapters/basics.qmd
         - chapters/references-research.qmd
-        - chapters/art-bible.qmd
         - chapters/texture.qmd
 
     - part: "Part II: The PBR channels"
@@ -27,8 +26,11 @@ book:
         - chapters/base-color.qmd
         - chapters/specular.qmd
         - chapters/metallic.qmd
+        - chapters/normal.qmd
     - part: "Part III: The Unreal material toolkit"
-    - part: "Part IV: Surface types"
+    - part: "Part IV: Surfaces"
+      chapters:
+        - chapters/metals.qmd
     - part: "Part V: Characters"
     - part: "Part VI: Substrate"
       chapters:
@@ -36,6 +38,7 @@ book:
     - part: "Part VII: Production"
       chapters:
       - chapters/material-artist-role.qmd
+      - chapters/art-bible.qmd
     - references.qmd
   appendices:
     - appendices/recommended-reading.qmd

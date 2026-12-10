@@ -1,0 +1,17 @@
+# Normal Map {#sec-normal}
+
+## Packing Normal
+
+A common layout puts the normal's X and Y in R and G, because those are the only two channels a normal needs, and uses B and A for the next two maps. Usually, ambient occlusion and roughness.
+
+| Channel | Content in this example | Why |
+| --- | --- | --- |
+| R | Normal X | Remapped from -1..1 to 0..1 |
+| G | Normal Y | Same. Z is not stored |
+| B | Ambient Occlusion | Grayscale |
+| A | Roughness | Grayscale. Needs a compression format with an alpha channel |
+
+![MF_UnpackNOR](../images/normal/normal-nor-unpack.png)
+
+A packed map is set to **Masks (no sRGB)**, or to **BC7**, with sRGB off.
+

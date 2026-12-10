@@ -1,0 +1,71 @@
+# Metals {#sec-metals}
+
+
+
+
+
+The table below is an example comparison of clean steel with the dark finishes (black oxide, gun blue, seasoned iron, soot).
+
+| Surface | Swatch | Metalness | Linear (R, G, B) | sRGB (0–255) | Hex | Roughness | What it really is |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Clean steel | $\textcolor{#C5C7C8}{\rule{2.5em}{1em}}$ | 1 | 0.560, 0.570, 0.580 | 197, 199, 200 | #C5C7C8 | 0.2–0.4 | Bare metal (Epic’s measured iron) |
+| Black oxide steel | $\textcolor{#353538}{\rule{2.5em}{1em}}$ | 0 | 0.035, 0.036, 0.040 | 53, 53, 56 | #353538 | 0.4–0.6 | Thin black oxide film on steel |
+| Gun-blued steel | $\textcolor{#30343D}{\rule{2.5em}{1em}}$ | 0 | 0.030, 0.034, 0.046 | 48, 52, 61 | #30343D | 0.3–0.5 | Blue-black oxide, often oiled |
+| Seasoned cast iron | $\textcolor{#32302D}{\rule{2.5em}{1em}}$ | 0 | 0.032, 0.029, 0.026 | 50, 48, 45 | #32302D | 0.3–0.6 | Baked-on oil layer over iron |
+| Soot over metal | $\textcolor{#272727}{\rule{2.5em}{1em}}$ | 0 | 0.020, 0.020, 0.020 | 39, 39, 39 | #272727 | 0.8–1.0 | Carbon deposit (charcoal value) |
+
+Metals show only their surroundings, because they have no diffuse light of their own. That's why they are so sensitive to wrong lighting setup, and look dead and plastic when reflections are weak or entirely wrong.
+
+## Age and wear
+
+### Corrosion differs between metals
+
+Each metal ages differently, and getting that right is a quick way to look knowledgeable:
+
+- **Iron and steel.** Red-brown iron oxide (rust). It expands, so it lifts paint, blisters, flakes, and pits the surface. Rust stains run down from the source and bleed onto neighboring surfaces.
+- **Copper, brass, and bronze.** Brown tarnish first, then blue-green verdigris. Patina forms in crevices and where water collects, and it runs in streaks.
+- **Aluminum.** Doesn’t rust. It forms a thin oxide layer that dulls it to a matte gray, with white powdery corrosion and pitting in worse cases.
+- **Others.** Stainless steel mostly stains, scratches, and holds fingerprints. Silver tarnishes dark gray to black. Gold barely changes.
+
+The table puts each clean metal next to its aged versions. The clean rows use the measured values from the table above; notice that almost every aged row switches to metalness 0, because what you see is the corrosion product, not the metal.
+
+| Surface | Swatch | Metalness | Linear (R, G, B) | sRGB (0–255) | Hex | Roughness | What changed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Clean steel | $\textcolor{#C5C7C8}{\rule{2.5em}{1em}}$ | 1 | 0.560, 0.570, 0.580 | 197, 199, 200 | #C5C7C8 | 0.2–0.4 | Bare metal (Epic’s measured iron) |
+| Fresh rust | $\textcolor{#8C4623}{\rule{2.5em}{1em}}$ | 0 | 0.262, 0.061, 0.017 | 140, 70, 35 | #8C4623 | 0.7–0.9 | Orange iron oxide, powdery |
+| Old rust | $\textcolor{#502E1F}{\rule{2.5em}{1em}}$ | 0 | 0.080, 0.027, 0.014 | 80, 46, 31 | #502E1F | 0.8–1.0 | Dark brown, flaking and pitted |
+| Clean copper | $\textcolor{#FAD1C2}{\rule{2.5em}{1em}}$ | 1 | 0.955, 0.637, 0.538 | 250, 209, 194 | #FAD1C2 | 0.2–0.4 | Bare metal (Epic) |
+| Tarnished copper | $\textcolor{#5F3C2D}{\rule{2.5em}{1em}}$ | 0 | 0.114, 0.045, 0.026 | 95, 60, 45 | #5F3C2D | 0.5–0.7 | Brown oxide film |
+| Verdigris | $\textcolor{#5F967D}{\rule{2.5em}{1em}}$ | 0 | 0.114, 0.305, 0.205 | 95, 150, 125 | #5F967D | 0.8–1.0 | Blue-green patina, chalky |
+| Clean aluminum | $\textcolor{#F5F6F6}{\rule{2.5em}{1em}}$ | 1 | 0.913, 0.921, 0.925 | 245, 246, 246 | #F5F6F6 | 0.2–0.4 | Bare metal (Epic) |
+| Weathered aluminum | $\textcolor{#F5F6F6}{\rule{2.5em}{1em}}$ | 1 | 0.913, 0.921, 0.925 | 245, 246, 246 | #F5F6F6 | 0.5–0.7 | Same metal, rougher: the thin oxide is clear |
+| Aluminum white corrosion | $\textcolor{#C8C8C3}{\rule{2.5em}{1em}}$ | 0 | 0.578, 0.578, 0.546 | 200, 200, 195 | #C8C8C3 | 0.9–1.0 | Powdery deposit in spots and pits |
+| Clean silver | $\textcolor{#FCFAF5}{\rule{2.5em}{1em}}$ | 1 | 0.972, 0.960, 0.915 | 252, 250, 245 | #FCFAF5 | 0.1–0.3 | Bare metal (Epic) |
+| Tarnished silver | $\textcolor{#322F2D}{\rule{2.5em}{1em}}$ | 0 | 0.032, 0.028, 0.026 | 50, 47, 45 | #322F2D | 0.4–0.6 | Dark sulfide film, heaviest in recesses |
+| Clean zinc (galvanized) | $\textcolor{#F1F0EE}{\rule{2.5em}{1em}}$ | 1 | 0.876, 0.869, 0.854 | 241, 240, 238 | #F1F0EE | 0.3–0.5 | Bare metal (Adobe) |
+| Weathered zinc | $\textcolor{#969896}{\rule{2.5em}{1em}}$ | 0 | 0.305, 0.314, 0.305 | 150, 152, 150 | #969896 | 0.7–0.9 | Dull gray patina |
+| Zinc white rust | $\textcolor{#D7D7D2}{\rule{2.5em}{1em}}$ | 0 | 0.680, 0.680, 0.644 | 215, 215, 210 | #D7D7D2 | 0.9–1.0 | Powdery white corrosion |
+
+Edge wear driven only by curvature looks like a generic filter, a uniform bright line along every edge. Real edge wear varies and follows use (hands, feet, damage by hit or scratch, friction between surfaces). Create masks from use and from water paths (contact, flow, pooling), mix them together (chipped, scraped, polished) and let usage drive where they appear.
+
+**Corrosion.** Iron rusts when it has oxygen and water. Salt speeds it up because it makes the water conductive. Rust takes up more volume than the iron it replaces, so it pushes paint up from below, which is why rust blisters under paint and creeps outward from the edges of chips.
+
+**Galvanic corrosion.** When two different metals touch in the presence of moisture, the more reactive one corrodes faster. This is why corrosion clusters around bolts, rivets, and joints between different metals, such as aluminum panels with steel fasteners.
+
+**Crevice and pitting corrosion.** Water that sits still in tight spaces runs low on oxygen, and that creates localized attack: pits, and damage under seams and overlaps. Corrosion therefore starts at welds, seams, bolt heads, and low points where water collects, not randomly across a flat surface.
+
+**Wear.** Contact **burnishes** metal: it smooths high spots, so a rough surface becomes shiny where hands or feet touch it, such as handles, rails, and stair edges. **Abrasion** leaves scratches in the direction of motion. Impacts dent surfaces and chip paint at corners.
+
+### Brushed metal and anisotropy
+
+Before you pick a texture, ask how the part was made. Each process leaves its own pattern:
+
+- **Sand casting:** rough, grainy surface with visible seams where the mold parts meet.
+- **Die casting:** smoother, with flow marks and parting lines.
+- **Forging:** hammer marks and a layer of scale.
+- **Hot rolling:** directional marks and a dark blue-gray mill scale on steel.
+- **Turning on a lathe:** concentric tool marks.
+- **Milling:** overlapping arcs or cross-hatching.
+- **Grinding and brushing:** fine straight grooves, which is where anisotropy comes from.
+- **Sandblasting:** a uniform matte finish with no direction.
+- **Polishing:** a mirror surface with very fine scratches.
