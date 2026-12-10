@@ -13,6 +13,7 @@ Log will be updated weekly and combine all the changes done during the week.
 - Added Writing Progress counter.
 - Added Material Artist Role chapter.
 - Updated Specular chapter.
+- Added Recommended Resources.
 
 ## 2026-12-06 {#sec-changelog-2026-12-06 .unnumbered}
 

@@ -78,6 +78,8 @@ The exceptions are easy to remember:
 
 You don’t need to memorize hair value as it’s using its own shading model and it uses correct keratin IOR.
 
+![Specular and Roughness, notice how reflections disappear on low Specular values.](../images/specular/spec-rough-grid.png)
+
 ### Cavity
 
 One specific valid reason to adjust default Specular is a cavity map.

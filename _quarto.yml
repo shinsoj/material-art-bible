@@ -38,6 +38,7 @@ book:
       - chapters/material-artist-role.qmd
     - references.qmd
   appendices:
+    - appendices/recommended-reading.qmd
     - appendices/changelog.qmd
     - appendices/progress.qmd
 
