@@ -1,8 +1,7 @@
 # Metallic {#sec-metallic}
 
-A surface is either a conductor or it isn’t. A good metalness map is mostly black and white, with crisp transitions. Nothing travels inside the material and comes back out somewhere else, which is the reason metals have **no diffuse and no subsurface scattering**.
-
-
+A surface is either a conductor or it isn’t. A good metalness map is mostly black and white, with crisp transitions. Nothing travels inside the material and comes back out somewhere else, which is the reason metals have **no diffuse and no subsurface scattering**. 
+That's why they are so sensitive to wrong lighting setup, and look dead and plastic when reflections are weak or entirely wrong.
 
 ## Base color is the color of the reflection
 

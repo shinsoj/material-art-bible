@@ -14,6 +14,7 @@ Log will be updated weekly and combine all the changes done during the week.
 - Added Material Artist Role chapter.
 - Updated Specular chapter.
 - Added Recommended Resources.
+- Added Technical Style Guide.
 
 ## 2026-12-06 {#sec-changelog-2026-12-06 .unnumbered}
 

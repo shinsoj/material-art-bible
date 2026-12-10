@@ -1,0 +1,134 @@
+# Technical Style Guide {#sec-technical-style-guide}
+
+## Why a style guide exists
+
+Style guide is a basis for scalable authoring. It keeps project clean and healthy, and saves everyones time in long run.
+
+If you’re working on a project in a studio — respect your coworkers, and spend some time to make it easy for anyone who open your graph later, to understand the whole logic, and start working with it, adding new features or changing something, without spending hours scratching their heads over a mess.
+
+### Messy materials cost performance, not only time
+
+A messy setup doesn’t only slow down the next person who opens it. It also shows up in build times, in memory, and in what the player sees on screen.
+
+The biggest hidden cost is **shader permutations**. Every unique combination of static switches that instances actually use compiles into a separate shader. Usage flags, such as using the same material on static meshes, skeletal meshes and particles, multiply that number again. Many games contain thousands of materials, so a few careless switches spread across instances quickly turn into thousands of extra shaders.
+
+Those shaders costs lay in three places:
+
+- **Build and iteration.** Every permutation has to be compiled. Shader compile times grow, and every change to a master material triggers a bigger rebuild.
+- **Disk and memory.** More compiled shaders mean bigger shader caches and bigger packages.
+- **Runtime.** Shader compilation stutter players complain about. Unreal’s PSO precaching reduces this, but fewer permutations still means fewer chances for it to go wrong.
+
+The usual causes are the wrong habits:
+
+- A new master material copied for each asset instead of reusing a shared one.
+- Static switches added for one-off features, then set in random combinations across instances.
+- Several masters that do almost the same thing, because nobody could understand the existing one and it was easier to start again.
+
+## While you build the graph
+
+| Don't | Do instead | Why |
+| --- | --- | --- |
+| Use native-language names, slang or in-jokes | English only: `BaseColorTint`, `RoughnessContrast`, `WearEdgeWidth` | A multinational team must be able to read every name |
+| Mix conventions | One style for the whole project, for example PascalCase parameters and prefix, name, variant assets (`M_Rock`, `MI_Rock_Moss`) | Specific sets of materials and textures must be searchable. One style keeps everything easy to read and search through |
+| Leave random names like `Param_1`, `Adjustments`, `Value` or `Mask2` | Naming must be self-explanatory: `BaseColorTint`, `RoughnessContrast`, `WearEdgeWidth`, `MossCoverageMask` | Users adjust everything blindly and leave it at "did something, looks fine" |
+| Leave parameters in the default group, or in "Misc", "Other" or "Settings" | Name groups after the part of the graph they control, in order: `01 Base Color`, `02 Roughness`. A small material with five or six parameters can use one group | Forty parameters in a flat list are unusable |
+| Expose a value without a range, such as an emissive strength of one million | Give every parameter a sensible default, a slider range that matches real use and a description. `EmissiveIntensity`: default 1, range 0 to 10 | Without a clear range the user can’t tell what it does and how far it is safe to push it |
+| Leave spaghetti, hidden nodes, copy-pasted logic or meaningless comments | Flow left to right, name comment boxes after what the section does, put repeated logic in a function | A colleague should be able to find where particular material’s function is built and modify it without asking you |
+
+Parameters must be self-explanatory. Always.
+
+| Bad | Good |
+| --- | --- |
+| Param_1 | BaseColorTint |
+| Adjustments | RoughnessContrast |
+| Value | WearEdgeWidth |
+| Mask2 | MossCoverageMask |
+| Strength | EmissiveIntensity |
+
+Imagine opening a material and seeing that over 20 parameters are all called Param_XX. Noone would want to work with something like this:
+
+![Alt text](../images/technical-style-guide/param-param.png)
+
+Respect others’ time, and don’t assume someone else will come and clean up after you.
+
+## When you set up textures
+
+*Does each texture cost only what it earns?*
+
+| Don't | Do instead | Why |
+| --- | --- | --- |
+| Name a texture without saying which asset, which variation and what data it is | Asset, variation, then a data suffix: `T_Cobblestone_01_BC` | Makes it easier to search and filter only what you need, keeps everything organized |
+| Make a mask bigger than it needs to be | Crop it, scale it down, or store it in a spare channel of another texture | An uncompressed 4096 by 4096 texture with four 8-bit channels is 64 MB before compression and mips |
+| Give a cup the budget of a wall | Agree budgets per asset type with the art director and tech art, for example small props 512 to 1024 and tiling environment materials 1024 to 2048 | Budgets keep the project in a healthy state, otherwise you will end up optimizing the game for months at the end of production and cutting content or quality, which you could avoid |
+| Leave a grayscale mask with sRGB on | Pick compression by what the texture stores: single-channel masks on Alpha (BC4) | Wrong compression not only affects the size of the texture but also affects colors, for example if you mess up sRGB toggles |
+
+### Budget resolution by asset type
+
+The values below are example starting points, not rules. Agree on your own with the art director and tech art, and adjust them per platform.
+
+| Asset type | Typical resolution | Notes |
+| --- | --- | --- |
+| Hero assets seen up close (first-person weapons, key props) | 2048–4096 | Only where the camera really gets close. |
+| Main characters | 2048–4096 per material | Split into several materials (head, body, gear) rather than one giant texture. |
+| Tiling environment materials (walls, floors, terrain) | 1024–2048 | Resolution comes from texel density and tiling, not from the size of the object. |
+| Medium props | 1024–2048 |  |
+| Small props | 512–1024 | A cup doesn’t need the budget of a wall. |
+| Background and distant assets | 256–512 | Players never see the detail. |
+| Decals | 256–1024 | Crop to the content; a decal with a large empty border is wasted memory. |
+| Masks and noise | 256–1024 | Most masks are soft and tile well, so they survive heavy downscaling. |
+
+A good rule of thumb is to keep masks like ORM smaller than Base Color (for example 1024 for ORM and 2048 for Base Color) as their detail almost never needs the full size. This saves a lot of space for some extra visual polish by adding more details where they are really needed.
+
+## Before you submit
+
+*Ask yourself - did I check it in the real game, and did I clean up after myself?*
+
+| Don't | Do instead | Why |
+| --- | --- | --- |
+| Leave a typo in a parameter name | Search for each parameter name once after finishing a material | A name with a typo is not searchable |
+| Keep a layer that makes no visible difference | Name layers by what they represent (`Rock_Base`, `Moss_Overlay`, `Snow_TopCoat`), switch each one off once, and remove it if nothing visibly changes. Bake a small color tweak into the base texture | Extra complexity and cost for no reason |
+| Leave orphans and old experiments in the graph | Delete disconnected leftovers | Leftovers often pull certain references along, like textures and functions, which should be removed |
+| Skip testing in game | Run the checklist in the real game: static or movable, emissive in real lighting, far and close, two lighting conditions, target platform, compared with the reference | Countless bugs come from artists not checking. Examples: emissive is too weak\too bright in the level, a world-space texture stays in place when the door opens |
+
+# Review and enforcement
+
+Make sure that you have validators for all the rules you set in your project
+
+## Checklist for production
+
+**For the team, once per project**
+
+- [ ]  Budgets per asset type are agreed with the art director and tech art, and written down.
+- [ ]  An automated naming check runs on submit.
+- [ ]  A validator flags parameters left in the default group.
+- [ ]  A validator flags data textures with sRGB on, single-channel textures that are not BC4, UserInterface2D outside UI folders, and textures above their budget.
+
+**While you build the graph**
+
+- [ ]  All names are in English.
+- [ ]  Every name follows the project’s case style.
+- [ ]  Every parameter and mask name says what it affects and what it does. No `Param_1`, `Adjustments`, `Value` or `Mask2`.
+- [ ]  Every exposed parameter is in a named group. None is left in the default group.
+- [ ]  Every parameter has a default, a slider range that matches real use, and a description where context is needed.
+- [ ]  Graph flows left to right, comment boxes are named after what the section does, and repeated logic is in a function.
+
+**When you set up textures**
+
+- [ ]  Every texture name says the asset, the variation and the data type, so the suffix tells how to import it.
+- [ ]  No mask is bigger than it needs to be: each one is cropped, scaled down, or stored in a spare channel.
+- [ ]  Every texture is within the budget for its asset type.
+- [ ]  Every texture’s compression fits what it stores: data textures have sRGB off, and single-channel masks are on Alpha (BC4).
+
+**Before you submit**
+
+- [ ]  Compared result against the reference or concept, and confirmed that it matches, not just “looks fine”.
+- [ ]  Every layer is named by what it represents. I switched each one off once, removed every layer that changed nothing, and baked small color tweaks into the base texture.
+- [ ]  No disconnected nodes or old experiments are left in the graph. (Keep experiments in Dev folder)
+- [ ]  I searched for each parameter name once and found it, so there are no typos.
+- [ ]  I ran the in-game checklist from section 6 in the real game.
+- [ ]  The biggest textures are reviewed with the Size Map before each milestone.
+- [ ]  Static or movable? If the object moves (doors, platforms, props), check that textures don’t slide.
+- [ ]  Emissive checked in the game’s real lighting and exposure.
+- [ ]  Viewed from far away as well as close up, to catch mip and LOD problems.
+- [ ]  Tested in at least two lighting conditions, for example day and night, or inside and outside.
+- [ ]  Tested on the target platform and quality settings.

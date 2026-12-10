@@ -14,7 +14,7 @@ The table below is an example comparison of clean steel with the dark finishes (
 | Seasoned cast iron | $\textcolor{#32302D}{\rule{2.5em}{1em}}$ | 0 | 0.032, 0.029, 0.026 | 50, 48, 45 | #32302D | 0.3–0.6 | Baked-on oil layer over iron |
 | Soot over metal | $\textcolor{#272727}{\rule{2.5em}{1em}}$ | 0 | 0.020, 0.020, 0.020 | 39, 39, 39 | #272727 | 0.8–1.0 | Carbon deposit (charcoal value) |
 
-Metals show only their surroundings, because they have no diffuse light of their own. That's why they are so sensitive to wrong lighting setup, and look dead and plastic when reflections are weak or entirely wrong.
+
 
 ## Age and wear
 

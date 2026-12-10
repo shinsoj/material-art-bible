@@ -23,7 +23,7 @@ Your daily tasks may include:
 
 ### Collaboration
 
-**Collaboration** is a huge part of daily work. If you’re not a very people-person and prefer to work in your own pace and your own way, a freelance might be a better option rather than trying to fit into a team, where you’ll be expected to communicate and adapt a lot. These are the collaborations you can be having within a team:
+**Collaboration** is a huge part of daily work. If you’re not a very people-person and prefer to work in your own pace and your own way, a freelance might be a better option rather than trying to fit into a team, where you’ll be expected to communicate and adapt a lot. These are the collaborations you may be having within a team:
 
 - working closely with the **Art Director** and **Art Lead** to achieve a **consistent look for the visuals** (seeking feedback is a must)
 - collaborating with **Tech Art** to develop **advanced shaders** and material art **pipelines,** as well as support on gameplay-related shaders (certain material effects that are triggered in game)

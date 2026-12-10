@@ -39,6 +39,7 @@ book:
       chapters:
       - chapters/material-artist-role.qmd
       - chapters/art-bible.qmd
+      - chapters/technical-style-guide.qmd
     - references.qmd
   appendices:
     - appendices/recommended-reading.qmd
