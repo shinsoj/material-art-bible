@@ -49,6 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-c663d41b43cbe0eb00e87a76396caec3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,6 +80,49 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -231,6 +277,12 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendices/recommended-reading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Recommended Resources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendices/changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
@@ -248,8 +300,21 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#base-color-is-the-color-of-the-reflection" id="toc-base-color-is-the-color-of-the-reflection" class="nav-link active" data-scroll-target="#base-color-is-the-color-of-the-reflection"><span class="header-section-number">7.1</span> Base color is the color of the reflection</a></li>
+  <li><a href="#why-a-correct-metal-can-still-look-like-plastic" id="toc-why-a-correct-metal-can-still-look-like-plastic" class="nav-link" data-scroll-target="#why-a-correct-metal-can-still-look-like-plastic"><span class="header-section-number">7.2</span> <strong>Why a correct metal can still look like plastic</strong></a></li>
+  <li><a href="#dark-metal" id="toc-dark-metal" class="nav-link" data-scroll-target="#dark-metal"><span class="header-section-number">7.3</span> Dark metal</a></li>
+  <li><a href="#age-and-wear" id="toc-age-and-wear" class="nav-link" data-scroll-target="#age-and-wear"><span class="header-section-number">8</span> Age and wear</a>
+  <ul class="collapse">
+  <li><a href="#corrosion-differs-between-metals" id="toc-corrosion-differs-between-metals" class="nav-link" data-scroll-target="#corrosion-differs-between-metals"><span class="header-section-number">8.1</span> Corrosion differs between metals</a></li>
+  <li><a href="#brushed-metal-and-anisotropy" id="toc-brushed-metal-and-anisotropy" class="nav-link" data-scroll-target="#brushed-metal-and-anisotropy"><span class="header-section-number">8.2</span> Brushed metal and anisotropy</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -273,6 +338,146 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="base-color-is-the-color-of-the-reflection" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="base-color-is-the-color-of-the-reflection"><span class="header-section-number">7.1</span> Base color is the color of the reflection</h2>
+<p>For non-metals, base color is the diffuse color of the surface. Metals have no diffuse at all. For a metal, <strong>base color is the color of the reflection</strong>: how much light it reflects, and how that differs by wavelength. That is why gold is yellow and copper is orange.</p>
+<p>The consequence is that clean metals are <strong>bright</strong>. Measured base color values, from brightest to darkest, with the linear values the shader uses, their exact sRGB conversion, and a swatch of each color:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metal</th>
+<th>Swatch</th>
+<th>Linear (R, G, B)</th>
+<th>sRGB (0–255)</th>
+<th>Hex</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Silver</td>
+<td><span class="math inline">\textcolor{#FCFAF5}{\rule{2.5em}{1em}}</span></td>
+<td>0.972, 0.960, 0.915</td>
+<td>252, 250, 245</td>
+<td>#FCFAF5</td>
+<td>Epic</td>
+</tr>
+<tr class="even">
+<td>Aluminum</td>
+<td><span class="math inline">\textcolor{#F5F6F6}{\rule{2.5em}{1em}}</span></td>
+<td>0.913, 0.921, 0.925</td>
+<td>245, 246, 246</td>
+<td>#F5F6F6</td>
+<td>Epic</td>
+</tr>
+<tr class="odd">
+<td>Magnesium</td>
+<td><span class="math inline">\textcolor{#F2F1F3}{\rule{2.5em}{1em}}</span></td>
+<td>0.892, 0.882, 0.895</td>
+<td>242, 241, 243</td>
+<td>#F2F1F3</td>
+<td>Adobe</td>
+</tr>
+<tr class="even">
+<td>Zinc</td>
+<td><span class="math inline">\textcolor{#F1F0EE}{\rule{2.5em}{1em}}</span></td>
+<td>0.876, 0.869, 0.854</td>
+<td>241, 240, 238</td>
+<td>#F1F0EE</td>
+<td>Adobe</td>
+</tr>
+<tr class="odd">
+<td>Gold</td>
+<td><span class="math inline">\textcolor{#FFE39D}{\rule{2.5em}{1em}}</span></td>
+<td>1.000, 0.766, 0.336</td>
+<td>255, 227, 157</td>
+<td>#FFE39D</td>
+<td>Epic</td>
+</tr>
+<tr class="even">
+<td>Copper</td>
+<td><span class="math inline">\textcolor{#FAD1C2}{\rule{2.5em}{1em}}</span></td>
+<td>0.955, 0.637, 0.538</td>
+<td>250, 209, 194</td>
+<td>#FAD1C2</td>
+<td>Epic</td>
+</tr>
+<tr class="odd">
+<td>Mercury</td>
+<td><span class="math inline">\textcolor{#E5E4E4}{\rule{2.5em}{1em}}</span></td>
+<td>0.782, 0.780, 0.778</td>
+<td>229, 228, 228</td>
+<td>#E5E4E4</td>
+<td>Adobe</td>
+</tr>
+<tr class="even">
+<td>Palladium</td>
+<td><span class="math inline">\textcolor{#DFDAD4}{\rule{2.5em}{1em}}</span></td>
+<td>0.736, 0.702, 0.660</td>
+<td>223, 218, 212</td>
+<td>#DFDAD4</td>
+<td>Adobe</td>
+</tr>
+<tr class="odd">
+<td>Platinum</td>
+<td><span class="math inline">\textcolor{#D6D1C9}{\rule{2.5em}{1em}}</span></td>
+<td>0.672, 0.637, 0.585</td>
+<td>214, 209, 201</td>
+<td>#D6D1C9</td>
+<td>Epic</td>
+</tr>
+<tr class="even">
+<td>Cobalt</td>
+<td><span class="math inline">\textcolor{#D5D4D0}{\rule{2.5em}{1em}}</span></td>
+<td>0.662, 0.655, 0.634</td>
+<td>213, 212, 208</td>
+<td>#D5D4D0</td>
+<td>Epic</td>
+</tr>
+<tr class="odd">
+<td>Nickel</td>
+<td><span class="math inline">\textcolor{#D4CDC0}{\rule{2.5em}{1em}}</span></td>
+<td>0.660, 0.609, 0.526</td>
+<td>212, 205, 192</td>
+<td>#D4CDC0</td>
+<td>Epic</td>
+</tr>
+<tr class="even">
+<td>Iron</td>
+<td><span class="math inline">\textcolor{#C5C7C8}{\rule{2.5em}{1em}}</span></td>
+<td>0.560, 0.570, 0.580</td>
+<td>197, 199, 200</td>
+<td>#C5C7C8</td>
+<td>Epic</td>
+</tr>
+<tr class="odd">
+<td>Chromium</td>
+<td><span class="math inline">\textcolor{#C4C5C4}{\rule{2.5em}{1em}}</span></td>
+<td>0.550, 0.556, 0.554</td>
+<td>196, 197, 196</td>
+<td>#C4C5C4</td>
+<td>Epic</td>
+</tr>
+<tr class="even">
+<td>Titanium</td>
+<td><span class="math inline">\textcolor{#C2BBB3}{\rule{2.5em}{1em}}</span></td>
+<td>0.542, 0.497, 0.449</td>
+<td>194, 187, 179</td>
+<td>#C2BBB3</td>
+<td>Epic</td>
+</tr>
+</tbody>
+</table>
+<p><em>Sources: Epic Games, “Physically Based Materials” (Unreal Engine documentation); Adobe, “Metal material references” for the Adobe Standard Material. sRGB values are converted from linear with the exact sRGB formula. The two sources measure some metals differently (Adobe lists iron at about 0.90 linear, for example), so don’t mix their values for the same metal.</em></p>
+<p>Below you can compare the reflectance of metals with a default non-metal surface. The color of a metal washes out only at the edge of the silhouette.</p>
 <div id="fig-metal-fresnel" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-metal-fresnel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -280,12 +485,319 @@ ul.task-list li input[type="checkbox"] {
 </iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-metal-fresnel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.1: Reflectance of a metal by viewing angle, per color channel, against a non-metal. Pick a metal, then move Metallic to see F0 blend between the two recipes.
+Figure&nbsp;7.1: Reflectance of a metal by viewing angle, per color channel, against a non-metal. Pick a metal, then move Metallic to see F0 changing.
 </figcaption>
 </figure>
 </div>
+</section>
+<section id="why-a-correct-metal-can-still-look-like-plastic" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="why-a-correct-metal-can-still-look-like-plastic"><span class="header-section-number">7.2</span> <strong>Why a correct metal can still look like plastic</strong></h2>
+<p>Sometimes the material itself is right, with metalness 1, a bright base color and believable roughness, and the surface still reads as plastic in the game. Two causes I’ve run into:</p>
+<ul>
+<li><strong>A decal overrides metalness.</strong> A dirt, leak or grime decal that also writes metallic, often at its default of 0, turns everything under it into a non-metal. The surface loses its tinted reflections and goes flat.</li>
+<li><strong>The lighting gives the metal nothing to reflect.</strong> Missing or badly placed reflection captures, a sky light that doesn’t match the scene, low-quality or disabled reflections, or lights with a big soft source radius all can leave the metal look as plastic.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/metallic/source-radius.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Increasing source radius can flatten the materials. If you don’t have any sharp reflections on glossy surface, it will read as rough."><img src="../images/metallic/source-radius.png" class="img-fluid figure-img" alt="Increasing source radius can flatten the materials. If you don’t have any sharp reflections on glossy surface, it will read as rough."></a></p>
+<figcaption>Increasing source radius can flatten the materials. If you don’t have any sharp reflections on glossy surface, it will read as rough.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>The Fully Rough flag is on.</strong> The engine sets roughness to 1 and also removes the specular term entirely.</li>
+<li><strong>Its roughness sits above Lumen’s trace threshold.</strong> Lumen traces dedicated reflection rays only for pixels below Max Roughness To Trace (0.4 by default). Rougher pixels use a cheaper approximation based on Lumen’s global illumination.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/metallic/dedicated-rays.gif" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Dedicated rays view mode, values above 0.4 use cheaper approximation"><img src="../images/metallic/dedicated-rays.gif" class="img-fluid figure-img" alt="Dedicated rays view mode, values above 0.4 use cheaper approximation"></a></p>
+<figcaption>Dedicated rays view mode, values above 0.4 use cheaper approximation</figcaption>
+</figure>
+</div>
+</section>
+<section id="dark-metal" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="dark-metal"><span class="header-section-number">7.3</span> Dark metal</h2>
+<p>So where does “dark metal” come from? From what covers it. Black iron, gunmetal, and blackened steel are usually a dielectric layer (oxide, paint, oil, soot) on top of metal.</p>
+<p>The table below is an example comparison of clean steel with the dark finishes artists usually mean by “dark metal.”</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Surface</th>
+<th>Swatch</th>
+<th>Metalness</th>
+<th>Linear (R, G, B)</th>
+<th>sRGB (0–255)</th>
+<th>Hex</th>
+<th>Roughness</th>
+<th>What it really is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Clean steel</td>
+<td><span class="math inline">\textcolor{#C5C7C8}{\rule{2.5em}{1em}}</span></td>
+<td>1</td>
+<td>0.560, 0.570, 0.580</td>
+<td>197, 199, 200</td>
+<td>#C5C7C8</td>
+<td>0.2–0.4</td>
+<td>Bare metal (Epic’s measured iron)</td>
+</tr>
+<tr class="even">
+<td>Black oxide steel</td>
+<td><span class="math inline">\textcolor{#353538}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.035, 0.036, 0.040</td>
+<td>53, 53, 56</td>
+<td>#353538</td>
+<td>0.4–0.6</td>
+<td>Thin black oxide film on steel</td>
+</tr>
+<tr class="odd">
+<td>Gun-blued steel</td>
+<td><span class="math inline">\textcolor{#30343D}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.030, 0.034, 0.046</td>
+<td>48, 52, 61</td>
+<td>#30343D</td>
+<td>0.3–0.5</td>
+<td>Blue-black oxide, often oiled</td>
+</tr>
+<tr class="even">
+<td>Seasoned cast iron</td>
+<td><span class="math inline">\textcolor{#32302D}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.032, 0.029, 0.026</td>
+<td>50, 48, 45</td>
+<td>#32302D</td>
+<td>0.3–0.6</td>
+<td>Baked-on oil layer over iron</td>
+</tr>
+<tr class="odd">
+<td>Soot over metal</td>
+<td><span class="math inline">\textcolor{#272727}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.020, 0.020, 0.020</td>
+<td>39, 39, 39</td>
+<td>#272727</td>
+<td>0.8–1.0</td>
+<td>Carbon deposit (charcoal value)</td>
+</tr>
+</tbody>
+</table>
+<p>Metals show only their surroundings, because they have no diffuse light of their own. That’s why they are so sensitive to wrong lighting setup, and look dead and plastic when reflections are weak or entirely wrong.</p>
+</section>
+<section id="age-and-wear" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Age and wear</h1>
+<section id="corrosion-differs-between-metals" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="corrosion-differs-between-metals"><span class="header-section-number">8.1</span> Corrosion differs between metals</h2>
+<p>Each metal ages differently, and getting that right is a quick way to look knowledgeable:</p>
+<ul>
+<li><strong>Iron and steel.</strong> Red-brown iron oxide (rust). It expands, so it lifts paint, blisters, flakes, and pits the surface. Rust stains run down from the source and bleed onto neighboring surfaces.</li>
+<li><strong>Copper, brass, and bronze.</strong> Brown tarnish first, then blue-green verdigris. Patina forms in crevices and where water collects, and it runs in streaks.</li>
+<li><strong>Aluminum.</strong> Doesn’t rust. It forms a thin oxide layer that dulls it to a matte gray, with white powdery corrosion and pitting in worse cases.</li>
+<li><strong>Others.</strong> Stainless steel mostly stains, scratches, and holds fingerprints. Silver tarnishes dark gray to black. Gold barely changes.</li>
+</ul>
+<p>The table puts each clean metal next to its aged versions. The clean rows use the measured values from the table above; notice that almost every aged row switches to metalness 0, because what you see is the corrosion product, not the metal.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Surface</th>
+<th>Swatch</th>
+<th>Metalness</th>
+<th>Linear (R, G, B)</th>
+<th>sRGB (0–255)</th>
+<th>Hex</th>
+<th>Roughness</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Clean steel</td>
+<td><span class="math inline">\textcolor{#C5C7C8}{\rule{2.5em}{1em}}</span></td>
+<td>1</td>
+<td>0.560, 0.570, 0.580</td>
+<td>197, 199, 200</td>
+<td>#C5C7C8</td>
+<td>0.2–0.4</td>
+<td>Bare metal (Epic’s measured iron)</td>
+</tr>
+<tr class="even">
+<td>Fresh rust</td>
+<td><span class="math inline">\textcolor{#8C4623}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.262, 0.061, 0.017</td>
+<td>140, 70, 35</td>
+<td>#8C4623</td>
+<td>0.7–0.9</td>
+<td>Orange iron oxide, powdery</td>
+</tr>
+<tr class="odd">
+<td>Old rust</td>
+<td><span class="math inline">\textcolor{#502E1F}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.080, 0.027, 0.014</td>
+<td>80, 46, 31</td>
+<td>#502E1F</td>
+<td>0.8–1.0</td>
+<td>Dark brown, flaking and pitted</td>
+</tr>
+<tr class="even">
+<td>Clean copper</td>
+<td><span class="math inline">\textcolor{#FAD1C2}{\rule{2.5em}{1em}}</span></td>
+<td>1</td>
+<td>0.955, 0.637, 0.538</td>
+<td>250, 209, 194</td>
+<td>#FAD1C2</td>
+<td>0.2–0.4</td>
+<td>Bare metal (Epic)</td>
+</tr>
+<tr class="odd">
+<td>Tarnished copper</td>
+<td><span class="math inline">\textcolor{#5F3C2D}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.114, 0.045, 0.026</td>
+<td>95, 60, 45</td>
+<td>#5F3C2D</td>
+<td>0.5–0.7</td>
+<td>Brown oxide film</td>
+</tr>
+<tr class="even">
+<td>Verdigris</td>
+<td><span class="math inline">\textcolor{#5F967D}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.114, 0.305, 0.205</td>
+<td>95, 150, 125</td>
+<td>#5F967D</td>
+<td>0.8–1.0</td>
+<td>Blue-green patina, chalky</td>
+</tr>
+<tr class="odd">
+<td>Clean aluminum</td>
+<td><span class="math inline">\textcolor{#F5F6F6}{\rule{2.5em}{1em}}</span></td>
+<td>1</td>
+<td>0.913, 0.921, 0.925</td>
+<td>245, 246, 246</td>
+<td>#F5F6F6</td>
+<td>0.2–0.4</td>
+<td>Bare metal (Epic)</td>
+</tr>
+<tr class="even">
+<td>Weathered aluminum</td>
+<td><span class="math inline">\textcolor{#F5F6F6}{\rule{2.5em}{1em}}</span></td>
+<td>1</td>
+<td>0.913, 0.921, 0.925</td>
+<td>245, 246, 246</td>
+<td>#F5F6F6</td>
+<td>0.5–0.7</td>
+<td>Same metal, rougher: the thin oxide is clear</td>
+</tr>
+<tr class="odd">
+<td>Aluminum white corrosion</td>
+<td><span class="math inline">\textcolor{#C8C8C3}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.578, 0.578, 0.546</td>
+<td>200, 200, 195</td>
+<td>#C8C8C3</td>
+<td>0.9–1.0</td>
+<td>Powdery deposit in spots and pits</td>
+</tr>
+<tr class="even">
+<td>Clean silver</td>
+<td><span class="math inline">\textcolor{#FCFAF5}{\rule{2.5em}{1em}}</span></td>
+<td>1</td>
+<td>0.972, 0.960, 0.915</td>
+<td>252, 250, 245</td>
+<td>#FCFAF5</td>
+<td>0.1–0.3</td>
+<td>Bare metal (Epic)</td>
+</tr>
+<tr class="odd">
+<td>Tarnished silver</td>
+<td><span class="math inline">\textcolor{#322F2D}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.032, 0.028, 0.026</td>
+<td>50, 47, 45</td>
+<td>#322F2D</td>
+<td>0.4–0.6</td>
+<td>Dark sulfide film, heaviest in recesses</td>
+</tr>
+<tr class="even">
+<td>Clean zinc (galvanized)</td>
+<td><span class="math inline">\textcolor{#F1F0EE}{\rule{2.5em}{1em}}</span></td>
+<td>1</td>
+<td>0.876, 0.869, 0.854</td>
+<td>241, 240, 238</td>
+<td>#F1F0EE</td>
+<td>0.3–0.5</td>
+<td>Bare metal (Adobe)</td>
+</tr>
+<tr class="odd">
+<td>Weathered zinc</td>
+<td><span class="math inline">\textcolor{#969896}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.305, 0.314, 0.305</td>
+<td>150, 152, 150</td>
+<td>#969896</td>
+<td>0.7–0.9</td>
+<td>Dull gray patina</td>
+</tr>
+<tr class="even">
+<td>Zinc white rust</td>
+<td><span class="math inline">\textcolor{#D7D7D2}{\rule{2.5em}{1em}}</span></td>
+<td>0</td>
+<td>0.680, 0.680, 0.644</td>
+<td>215, 215, 210</td>
+<td>#D7D7D2</td>
+<td>0.9–1.0</td>
+<td>Powdery white corrosion</td>
+</tr>
+</tbody>
+</table>
+<p>Edge wear driven only by curvature looks like a generic filter, a uniform bright line along every edge. Real edge wear varies and follows use (hands, feet, damage by hit or scratch, friction between surfaces). Create masks from use and from water paths (contact, flow, pooling), mix them together (chipped, scraped, polished) and let usage drive where they appear.</p>
+<p><strong>Corrosion.</strong> Iron rusts when it has oxygen and water. Salt speeds it up because it makes the water conductive. Rust takes up more volume than the iron it replaces, so it pushes paint up from below, which is why rust blisters under paint and creeps outward from the edges of chips.</p>
+<p><strong>Galvanic corrosion.</strong> When two different metals touch in the presence of moisture, the more reactive one corrodes faster. This is why corrosion clusters around bolts, rivets, and joints between different metals, such as aluminum panels with steel fasteners.</p>
+<p><strong>Crevice and pitting corrosion.</strong> Water that sits still in tight spaces runs low on oxygen, and that creates localized attack: pits, and damage under seams and overlaps. Corrosion therefore starts at welds, seams, bolt heads, and low points where water collects, not randomly across a flat surface.</p>
+<p><strong>Wear.</strong> Contact <strong>burnishes</strong> metal: it smooths high spots, so a rough surface becomes shiny where hands or feet touch it, such as handles, rails, and stair edges. <strong>Abrasion</strong> leaves scratches in the direction of motion. Impacts dent surfaces and chip paint at corners.</p>
+</section>
+<section id="brushed-metal-and-anisotropy" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="brushed-metal-and-anisotropy"><span class="header-section-number">8.2</span> Brushed metal and anisotropy</h2>
+<p>Before you pick a texture, ask how the part was made. Each process leaves its own pattern:</p>
+<ul>
+<li><strong>Sand casting:</strong> rough, grainy surface with visible seams where the mold parts meet.</li>
+<li><strong>Die casting:</strong> smoother, with flow marks and parting lines.</li>
+<li><strong>Forging:</strong> hammer marks and a layer of scale.</li>
+<li><strong>Hot rolling:</strong> directional marks and a dark blue-gray mill scale on steel.</li>
+<li><strong>Turning on a lathe:</strong> concentric tool marks.</li>
+<li><strong>Milling:</strong> overlapping arcs or cross-hatching.</li>
+<li><strong>Grinding and brushing:</strong> fine straight grooves, which is where anisotropy comes from.</li>
+<li><strong>Sandblasting:</strong> a uniform matte finish with no direction.</li>
+<li><strong>Polishing:</strong> a mirror surface with very fine scratches.</li>
+</ul>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -830,6 +1342,38 @@ Figure&nbsp;7.1: Reflectance of a metal by viewing angle, per color channel, aga
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
