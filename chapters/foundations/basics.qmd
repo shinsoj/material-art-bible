@@ -1,3 +1,8 @@
+---
+aliases:
+  - ../basics.html
+---
+
 # Basics {#sec-basics}
 
 As an Artist, you need to have a strong background in Art History, Color Theory, Composition. These are the basics.

@@ -1,3 +1,8 @@
+---
+aliases:
+  - ../normal.html
+---
+
 # Normal Map {#sec-normal}
 
 ## Packing Normal

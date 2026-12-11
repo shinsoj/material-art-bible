@@ -1,3 +1,8 @@
+---
+aliases:
+  - ../look-dev.html
+---
+
 # Look-dev Technical Artist {#sec-look-dev}
 
 Look development (look-dev) is the work of deciding how things look in the final render, and making them look that way reliably. In film it means defining how a surface looks under different conditions, balancing texturing, lighting and rendering against reference, so the look stays consistent across shots. In games it means the same thing under real-time limits: the look has to hold in every lighting condition the game uses, on every target platform, and within the frame budget.

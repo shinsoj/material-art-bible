@@ -1,3 +1,8 @@
+---
+aliases:
+  - ../specular.html
+---
+
 # Specular {#sec-specular}
 
 ## What Specular actually is

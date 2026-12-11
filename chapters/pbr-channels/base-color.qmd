@@ -1,3 +1,8 @@
+---
+aliases:
+  - ../base-color.html
+---
+
 # Base Color {#sec-base-color}
 
 ## Importance of color

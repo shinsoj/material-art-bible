@@ -1,3 +1,8 @@
+---
+aliases:
+  - ../hair-and-fur.html
+---
+
 # Hair and fur {#sec-hair-and-fur}
 
 ## Three ways to put hair on a character

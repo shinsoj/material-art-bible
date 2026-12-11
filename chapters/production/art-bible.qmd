@@ -1,1 +1,6 @@
+---
+aliases:
+  - ../art-bible.html
+---
+
 # Art Bible {#seq-art-bible}

@@ -1,3 +1,8 @@
+---
+aliases:
+  - ../substrate.html
+---
+
 # Substrate {#sec-substrate}
 
 ::: {.content-visible when-format="html"}
