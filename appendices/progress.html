@@ -385,8 +385,9 @@ ul.task-list li input[type="checkbox"] {
 (function () {
   // Word goals for the main text, smallest first. Add, remove or rename tiers here.
   var TIERS = [
-    { words: 80000, name: 'Minimum goal' },
-    { words: 150000, name: 'Full goal' }
+    { words: 50000, name: 'Core' },
+    { words: 80000, name: 'Standard' },
+    { words: 120000, name: 'Extended' }
   ];
   var GOAL = TIERS[TIERS.length - 1].words;   // the progress bar runs up to the last tier
   var WORDS_PER_PAGE = 300;    // page estimate: words / 300 ...
@@ -500,7 +501,7 @@ ul.task-list li input[type="checkbox"] {
     var reached = TIERS.filter(function (tier) { return t.main >= tier.words; }).pop();
     h += '<p class="mab-next">' +
          (reached ? '<b>' + reached.name + ' reached.</b> ' : '') +
-         (next ? fmt(next.words - t.main) + ' words to go until the ' + next.name.toLowerCase() + ' (' + fmt(next.words) + ', ' + (t.main / next.words * 100).toFixed(1) + '% there).'
+         (next ? fmt(next.words - t.main) + ' words to go until ' + next.name + ' (' + fmt(next.words) + ', ' + (t.main / next.words * 100).toFixed(1) + '% there).'
                : 'All goals reached!') + '</p>';
     h += '<div class="mab-stats">' +
          '<div class="mab-stat"><b>' + fmt(pages) + '</b><span class="mab-muted">pages (estimate)</span></div>' +

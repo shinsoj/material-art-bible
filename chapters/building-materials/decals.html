@@ -49,6 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-c663d41b43cbe0eb00e87a76396caec3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -333,11 +336,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#performance-and-quality" id="toc-performance-and-quality" class="nav-link active" data-scroll-target="#performance-and-quality"><span class="header-section-number">8.1</span> Performance and quality</a>
+  <li><a href="#material-nodes-for-decals" id="toc-material-nodes-for-decals" class="nav-link active" data-scroll-target="#material-nodes-for-decals"><span class="header-section-number">8.0.1</span> Material nodes for decals</a></li>
+  <li><a href="#dbuffer-decals" id="toc-dbuffer-decals" class="nav-link" data-scroll-target="#dbuffer-decals"><span class="header-section-number">8.1</span> DBuffer decals</a>
   <ul class="collapse">
-  <li><a href="#the-screen-size-fade" id="toc-the-screen-size-fade" class="nav-link" data-scroll-target="#the-screen-size-fade"><span class="header-section-number">8.1.1</span> The screen-size fade</a></li>
+  <li><a href="#turning-it-on" id="toc-turning-it-on" class="nav-link" data-scroll-target="#turning-it-on"><span class="header-section-number">8.1.1</span> Turning it on</a></li>
   </ul></li>
-  <li><a href="#common-problems-and-fixes" id="toc-common-problems-and-fixes" class="nav-link" data-scroll-target="#common-problems-and-fixes"><span class="header-section-number">8.2</span> Common problems and fixes</a></li>
+  <li><a href="#mesh-decals" id="toc-mesh-decals" class="nav-link" data-scroll-target="#mesh-decals"><span class="header-section-number">8.2</span> Mesh decals</a></li>
+  <li><a href="#performance-and-quality" id="toc-performance-and-quality" class="nav-link" data-scroll-target="#performance-and-quality"><span class="header-section-number">8.3</span> Performance and quality</a>
+  <ul class="collapse">
+  <li><a href="#the-screen-size-fade" id="toc-the-screen-size-fade" class="nav-link" data-scroll-target="#the-screen-size-fade"><span class="header-section-number">8.3.1</span> The screen-size fade</a></li>
+  </ul></li>
+  <li><a href="#common-problems-and-fixes" id="toc-common-problems-and-fixes" class="nav-link" data-scroll-target="#common-problems-and-fixes"><span class="header-section-number">8.4</span> Common problems and fixes</a></li>
   </ul>
 </nav>
     </div>
@@ -371,18 +380,112 @@ ul.task-list li input[type="checkbox"] {
 <li>Substrate decal (the same projection, authored with Substrate).</li>
 </ul>
 <p>They share one material domain and differ in where they write.</p>
-<section id="performance-and-quality" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="performance-and-quality"><span class="header-section-number">8.1</span> Performance and quality</h2>
+<section id="material-nodes-for-decals" class="level3" data-number="8.0.1">
+<h3 data-number="8.0.1" class="anchored" data-anchor-id="material-nodes-for-decals"><span class="header-section-number">8.0.1</span> Material nodes for decals</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Node</th>
+<th>What it gives you</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Decal Color</td>
+<td>The Decal Color property of the component or actor</td>
+<td>Lets Blueprint tint one material for many decals without separate instances.</td>
+</tr>
+<tr class="even">
+<td>Decal Lifetime Opacity</td>
+<td>A 0-1 value from the fade-in and fade-out settings</td>
+<td>Multiply it into Opacity (or emissive, roughness change and so on) for custom fade looks. It is computed from world time and the proxy’s fade delays and durations, 1 when no fade is set up, and 1 in captures that have no time.</td>
+</tr>
+<tr class="odd">
+<td>Decal Mipmap Level</td>
+<td>Mip level for texture samples inside a decal, with optional Texture Size input (default is the Const Width and Const Height)</td>
+<td>Needed because the decal UVs have no screen-space derivatives like a normal mesh. Feed it to the Mip Value input of a Texture Sample.</td>
+</tr>
+<tr class="even">
+<td>Decal Derivative</td>
+<td>The UV derivative for decals</td>
+<td>Used to fix 2x2 block artifacts.</td>
+</tr>
+<tr class="odd">
+<td>DBuffer Texture</td>
+<td>A read of DBuffer A (Base Color), B (World Normal) or C (Roughness, Metallic, Specular), UV in 0-1</td>
+<td>Belongs in the receiving material, not in the decal.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dbuffer-decals" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="dbuffer-decals"><span class="header-section-number">8.1</span> DBuffer decals</h2>
+<p>Instead of changing the GBuffer after the base pass, DBuffer decals are drawn into three small buffers before the base pass. The base pass then applies them while it shades each opaque object, so the decal is part of the object’s material for lighting, which gives more consistent results with baked lighting.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Buffer</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DBuffer A</td>
+<td>Base Color, RGB premultiplied by alpha, A = one minus alpha</td>
+</tr>
+<tr class="even">
+<td>DBuffer B</td>
+<td>World Normal, same convention</td>
+</tr>
+<tr class="odd">
+<td>DBuffer C</td>
+<td>R Roughness, G Metallic, B Specular, all premultiplied, A = one minus alpha</td>
+</tr>
+</tbody>
+</table>
+<section id="turning-it-on" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="turning-it-on"><span class="header-section-number">8.1.1</span> Turning it on</h3>
+<p>The CVar is <code>r.DBuffer</code> (and <code>r.Mobile.DBuffer</code> for mobile). DBuffer decals are on by default in UE5 projects and the engine chooses DBuffer or GBuffer per platform.</p>
+<pre><code>; DefaultEngine.ini
+[/Script/Engine.RendererSettings]
+r.DBuffer=True</code></pre>
+<p>In the receiving material you can set the decal response under Material &gt; Advanced. It decides which DBuffer channels that material accepts. It is only editable for Surface-domain materials and only when DBuffer is on. Default: Color Normal Roughness.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../../images/decals/decal-response.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Decal response setting in a material"><img src="../../images/decals/decal-response.png" class="img-fluid figure-img" alt="Decal response setting in a material"></a></p>
+<figcaption>Decal response setting in a material</figcaption>
+</figure>
+</div>
+<p>Set each material to only the channels it needs; every channel adds shader instructions.</p>
+</section>
+</section>
+<section id="mesh-decals" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="mesh-decals"><span class="header-section-number">8.2</span> Mesh decals</h2>
+<p>A mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Surface with a decal-type blend.</p>
+</section>
+<section id="performance-and-quality" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="performance-and-quality"><span class="header-section-number">8.3</span> Performance and quality</h2>
 <p>The cost comes from shader complexity and screen pixels covered by the box.</p>
 <p>That means you should avoid overscaling the decals, box should not cover too large areas. You also should keep amount of decals in view in limits.</p>
-<section id="the-screen-size-fade" class="level3" data-number="8.1.1">
-<h3 data-number="8.1.1" class="anchored" data-anchor-id="the-screen-size-fade"><span class="header-section-number">8.1.1</span> The screen-size fade</h3>
+<p>Decal Derivative has high shader cost: Use Decal Derivative sparingly—it has a significant performance impact and should only be applied to decals that actually show 2x2 block artifacts.</p>
+<section id="the-screen-size-fade" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="the-screen-size-fade"><span class="header-section-number">8.3.1</span> The screen-size fade</h3>
 <p>Small, distant decals fade out and are skipped. You can set fade size per decal and <code>r.Decal.FadeScreenSizeMult</code> (default 1) scales it globally.</p>
 <p><code>CurrentScreenSize = (Radius / Distance) * r.Decal.FadeScreenSizeMult</code>, where Radius is the largest axis scale of the decal’s transform including Decal Size and Distance is the view origin to the decal’s origin. The fade coefficient is <code>FadeScreenSize * FOVFactor</code>, with <code>FOVFactor = (2 / ViewToClip[0][0]) / ViewWidth * 600</code>, so it grows with field of view and shrinks with resolution. <code>Alpha = (CurrentScreenSize - Coeff) / (Coeff * 0.5)</code>, clamped 0-1. So a decal is fully visible at 1.5 times the coefficient, fades to 0 at the coefficient, and is skipped at 0.</p>
 </section>
 </section>
-<section id="common-problems-and-fixes" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="common-problems-and-fixes"><span class="header-section-number">8.2</span> Common problems and fixes</h2>
+<section id="common-problems-and-fixes" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="common-problems-and-fixes"><span class="header-section-number">8.4</span> Common problems and fixes</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -986,6 +1089,38 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
