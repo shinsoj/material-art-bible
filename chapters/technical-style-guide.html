@@ -289,15 +289,9 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#messy-materials-cost-performance-not-only-time" id="toc-messy-materials-cost-performance-not-only-time" class="nav-link" data-scroll-target="#messy-materials-cost-performance-not-only-time"><span class="header-section-number">12.1.1</span> Messy materials cost performance, not only time</a></li>
   </ul></li>
   <li><a href="#while-you-build-the-graph" id="toc-while-you-build-the-graph" class="nav-link" data-scroll-target="#while-you-build-the-graph"><span class="header-section-number">12.2</span> While you build the graph</a></li>
-  <li><a href="#when-you-set-up-textures" id="toc-when-you-set-up-textures" class="nav-link" data-scroll-target="#when-you-set-up-textures"><span class="header-section-number">12.3</span> When you set up textures</a>
-  <ul class="collapse">
-  <li><a href="#budget-resolution-by-asset-type" id="toc-budget-resolution-by-asset-type" class="nav-link" data-scroll-target="#budget-resolution-by-asset-type"><span class="header-section-number">12.3.1</span> Budget resolution by asset type</a></li>
-  </ul></li>
+  <li><a href="#when-you-set-up-textures" id="toc-when-you-set-up-textures" class="nav-link" data-scroll-target="#when-you-set-up-textures"><span class="header-section-number">12.3</span> When you set up textures</a></li>
   <li><a href="#before-you-submit" id="toc-before-you-submit" class="nav-link" data-scroll-target="#before-you-submit"><span class="header-section-number">12.4</span> Before you submit</a></li>
-  <li><a href="#review-and-enforcement" id="toc-review-and-enforcement" class="nav-link" data-scroll-target="#review-and-enforcement"><span class="header-section-number">13</span> Review and enforcement</a>
-  <ul class="collapse">
-  <li><a href="#checklist-for-production" id="toc-checklist-for-production" class="nav-link" data-scroll-target="#checklist-for-production"><span class="header-section-number">13.1</span> Checklist for production</a></li>
-  </ul></li>
+  <li><a href="#checklist-for-production" id="toc-checklist-for-production" class="nav-link" data-scroll-target="#checklist-for-production"><span class="header-section-number">12.5</span> Checklist for production</a></li>
   </ul>
 </nav>
     </div>
@@ -364,7 +358,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>Use native-language names, slang or in-jokes</td>
 <td>English only: <code>BaseColorTint</code>, <code>RoughnessContrast</code>, <code>WearEdgeWidth</code></td>
-<td>A multinational team must be able to read every name</td>
+<td>A multinational team must be able to read every name and comment</td>
 </tr>
 <tr class="even">
 <td>Mix conventions</td>
@@ -387,7 +381,7 @@ ul.task-list li input[type="checkbox"] {
 <td>Without a clear range the user can’t tell what it does and how far it is safe to push it</td>
 </tr>
 <tr class="even">
-<td>Leave spaghetti, hidden nodes, copy-pasted logic or meaningless comments</td>
+<td>Leave spaghetti, repeating logic or meaningless comments</td>
 <td>Flow left to right, name comment boxes after what the section does, put repeated logic in a function</td>
 <td>A colleague should be able to find where particular material’s function is built and modify it without asking you</td>
 </tr>
@@ -427,15 +421,14 @@ ul.task-list li input[type="checkbox"] {
 <p>Imagine opening a material and seeing that over 20 parameters are all called Param_XX. Noone would want to work with something like this:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/technical-style-guide/param-param.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Alt text"><img src="../images/technical-style-guide/param-param.png" class="img-fluid figure-img" alt="Alt text"></a></p>
-<figcaption>Alt text</figcaption>
+<p><a href="../images/technical-style-guide/param-param.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Params, params everywhere."><img src="../images/technical-style-guide/param-param.png" class="img-fluid figure-img" alt="Params, params everywhere."></a></p>
+<figcaption>Params, params everywhere.</figcaption>
 </figure>
 </div>
 <p>Respect others’ time, and don’t assume someone else will come and clean up after you.</p>
 </section>
 <section id="when-you-set-up-textures" class="level2" data-number="12.3">
 <h2 data-number="12.3" class="anchored" data-anchor-id="when-you-set-up-textures"><span class="header-section-number">12.3</span> When you set up textures</h2>
-<p><em>Does each texture cost only what it earns?</em></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -457,7 +450,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>Make a mask bigger than it needs to be</td>
-<td>Crop it, scale it down, or store it in a spare channel of another texture</td>
+<td>Crop it, scale it down, pack multiple masks in one texture</td>
 <td>An uncompressed 4096 by 4096 texture with four 8-bit channels is 64 MB before compression and mips</td>
 </tr>
 <tr class="odd">
@@ -467,76 +460,14 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>Leave a grayscale mask with sRGB on</td>
-<td>Pick compression by what the texture stores: single-channel masks on Alpha (BC4)</td>
+<td>Pick compression by what the texture stores</td>
 <td>Wrong compression not only affects the size of the texture but also affects colors, for example if you mess up sRGB toggles</td>
 </tr>
 </tbody>
 </table>
-<section id="budget-resolution-by-asset-type" class="level3" data-number="12.3.1">
-<h3 data-number="12.3.1" class="anchored" data-anchor-id="budget-resolution-by-asset-type"><span class="header-section-number">12.3.1</span> Budget resolution by asset type</h3>
-<p>The values below are example starting points, not rules. Agree on your own with the art director and tech art, and adjust them per platform.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Asset type</th>
-<th>Typical resolution</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Hero assets seen up close (first-person weapons, key props)</td>
-<td>2048–4096</td>
-<td>Only where the camera really gets close.</td>
-</tr>
-<tr class="even">
-<td>Main characters</td>
-<td>2048–4096 per material</td>
-<td>Split into several materials (head, body, gear) rather than one giant texture.</td>
-</tr>
-<tr class="odd">
-<td>Tiling environment materials (walls, floors, terrain)</td>
-<td>1024–2048</td>
-<td>Resolution comes from texel density and tiling, not from the size of the object.</td>
-</tr>
-<tr class="even">
-<td>Medium props</td>
-<td>1024–2048</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>Small props</td>
-<td>512–1024</td>
-<td>A cup doesn’t need the budget of a wall.</td>
-</tr>
-<tr class="even">
-<td>Background and distant assets</td>
-<td>256–512</td>
-<td>Players never see the detail.</td>
-</tr>
-<tr class="odd">
-<td>Decals</td>
-<td>256–1024</td>
-<td>Crop to the content; a decal with a large empty border is wasted memory.</td>
-</tr>
-<tr class="even">
-<td>Masks and noise</td>
-<td>256–1024</td>
-<td>Most masks are soft and tile well, so they survive heavy downscaling.</td>
-</tr>
-</tbody>
-</table>
-<p>A good rule of thumb is to keep masks like ORM smaller than Base Color (for example 1024 for ORM and 2048 for Base Color) as their detail almost never needs the full size. This saves a lot of space for some extra visual polish by adding more details where they are really needed.</p>
-</section>
 </section>
 <section id="before-you-submit" class="level2" data-number="12.4">
 <h2 data-number="12.4" class="anchored" data-anchor-id="before-you-submit"><span class="header-section-number">12.4</span> Before you submit</h2>
-<p><em>Ask yourself - did I check it in the real game, and did I clean up after myself?</em></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -568,17 +499,14 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>Skip testing in game</td>
-<td>Run the checklist in the real game: static or movable, emissive in real lighting, far and close, two lighting conditions, target platform, compared with the reference</td>
-<td>Countless bugs come from artists not checking. Examples: emissive is too weakbright in the level, a world-space texture stays in place when the door opens</td>
+<td>Run the checklist in the actual game: static or movable, emissive in real lighting, far and close, two lighting conditions, target platform, compared with the reference</td>
+<td>Countless bugs come from artists not checking. Examples: emissive is too weak or too bright in the level, a world-space texture stays in place when the door opens, characters looking very low-quality and broken in game</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="review-and-enforcement" class="level1" data-number="13">
-<h1 data-number="13"><span class="header-section-number">13</span> Review and enforcement</h1>
-<p>Make sure that you have validators for all the rules you set in your project</p>
-<section id="checklist-for-production" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="checklist-for-production"><span class="header-section-number">13.1</span> Checklist for production</h2>
+<section id="checklist-for-production" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="checklist-for-production"><span class="header-section-number">12.5</span> Checklist for production</h2>
 <p><strong>For the team, once per project</strong></p>
 <ul class="task-list">
 <li><label><input type="checkbox">Budgets per asset type are agreed with the art director and tech art, and written down.</label></li>
@@ -618,7 +546,6 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
