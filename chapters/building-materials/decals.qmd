@@ -9,11 +9,54 @@ There are four ways to get a decal:
 
 They share one material domain and differ in where they write.
 
+### Material nodes for decals
+
+| Node | What it gives you | Notes |
+| --- | --- | --- |
+| Decal Color | The Decal Color property of the component or actor | Lets Blueprint tint one material for many decals without separate instances. |
+| Decal Lifetime Opacity | A 0-1 value from the fade-in and fade-out settings | Multiply it into Opacity (or emissive, roughness change and so on) for custom fade looks. It is computed from world time and the proxy's fade delays and durations, 1 when no fade is set up, and 1 in captures that have no time. |
+| Decal Mipmap Level | Mip level for texture samples inside a decal, with optional Texture Size input (default is the Const Width and Const Height) | Needed because the decal UVs have no screen-space derivatives like a normal mesh. Feed it to the Mip Value input of a Texture Sample. |
+| Decal Derivative | The UV derivative for decals | Used to fix 2x2 block artifacts. |
+| DBuffer Texture | A read of DBuffer A (Base Color), B (World Normal) or C (Roughness, Metallic, Specular), UV in 0-1 | Belongs in the receiving material, not in the decal. |
+
+## DBuffer decals
+
+Instead of changing the GBuffer after the base pass, DBuffer decals are drawn into three small buffers before the base pass. The base pass then applies them while it shades each opaque object, so the decal is part of the object's material for lighting, which gives more consistent results with baked lighting.
+
+| Buffer | Contents |
+| --- | --- |
+| DBuffer A | Base Color, RGB premultiplied by alpha, A = one minus alpha |
+| DBuffer B | World Normal, same convention |
+| DBuffer C | R Roughness, G Metallic, B Specular, all premultiplied, A = one minus alpha |
+
+### Turning it on
+
+The CVar is `r.DBuffer` (and `r.Mobile.DBuffer` for mobile). DBuffer decals are on by default in UE5 projects and the engine chooses DBuffer or GBuffer per platform. 
+
+```
+; DefaultEngine.ini
+[/Script/Engine.RendererSettings]
+r.DBuffer=True
+```
+
+In the receiving material you can set the decal response under Material > Advanced. It decides which DBuffer channels that material accepts. It is only editable for Surface-domain materials and only when DBuffer is on. Default: Color Normal Roughness. 
+
+![Decal response setting in a material](../../images/decals/decal-response.png)
+
+Set each material to only the channels it needs; every channel adds shader instructions.
+
+## Mesh decals
+
+A mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Surface with a decal-type blend.
+
 ## Performance and quality
 
 The cost comes from shader complexity and screen pixels covered by the box.
 
 That means you should avoid overscaling the decals, box should not cover too large areas. You also should keep amount of decals in view in limits.
+
+
+Decal Derivative has high shader cost: Use Decal Derivative sparingly—it has a significant performance impact and should only be applied to decals that actually show 2x2 block artifacts.
 
 ### The screen-size fade
 
