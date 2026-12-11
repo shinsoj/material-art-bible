@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Specular – Material Art Bible</title>
+<title>12&nbsp; Substrate – Material Art Bible</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,67 +26,29 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<link href="../chapters/metallic.html" rel="next">
-<link href="../chapters/base-color.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c663d41b43cbe0eb00e87a76396caec3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
-<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/production/material-artist-role.html" rel="next">
+<link href="../../chapters/lighting-and-rendering/hdr.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c663d41b43cbe0eb00e87a76396caec3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -115,49 +77,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
-  <script>document.addEventListener("DOMContentLoaded", function () {
- var mathElements = document.getElementsByClassName("math");
- var macros = [];
- for (var i = 0; i < mathElements.length; i++) {
-  var texText = mathElements[i].firstChild;
-  if (mathElements[i].tagName == "SPAN") {
-   katex.render(texText.data, mathElements[i], {
-    displayMode: mathElements[i].classList.contains('display'),
-    throwOnError: false,
-    macros: macros,
-    fleqn: false
-   });
-}}});
-  </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -168,7 +87,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../index.html">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Material Art Bible</span>
     </a>
   </div>
@@ -182,7 +101,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/base-color.html">Part II: The PBR channels</a></li><li class="breadcrumb-item"><a href="../chapters/specular.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Specular</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/substrate/substrate.html">Part VII: Substrate</a></li><li class="breadcrumb-item"><a href="../../chapters/substrate/substrate.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Substrate</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -196,7 +115,7 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Preface</span></a>
   </div>
 </li>
@@ -208,19 +127,19 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/basics.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/foundations/basics.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Basics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/references-research.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/foundations/references-research.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/texture.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/foundations/texture.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Texture</span></span></a>
   </div>
 </li>
@@ -234,25 +153,25 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/base-color.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/pbr-channels/base-color.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Base Color</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/specular.html" class="sidebar-item-text sidebar-link active">
+  <a href="../../chapters/pbr-channels/specular.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Specular</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/metallic.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/pbr-channels/metallic.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Metallic</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/normal.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/pbr-channels/normal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Normal Map</span></span></a>
   </div>
 </li>
@@ -270,13 +189,13 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/metals.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/surfaces/metals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Metals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/subsurface-scattering.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/surfaces/subsurface-scattering.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Subsurface Scattering</span></span></a>
   </div>
 </li>
@@ -290,15 +209,25 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/hair-and-fur.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/characters/hair-and-fur.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Hair and fur</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">Part VI: Lighting and rendering</span></span>
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI: Lighting and rendering</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/lighting-and-rendering/hdr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">HDR in unreal engine</span></span></a>
+  </div>
+</li>
+      </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
@@ -308,8 +237,8 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/substrate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Substrate</span></span></a>
+  <a href="../../chapters/substrate/substrate.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Substrate</span></span></a>
   </div>
 </li>
       </ul>
@@ -322,33 +251,39 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/material-artist-role.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Material Artist Role</span></span></a>
+  <a href="../../chapters/production/material-artist-role.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Material Artist Role</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/look-dev.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Look-dev Technical Artist</span></span></a>
+  <a href="../../chapters/production/look-dev.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Look-dev Technical Artist</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/art-bible.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Art Bible</span></span></a>
+  <a href="../../chapters/production/art-bible.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Art Bible</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/technical-style-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span></a>
+  <a href="../../chapters/production/technical-style-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/production/performance-optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../references.html" class="sidebar-item-text sidebar-link">
+  <a href="../../references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
 </li>
@@ -360,19 +295,19 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../appendices/recommended-reading.html" class="sidebar-item-text sidebar-link">
+  <a href="../../appendices/recommended-reading.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Recommended Resources</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../appendices/changelog.html" class="sidebar-item-text sidebar-link">
+  <a href="../../appendices/changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../appendices/progress.html" class="sidebar-item-text sidebar-link">
+  <a href="../../appendices/progress.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Writing progress</span></a>
   </div>
 </li>
@@ -383,28 +318,15 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#what-specular-actually-is" id="toc-what-specular-actually-is" class="nav-link active" data-scroll-target="#what-specular-actually-is"><span class="header-section-number">5.1</span> What Specular actually is</a>
-  <ul class="collapse">
-  <li><a href="#f90-drops-below-0.25-specular" id="toc-f90-drops-below-0.25-specular" class="nav-link" data-scroll-target="#f90-drops-below-0.25-specular"><span class="header-section-number">5.1.1</span> <strong>F90 drops below 0.25 Specular</strong></a></li>
-  <li><a href="#specular-range" id="toc-specular-range" class="nav-link" data-scroll-target="#specular-range"><span class="header-section-number">5.1.2</span> Specular range</a></li>
-  <li><a href="#cavity" id="toc-cavity" class="nav-link" data-scroll-target="#cavity"><span class="header-section-number">5.1.3</span> Cavity</a></li>
-  <li><a href="#when-values-go-wrong" id="toc-when-values-go-wrong" class="nav-link" data-scroll-target="#when-values-go-wrong"><span class="header-section-number">5.1.4</span> When values go wrong</a></li>
-  </ul></li>
-  <li><a href="#specular-in-hair-shading-model" id="toc-specular-in-hair-shading-model" class="nav-link" data-scroll-target="#specular-in-hair-shading-model"><span class="header-section-number">5.2</span> Specular in Hair ️Shading model</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/base-color.html">Part II: The PBR channels</a></li><li class="breadcrumb-item"><a href="../chapters/specular.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Specular</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/substrate/substrate.html">Part VII: Substrate</a></li><li class="breadcrumb-item"><a href="../../chapters/substrate/substrate.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Substrate</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-specular" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Specular</span></span></h1>
+<h1 class="title"><span id="sec-substrate" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Substrate</span></span></h1>
 </div>
 
 
@@ -421,169 +343,19 @@ window.Quarto = {
 </header>
 
 
-<section id="what-specular-actually-is" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="what-specular-actually-is"><span class="header-section-number">5.1</span> What Specular actually is</h2>
-<p>Specular is the strength of the reflection when you look straight at the surface of a non-metal.</p>
-<p>Physically, it is the <strong>reflectance at normal incidence</strong>, called <strong>F0</strong>, and F0 is set by the material’s refractive index (IOR), not by how the surface looks or feels.</p>
-<p><strong>What F0 and F90 are</strong>:</p>
-<ul>
-<li>F0 is the reflectance when you look straight at the surface, along the normal (face-on, 0°). The name means “Fresnel at 0 degrees”.</li>
-<li>F90 is the reflectance when you look at a grazing angle (90° from the normal). Physically, nearly every smooth surface reflects close to 100% there, so F90 is 1.</li>
-</ul>
-<p>The engine <strong>converts the Specular input to F0</strong> with one multiplication:</p>
-<p><span class="math display">
-F_0 = 0.08 \times \text{Specular}
-</span></p>
-<p>That is why the slider covers 0% to 8%. Specular 0.5 gives F0 = 0.04, which means that 4% of the light hitting the surface head-on is reflected. And that is a reflectance of most common materials.</p>
-<p>It then blends that value with Base Color by Metallic. For a non-metal, F0 is a gray number, and for a metal, F0 is the Base Color itself, and Specular is not read.</p>
-<div id="fig-schlick-fresnel" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-substrate-converter" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-schlick-fresnel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe src="../widgets/specular-schlick-vs-fresnel.html" title="Schlick approximation versus Fresnel equations" width="100%" height="700" style="border:0" loading="lazy">
+<div aria-describedby="fig-substrate-converter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe src="../../widgets/specular-substrate-converter.html" title="Classic Specular to Substrate F0 converter" width="100%" height="520" style="border:0" loading="lazy">
 </iframe>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-schlick-fresnel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.1: Schlick approximation against the full Fresnel equations for the same Specular.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-substrate-converter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: Classic Specular to Substrate F0. Type a material, a Specular value or an IOR, and read the gray F0 to enter in Substrate.
 </figcaption>
 </figure>
 </div>
-<section id="f90-drops-below-0.25-specular" class="level3" data-number="5.1.1">
-<h3 data-number="5.1.1" class="anchored" data-anchor-id="f90-drops-below-0.25-specular"><span class="header-section-number">5.1.1</span> <strong>F90 drops below 0.25 Specular</strong></h3>
-<p><strong>Textbook F90 usually equals 1</strong>, so every ordinary material reaches full reflection at grazing angles. Unreal uses:</p>
-<p><span class="math display">
-F_{90} = \text{saturate}(50 \times F_0)
-</span></p>
-<p>But, <strong>for anything below 2% F0 (Specular 0.25 and lower)</strong>, F90 falls: <code>F90 = 4 × Specular</code>. Specular 0.125 gives half the grazing reflection, 0.05 gives 20%, and 0 gives none. The engine treats a reflectance under 2% as “physically impossible” and handles it as micro-occlusion that blocks the reflection.</p>
-<p>Diagrams below shows how reflectance and F90 specifically changes with Specular in Unreal.</p>
-<div id="fig-specular-range" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-specular-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe src="../widgets/specular-fresnel-curve.html" title="Fresnel curve" width="100%" height="950" style="border:0" loading="lazy">
-</iframe>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-specular-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.2: How reflection changes with angle.
-</figcaption>
-</figure>
-</div>
-<p>That’s why when you’re setting low Specular values, the object loses its highlights and its Fresnel rim. It reads dull, flat and fake.</p>
-</section>
-<section id="specular-range" class="level3" data-number="5.1.2">
-<h3 data-number="5.1.2" class="anchored" data-anchor-id="specular-range"><span class="header-section-number">5.1.2</span> Specular range</h3>
-<p>Real materials projected on Specular range.</p>
-<div id="fig-specular-range" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-specular-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe src="../widgets/specular-range-explorer-vertical.html" title="Specular, F0 and IOR on one axis, with every material marked" width="100%" height="950" style="border:0" loading="lazy">
-</iframe>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-specular-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.3: Specular, F0 and IOR on one axis. Every material with its own value has its own marker, and materials that share a value share one marker. Drag the axis or type a value to read the three numbers together. The shaded area is where the engine lowers F90.
-</figcaption>
-</figure>
-</div>
-<p>The exceptions are easy to remember:</p>
-<ul>
-<li>low-IOR materials such as water, ice, skin are lower.</li>
-<li>Gemstones are higher.</li>
-<li>For everything else — leave the default and spend your time on roughness.</li>
-</ul>
-<p>You don’t need to memorize hair value as it’s using its own shading model and it uses correct keratin IOR.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../images/specular/spec-rough-grid.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Specular and Roughness, notice how reflections disappear on low Specular values."><img src="../images/specular/spec-rough-grid.png" class="img-fluid figure-img" alt="Specular and Roughness, notice how reflections disappear on low Specular values."></a></p>
-<figcaption>Specular and Roughness, notice how reflections disappear on low Specular values.</figcaption>
-</figure>
-</div>
-</section>
-<section id="cavity" class="level3" data-number="5.1.3">
-<h3 data-number="5.1.3" class="anchored" data-anchor-id="cavity"><span class="header-section-number">5.1.3</span> Cavity</h3>
-<p>One specific valid reason to adjust default Specular is a cavity map.</p>
-<p>Small-scale geometry that exists only in the high-poly mesh and is baked into the normal map never gets real-time shadows. To bring that small-scale shadowing back, Epic suggests multiplying a cavity map (an AO map with a very short trace distance) into both outputs: Base Color = Cavity × old Base Color, and Specular = Cavity × 0.5.</p>
-<p>Keep it subtle, because darkening both outputs strongly in the same crevices makes them look dirty and flat.</p>
-</section>
-<section id="when-values-go-wrong" class="level3" data-number="5.1.4">
-<h3 data-number="5.1.4" class="anchored" data-anchor-id="when-values-go-wrong"><span class="header-section-number">5.1.4</span> When values go wrong</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Mistake</th>
-<th>What it looks like</th>
-<th>Usual cause</th>
-<th>Fix</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Too low</strong> (below about 0.3 on a non-metal)</td>
-<td>Chalky, flat, “dead” surface. Reflections of the environment disappear and the form is lost, especially at grazing angles.</td>
-<td>Lowered to get a matte look, to hide a too-bright base color, or to calm noisy highlights. Or a Specular texture imported with sRGB on.</td>
-<td>Back to 0.5. Raise roughness for matte. Check the base color. Fix noisy highlights in the normal and roughness.</td>
-</tr>
-<tr class="even">
-<td><strong>Zero</strong></td>
-<td>The material loses its reflection entirely and looks unlit and painted on.</td>
-<td>Set to 0 on diffuse surfaces such as fabric, dust, or concrete.</td>
-<td>Never use 0 for a real material. Use high roughness.</td>
-</tr>
-<tr class="odd">
-<td><strong>Too high</strong> (above about 0.65 on a non-metal)</td>
-<td>Plastic-coated, shrink-wrapped, glowing edges.</td>
-<td>Raised to get “more shine,” or carried over from an older specular-map workflow.</td>
-<td>Back to 0.5. Lower roughness for shine and add roughness variation.</td>
-</tr>
-<tr class="even">
-<td><strong>Fake metal</strong></td>
-<td>Pale, hard reflections that are neither metal nor plastic.</td>
-<td>Specular pushed to 1 to make something look metallic.</td>
-<td>Use the Metallic input with a black and white mask.</td>
-</tr>
-<tr class="odd">
-<td><strong>Specular on metals</strong></td>
-<td>No change at all.</td>
-<td>Specular does nothing at Metallic 1.</td>
-<td>Control a metal with base color and roughness.</td>
-</tr>
-</tbody>
-</table>
-<p>Sometimes Artists are reasoning the change of Specular in various ways. Some examples:</p>
-<ul>
-<li>“I want it more matte”</li>
-<li>“It is dusty”</li>
-<li>“I dim it for fabric”</li>
-<li>“I dim it because lighting is broken”</li>
-<li>“I want it shinier”</li>
-<li>“It is wet”</li>
-</ul>
-<p>The more you hack, the more difficult and time consuming it gets to fix everything later, because more and more dependencies are created between each hacked solution, which start to fall apart as you try to fix one of them.</p>
-<p>Check the base color. Fix noisy highlights in the normal and roughness. Fix lighting, especially check the reflections with a chrome sphere.</p>
-<p><strong>Never work around a broken lighting by breaking materials.</strong></p>
-</section>
-</section>
-<section id="specular-in-hair-shading-model" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="specular-in-hair-shading-model"><span class="header-section-number">5.2</span> Specular in Hair ️Shading model</h2>
-<p><strong>Keratin</strong> (the structural protein in human hair, nails, skin’s outer layer, and bird feathers) is commonly assigned an index of refraction of 1.55.</p>
-<p>In Unreal, the hair model does not use <code>F0 = 0.08 × Specular</code>. Its Fresnel term has a fixed index of refraction of 1.55 written into the shader, which is <code>F0 = ((1 − 1.55) / (1 + 1.55))²</code>, about 4.65%. So the physics is already in the model. Specular only multiplies the primary reflection lobe by 2 × Specular. At the default 0.5 the factor is exactly 1, so 0.5 is neutral, and 0.6 would make the main highlight 20% brighter.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Engine/Shaders/Private/HairBsdf.ush</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> Hair_F<span class="op">(</span><span class="dt">float</span> CosTheta<span class="op">)</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">const</span> <span class="dt">float</span> n <span class="op">=</span> <span class="fl">1.55</span><span class="op">;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">const</span> <span class="dt">float</span> F0 <span class="op">=</span> Pow2<span class="op">((</span><span class="dv">1</span> <span class="op">-</span> n<span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="dv">1</span> <span class="op">+</span> n<span class="op">));</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> F0 <span class="op">+</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> F0<span class="op">)</span> <span class="op">*</span> Pow5<span class="op">(</span><span class="dv">1</span> <span class="op">-</span> CosTheta<span class="op">);</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">// in the R (primary reflection) lobe:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> Fp <span class="op">=</span> Hair_F<span class="op">(</span>sqrt<span class="op">(</span>saturate<span class="op">(</span><span class="fl">0.5</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> VoL<span class="op">)));</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>S <span class="op">+=</span> Mp <span class="op">*</span> Np <span class="op">*</span> Fp <span class="op">*</span> <span class="op">(</span>GBuffer<span class="op">.</span>Specular <span class="op">*</span> <span class="dv">2</span><span class="op">)</span> <span class="op">*</span> lerp<span class="op">(</span><span class="dv">1</span><span class="op">,</span> Backlit<span class="op">,</span> saturate<span class="op">(-</span>VoL<span class="op">));</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1104,13 +876,13 @@ Figure&nbsp;5.3: Specular, F0 and IOR on one axis. Every material with its own v
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/base-color.html" class="pagination-link" aria-label="Base Color">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Base Color</span></span>
+      <a href="../../chapters/lighting-and-rendering/hdr.html" class="pagination-link" aria-label="HDR in unreal engine">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">HDR in unreal engine</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/metallic.html" class="pagination-link" aria-label="Metallic">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Metallic</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../chapters/production/material-artist-role.html" class="pagination-link" aria-label="Material Artist Role">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Material Artist Role</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1128,38 +900,6 @@ Figure&nbsp;5.3: Specular, F0 and IOR on one axis. Every material with its own v
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6&nbsp; Metallic – Material Art Bible</title>
+<title>7&nbsp; Normal Map – Material Art Bible</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -29,29 +29,29 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<link href="../chapters/normal.html" rel="next">
-<link href="../chapters/specular.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c663d41b43cbe0eb00e87a76396caec3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
-<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/surfaces/metals.html" rel="next">
+<link href="../../chapters/pbr-channels/metallic.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c663d41b43cbe0eb00e87a76396caec3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,49 +80,6 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
-  <script>document.addEventListener("DOMContentLoaded", function () {
- var mathElements = document.getElementsByClassName("math");
- var macros = [];
- for (var i = 0; i < mathElements.length; i++) {
-  var texText = mathElements[i].firstChild;
-  if (mathElements[i].tagName == "SPAN") {
-   katex.render(texText.data, mathElements[i], {
-    displayMode: mathElements[i].classList.contains('display'),
-    throwOnError: false,
-    macros: macros,
-    fleqn: false
-   });
-}}});
-  </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -133,7 +90,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../index.html">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Material Art Bible</span>
     </a>
   </div>
@@ -147,7 +104,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/base-color.html">Part II: The PBR channels</a></li><li class="breadcrumb-item"><a href="../chapters/metallic.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Metallic</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/pbr-channels/base-color.html">Part II: The PBR channels</a></li><li class="breadcrumb-item"><a href="../../chapters/pbr-channels/normal.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Normal Map</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -161,7 +118,7 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Preface</span></a>
   </div>
 </li>
@@ -173,19 +130,19 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/basics.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/foundations/basics.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Basics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/references-research.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/foundations/references-research.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/texture.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/foundations/texture.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Texture</span></span></a>
   </div>
 </li>
@@ -199,25 +156,25 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/base-color.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/pbr-channels/base-color.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Base Color</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/specular.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/pbr-channels/specular.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Specular</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/metallic.html" class="sidebar-item-text sidebar-link active">
+  <a href="../../chapters/pbr-channels/metallic.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Metallic</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/normal.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/pbr-channels/normal.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Normal Map</span></span></a>
   </div>
 </li>
@@ -235,13 +192,13 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/metals.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/surfaces/metals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Metals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/subsurface-scattering.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/surfaces/subsurface-scattering.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Subsurface Scattering</span></span></a>
   </div>
 </li>
@@ -255,15 +212,25 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/hair-and-fur.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/characters/hair-and-fur.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Hair and fur</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">Part VI: Lighting and rendering</span></span>
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI: Lighting and rendering</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/lighting-and-rendering/hdr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">HDR in unreal engine</span></span></a>
+  </div>
+</li>
+      </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
@@ -273,8 +240,8 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/substrate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Substrate</span></span></a>
+  <a href="../../chapters/substrate/substrate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Substrate</span></span></a>
   </div>
 </li>
       </ul>
@@ -287,33 +254,39 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/material-artist-role.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Material Artist Role</span></span></a>
+  <a href="../../chapters/production/material-artist-role.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Material Artist Role</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/look-dev.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Look-dev Technical Artist</span></span></a>
+  <a href="../../chapters/production/look-dev.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Look-dev Technical Artist</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/art-bible.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Art Bible</span></span></a>
+  <a href="../../chapters/production/art-bible.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Art Bible</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/technical-style-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span></a>
+  <a href="../../chapters/production/technical-style-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/production/performance-optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../references.html" class="sidebar-item-text sidebar-link">
+  <a href="../../references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
 </li>
@@ -325,19 +298,19 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../appendices/recommended-reading.html" class="sidebar-item-text sidebar-link">
+  <a href="../../appendices/recommended-reading.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Recommended Resources</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../appendices/changelog.html" class="sidebar-item-text sidebar-link">
+  <a href="../../appendices/changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../appendices/progress.html" class="sidebar-item-text sidebar-link">
+  <a href="../../appendices/progress.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Writing progress</span></a>
   </div>
 </li>
@@ -353,17 +326,16 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#base-color-is-the-color-of-the-reflection" id="toc-base-color-is-the-color-of-the-reflection" class="nav-link active" data-scroll-target="#base-color-is-the-color-of-the-reflection"><span class="header-section-number">6.1</span> Base color is the color of the reflection</a></li>
-  <li><a href="#why-a-correct-metal-can-still-look-like-plastic" id="toc-why-a-correct-metal-can-still-look-like-plastic" class="nav-link" data-scroll-target="#why-a-correct-metal-can-still-look-like-plastic"><span class="header-section-number">6.2</span> <strong>Why a correct metal can still look like plastic</strong></a></li>
+  <li><a href="#packing-normal" id="toc-packing-normal" class="nav-link active" data-scroll-target="#packing-normal"><span class="header-section-number">7.1</span> Packing Normal</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/base-color.html">Part II: The PBR channels</a></li><li class="breadcrumb-item"><a href="../chapters/metallic.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Metallic</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/pbr-channels/base-color.html">Part II: The PBR channels</a></li><li class="breadcrumb-item"><a href="../../chapters/pbr-channels/normal.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Normal Map</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-metallic" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Metallic</span></span></h1>
+<h1 class="title"><span id="sec-normal" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Normal Map</span></span></h1>
 </div>
 
 
@@ -380,173 +352,52 @@ window.Quarto = {
 </header>
 
 
-<p>A surface is either a conductor or it isn’t. A good metalness map is mostly black and white, with crisp transitions. Nothing travels inside the material and comes back out somewhere else, which is the reason metals have <strong>no diffuse and no subsurface scattering</strong>. That’s why they are so sensitive to wrong lighting setup, and look dead and plastic when reflections are weak or entirely wrong.</p>
-<section id="base-color-is-the-color-of-the-reflection" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="base-color-is-the-color-of-the-reflection"><span class="header-section-number">6.1</span> Base color is the color of the reflection</h2>
-<p>Base color in metals is the reflectance: how much light the surface reflects at each wavelength when you look straight at it. That is why metals sit in a narrow band on top of the range and Specular is not used.</p>
-<p>Metallic map decides what Base Color does:</p>
-<ul>
-<li><strong>Diffuse color</strong> = <code>Base Color × (1 − Metallic)</code>. At Metallic 1 this is black.</li>
-<li><strong>Reflectance F0</strong> = <code>lerp(0.08 × Specular, Base Color, Metallic)</code>. At Metallic 0 this is the gray value from the Specular input, at Metallic 1 it is the Base Color.</li>
-</ul>
+<section id="packing-normal" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="packing-normal"><span class="header-section-number">7.1</span> Packing Normal</h2>
+<p>A common layout puts the normal’s X and Y in R and G, because those are the only two channels a normal needs, and uses B and A for the next two maps. Usually, ambient occlusion and roughness.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Metal</th>
-<th>Swatch</th>
-<th>Linear (R, G, B)</th>
-<th>sRGB (0–255)</th>
-<th>Hex</th>
+<th>Channel</th>
+<th>Content in this example</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Silver</td>
-<td><span class="math inline">\textcolor{#FCFAF5}{\rule{2.5em}{1em}}</span></td>
-<td>0.972, 0.960, 0.915</td>
-<td>252, 250, 245</td>
-<td>#FCFAF5</td>
+<td>R</td>
+<td>Normal X</td>
+<td>Remapped from -1..1 to 0..1</td>
 </tr>
 <tr class="even">
-<td>Aluminum</td>
-<td><span class="math inline">\textcolor{#F5F6F6}{\rule{2.5em}{1em}}</span></td>
-<td>0.913, 0.921, 0.925</td>
-<td>245, 246, 246</td>
-<td>#F5F6F6</td>
+<td>G</td>
+<td>Normal Y</td>
+<td>Same. Z is not stored</td>
 </tr>
 <tr class="odd">
-<td>Magnesium</td>
-<td><span class="math inline">\textcolor{#F2F1F3}{\rule{2.5em}{1em}}</span></td>
-<td>0.892, 0.882, 0.895</td>
-<td>242, 241, 243</td>
-<td>#F2F1F3</td>
+<td>B</td>
+<td>Ambient Occlusion</td>
+<td>Grayscale</td>
 </tr>
 <tr class="even">
-<td>Zinc</td>
-<td><span class="math inline">\textcolor{#F1F0EE}{\rule{2.5em}{1em}}</span></td>
-<td>0.876, 0.869, 0.854</td>
-<td>241, 240, 238</td>
-<td>#F1F0EE</td>
-</tr>
-<tr class="odd">
-<td>Gold</td>
-<td><span class="math inline">\textcolor{#FFE39D}{\rule{2.5em}{1em}}</span></td>
-<td>1.000, 0.766, 0.336</td>
-<td>255, 227, 157</td>
-<td>#FFE39D</td>
-</tr>
-<tr class="even">
-<td>Copper</td>
-<td><span class="math inline">\textcolor{#FAD1C2}{\rule{2.5em}{1em}}</span></td>
-<td>0.955, 0.637, 0.538</td>
-<td>250, 209, 194</td>
-<td>#FAD1C2</td>
-</tr>
-<tr class="odd">
-<td>Mercury</td>
-<td><span class="math inline">\textcolor{#E5E4E4}{\rule{2.5em}{1em}}</span></td>
-<td>0.782, 0.780, 0.778</td>
-<td>229, 228, 228</td>
-<td>#E5E4E4</td>
-</tr>
-<tr class="even">
-<td>Palladium</td>
-<td><span class="math inline">\textcolor{#DFDAD4}{\rule{2.5em}{1em}}</span></td>
-<td>0.736, 0.702, 0.660</td>
-<td>223, 218, 212</td>
-<td>#DFDAD4</td>
-</tr>
-<tr class="odd">
-<td>Platinum</td>
-<td><span class="math inline">\textcolor{#D6D1C9}{\rule{2.5em}{1em}}</span></td>
-<td>0.672, 0.637, 0.585</td>
-<td>214, 209, 201</td>
-<td>#D6D1C9</td>
-</tr>
-<tr class="even">
-<td>Cobalt</td>
-<td><span class="math inline">\textcolor{#D5D4D0}{\rule{2.5em}{1em}}</span></td>
-<td>0.662, 0.655, 0.634</td>
-<td>213, 212, 208</td>
-<td>#D5D4D0</td>
-</tr>
-<tr class="odd">
-<td>Nickel</td>
-<td><span class="math inline">\textcolor{#D4CDC0}{\rule{2.5em}{1em}}</span></td>
-<td>0.660, 0.609, 0.526</td>
-<td>212, 205, 192</td>
-<td>#D4CDC0</td>
-</tr>
-<tr class="even">
-<td>Iron</td>
-<td><span class="math inline">\textcolor{#C5C7C8}{\rule{2.5em}{1em}}</span></td>
-<td>0.560, 0.570, 0.580</td>
-<td>197, 199, 200</td>
-<td>#C5C7C8</td>
-</tr>
-<tr class="odd">
-<td>Chromium</td>
-<td><span class="math inline">\textcolor{#C4C5C4}{\rule{2.5em}{1em}}</span></td>
-<td>0.550, 0.556, 0.554</td>
-<td>196, 197, 196</td>
-<td>#C4C5C4</td>
-</tr>
-<tr class="even">
-<td>Titanium</td>
-<td><span class="math inline">\textcolor{#C2BBB3}{\rule{2.5em}{1em}}</span></td>
-<td>0.542, 0.497, 0.449</td>
-<td>194, 187, 179</td>
-<td>#C2BBB3</td>
+<td>A</td>
+<td>Roughness</td>
+<td>Grayscale. Needs a compression format with an alpha channel</td>
 </tr>
 </tbody>
 </table>
-<p><em>Sources: Epic Games, “Physically Based Materials” (Unreal Engine documentation); Adobe, “Metal material references” for the Adobe Standard Material. sRGB values are converted from linear with the exact sRGB formula. The two sources measure some metals differently (Adobe lists iron at about 0.90 linear, for example), so don’t mix their values for the same metal.</em></p>
-<p>The color comes from how the electrons respond to each wavelength. Silver and aluminum reflect fairly evenly across the visible range. Gold absorbs more at the blue end, and copper absorbs more of the blue and part of the green, so both reflect warm colors. That is why base color for a metal is really a reflectance curve.</p>
-<p>Below you can compare the reflectance of metals with a default non-metal surface. The color of a metal washes out only at the edge of the silhouette.</p>
-<div id="fig-metal-fresnel" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-metal-fresnel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<iframe src="../widgets/metal-fresnel-curve.html" title="Reflectance of metals by viewing angle" width="100%" height="1030" style="border:0" loading="lazy">
-</iframe>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-metal-fresnel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.1: Reflectance of a metal by viewing angle, per color channel, against a non-metal. Pick a metal, then move Metallic to see F0 changing.
-</figcaption>
-</figure>
-</div>
-<p><strong>Dark base color kills a metal’s reflection.</strong> F0 is the base color, so a base color of 0.04 gives a metal that reflects about 4% head-on and still has no diffuse.</p>
-<p>So where does “dark metal” come from? From what covers it. Black iron, gunmetal, and blackened steel are usually a dielectric layer (oxide, paint, oil, soot) on top of metal.</p>
-</section>
-<section id="why-a-correct-metal-can-still-look-like-plastic" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="why-a-correct-metal-can-still-look-like-plastic"><span class="header-section-number">6.2</span> <strong>Why a correct metal can still look like plastic</strong></h2>
-<p>Sometimes the material itself is right, and the surface still reads as plastic in the game. Few causes I’ve run into:</p>
-<ul>
-<li><strong>A decal overrides metalness.</strong> A dirt, leak or grime decal that also writes metallic, often at its default of 0, turns everything under it into a non-metal. The surface loses its tinted reflections and goes flat.</li>
-<li><strong>The lighting gives the metal nothing to reflect.</strong> Missing or badly placed reflection captures, a sky light that doesn’t match the scene, low-quality or disabled reflections, or lights with a big soft source radius all can leave the metal look as plastic.</li>
-</ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/metallic/source-radius.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Increasing source radius can flatten the materials. If you don’t have any sharp reflections on glossy surface, it will read as rough."><img src="../images/metallic/source-radius.png" class="img-fluid figure-img" alt="Increasing source radius can flatten the materials. If you don’t have any sharp reflections on glossy surface, it will read as rough."></a></p>
-<figcaption>Increasing source radius can flatten the materials. If you don’t have any sharp reflections on glossy surface, it will read as rough.</figcaption>
+<p><a href="../../images/normal/normal-nor-unpack.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="MF_UnpackNOR"><img src="../../images/normal/normal-nor-unpack.png" class="img-fluid figure-img" alt="MF_UnpackNOR"></a></p>
+<figcaption>MF_UnpackNOR</figcaption>
 </figure>
 </div>
-<ul>
-<li><strong>The Fully Rough flag is on.</strong> The engine sets roughness to 1 and also removes the specular term entirely.</li>
-<li><strong>Its roughness sits above Lumen’s trace threshold.</strong> Lumen traces dedicated reflection rays only for pixels below Max Roughness To Trace (0.4 by default). Rougher pixels use a cheaper approximation based on Lumen’s global illumination.</li>
-</ul>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../images/metallic/dedicated-rays.gif" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Dedicated rays view mode, values above 0.4 use cheaper approximation"><img src="../images/metallic/dedicated-rays.gif" class="img-fluid figure-img" alt="Dedicated rays view mode, values above 0.4 use cheaper approximation"></a></p>
-<figcaption>Dedicated rays view mode, values above 0.4 use cheaper approximation</figcaption>
-</figure>
-</div>
+<p>A packed map is set to <strong>Masks (no sRGB)</strong>, or to <strong>BC7</strong>, with sRGB off.</p>
 
 
 </section>
@@ -1070,13 +921,13 @@ Figure&nbsp;6.1: Reflectance of a metal by viewing angle, per color channel, aga
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/specular.html" class="pagination-link" aria-label="Specular">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Specular</span></span>
+      <a href="../../chapters/pbr-channels/metallic.html" class="pagination-link" aria-label="Metallic">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Metallic</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/normal.html" class="pagination-link" aria-label="Normal Map">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Normal Map</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../chapters/surfaces/metals.html" class="pagination-link" aria-label="Metals">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Metals</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

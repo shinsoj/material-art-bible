@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; References – Material Art Bible</title>
+<title>3&nbsp; Texture – Material Art Bible</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -29,26 +29,26 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<link href="../chapters/texture.html" rel="next">
-<link href="../chapters/basics.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c663d41b43cbe0eb00e87a76396caec3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/pbr-channels/base-color.html" rel="next">
+<link href="../../chapters/foundations/references-research.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c663d41b43cbe0eb00e87a76396caec3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,6 +77,49 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -87,7 +130,7 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../index.html">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Material Art Bible</span>
     </a>
   </div>
@@ -101,7 +144,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/basics.html">Part I: Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/references-research.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">References</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/foundations/basics.html">Part I: Foundations</a></li><li class="breadcrumb-item"><a href="../../chapters/foundations/texture.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Texture</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -115,7 +158,7 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Preface</span></a>
   </div>
 </li>
@@ -127,19 +170,19 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/basics.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/foundations/basics.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Basics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/references-research.html" class="sidebar-item-text sidebar-link active">
+  <a href="../../chapters/foundations/references-research.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/texture.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/foundations/texture.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Texture</span></span></a>
   </div>
 </li>
@@ -153,25 +196,25 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/base-color.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/pbr-channels/base-color.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Base Color</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/specular.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/pbr-channels/specular.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Specular</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/metallic.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/pbr-channels/metallic.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Metallic</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/normal.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/pbr-channels/normal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Normal Map</span></span></a>
   </div>
 </li>
@@ -189,13 +232,13 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/metals.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/surfaces/metals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Metals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/subsurface-scattering.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/surfaces/subsurface-scattering.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Subsurface Scattering</span></span></a>
   </div>
 </li>
@@ -209,15 +252,25 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/hair-and-fur.html" class="sidebar-item-text sidebar-link">
+  <a href="../../chapters/characters/hair-and-fur.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Hair and fur</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">Part VI: Lighting and rendering</span></span>
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI: Lighting and rendering</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/lighting-and-rendering/hdr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">HDR in unreal engine</span></span></a>
+  </div>
+</li>
+      </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
@@ -227,8 +280,8 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/substrate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Substrate</span></span></a>
+  <a href="../../chapters/substrate/substrate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Substrate</span></span></a>
   </div>
 </li>
       </ul>
@@ -241,33 +294,39 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/material-artist-role.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Material Artist Role</span></span></a>
+  <a href="../../chapters/production/material-artist-role.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Material Artist Role</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/look-dev.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Look-dev Technical Artist</span></span></a>
+  <a href="../../chapters/production/look-dev.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Look-dev Technical Artist</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/art-bible.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Art Bible</span></span></a>
+  <a href="../../chapters/production/art-bible.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Art Bible</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/technical-style-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span></a>
+  <a href="../../chapters/production/technical-style-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/production/performance-optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../references.html" class="sidebar-item-text sidebar-link">
+  <a href="../../references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
 </li>
@@ -279,19 +338,19 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../appendices/recommended-reading.html" class="sidebar-item-text sidebar-link">
+  <a href="../../appendices/recommended-reading.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Recommended Resources</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../appendices/changelog.html" class="sidebar-item-text sidebar-link">
+  <a href="../../appendices/changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../appendices/progress.html" class="sidebar-item-text sidebar-link">
+  <a href="../../appendices/progress.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Writing progress</span></a>
   </div>
 </li>
@@ -307,19 +366,21 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#importance-of-research" id="toc-importance-of-research" class="nav-link active" data-scroll-target="#importance-of-research"><span class="header-section-number">2.1</span> Importance of research</a>
+  <li><a href="#what-is-a-texture" id="toc-what-is-a-texture" class="nav-link active" data-scroll-target="#what-is-a-texture"><span class="header-section-number">3.1</span> What is a texture</a>
   <ul class="collapse">
-  <li><a href="#quality-expectations-and-feedback" id="toc-quality-expectations-and-feedback" class="nav-link" data-scroll-target="#quality-expectations-and-feedback"><span class="header-section-number">2.1.1</span> Quality expectations and feedback</a></li>
+  <li><a href="#texture-and-scale" id="toc-texture-and-scale" class="nav-link" data-scroll-target="#texture-and-scale"><span class="header-section-number">3.1.1</span> Texture and scale</a></li>
+  <li><a href="#tiling-or-unique" id="toc-tiling-or-unique" class="nav-link" data-scroll-target="#tiling-or-unique"><span class="header-section-number">3.1.2</span> Tiling or unique</a></li>
   </ul></li>
+  <li><a href="#compression-settings" id="toc-compression-settings" class="nav-link" data-scroll-target="#compression-settings"><span class="header-section-number">4</span> Compression settings</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/basics.html">Part I: Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/references-research.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">References</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/foundations/basics.html">Part I: Foundations</a></li><li class="breadcrumb-item"><a href="../../chapters/foundations/texture.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Texture</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-references" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">References</span></span></h1>
+<h1 class="title"><span id="sec-texture" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Texture</span></span></h1>
 </div>
 
 
@@ -336,27 +397,233 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>One of the requirements is “ability to work with concepts and references”, and it might sound basic, but in reality it’s also a skill not everyone has by default.</p>
-<p>You need to have good eye on details, be able to deconstruct what you see and <strong>reconstruct</strong> it in a material precisely, <strong>with an artistic touch</strong>, to fit the <strong>art direction</strong>. And for this to happen, you need to a lot of research and train your eye.</p>
-<section id="importance-of-research" class="level2 page-columns page-full" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="importance-of-research"><span class="header-section-number">2.1</span> Importance of research</h2>
-<p><strong>Study the surfaces under various conditions</strong> — raw vs polished, dry vs wet, weathered, rot, covered with patina etc, to understand how each material behaves in different situations.</p>
-<p>Pinterest and Artstation are the most common places to find most of the resources. For more specific research, you’ll need to walk through specific resources for each topic.</p>
-<aside>
-<p>Image 07-01 placeholder</p>
-</aside>
-<p>You should gather references from <strong>various sources</strong> — games, movies, photography, fine arts.</p>
-<p>Everyone has their own idea in their mind, everyone has their own kind of imagination. Most people don’t imagine perfect pictures of the ideas, and even if a team was told the same idea by an Art Director — each of the team members might imagine something completely different from each other, until they actually see the references and <strong>align on what’s expected</strong>.</p>
-<p>It’s even more important, when you’re working on recreating specific areas, biomes, interiors or centuries.</p>
-<p><strong>Ignoring references leads to inefficiency and inconsistency in quality and style.</strong> Without concept and references you would create random materials that might still look nice by it’s own but won’t match each other on the level and <strong>will not create a coherent image.</strong> This will end up in <strong>extended development times</strong> with <strong>reworks</strong> and constant adjustments.</p>
-<section id="quality-expectations-and-feedback" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="quality-expectations-and-feedback"><span class="header-section-number">2.1.1</span> Quality expectations and feedback</h3>
-<p>Gathering references from other games also helps you to stay up to date with current tech and possibilities. This will help you understand what’s possible to achieve or see what are the most common issues, and think about how to avoid them.</p>
-<p>Quality expectations are very important to establish and follow. If expectation is not set, then you’ll get various results from the artists, and overall confusion among the team. Having an art bible and references ensures everyone is on the same page and understand the direction they should follow.</p>
-<p><strong>Constantly seek the feedback</strong> from Art Lead or Art Director, to have understanding of the expectations and where your materials stand on the range of completion. You should understand if the material is in the right direction or maybe you need to rework it because it’s not aligned with the vision. Earlier you figure it out — the better.</p>
-
-
+<section id="what-is-a-texture" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="what-is-a-texture"><span class="header-section-number">3.1</span> What is a texture</h2>
+<p>Textures define the surface details, colors, style,</p>
+<p>A texture represents what the surface is made of, so the renderer can work out the light. Shadows, ambient occlusion, and highlights that are baked into base color are lighting stored in the wrong place: the engine will add its own shadows and reflections on top, and the surface ends up lit twice. The chapter on albedo covers how to measure whether a base color texture is clean.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Map</th>
+<th>W</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base color</td>
+<td>What color does this surface scatter diffusely (or, for a metal, reflect)?</td>
+</tr>
+<tr class="even">
+<td>Roughness</td>
+<td>How spread out is the reflection?</td>
+</tr>
+<tr class="odd">
+<td>Metallic</td>
+<td>Is this point metal or not?</td>
+</tr>
+<tr class="even">
+<td>Normal</td>
+<td>Which way does the small-scale surface face?</td>
+</tr>
+<tr class="odd">
+<td>Ambient occlusion</td>
+<td>How hidden is this point from ambient light?</td>
+</tr>
+<tr class="even">
+<td>Mask</td>
+<td>Which layer, or which part of an effect, applies here?</td>
+</tr>
+</tbody>
+</table>
+<section id="texture-and-scale" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="texture-and-scale"><span class="header-section-number">3.1.1</span> Texture and scale</h3>
+<p>A texture size such as 2048 by 2048 means nothing until you say how large the surface is. The useful number is texels per meter, called texel density:</p>
+<p><span class="math display">
+\text{texel density} = \frac{\text{texels across}}{\text{meters across}}
+</span></p>
+<p>The same 2048 texel texture across a 2 meter door gives 1024 texels per meter, about one texel per millimeter. Stretched across a 20 meter wall it gives 102.4 texels per meter, about one texel per centimeter. Same file, same compression, very different sharpness. The Texel Density chapter covers how to choose and enforce a number. For this chapter the point is that every texture carries an unspoken claim about size, and a good texture matches the size of the object it is on.</p>
+<p>Scale also tells you which tool should carry which detail. As a guideline, large forms belong in the mesh, medium relief belongs in the normal map, and the finest variation belongs in roughness and base color.</p>
+<ul>
+<li>How far is the gameplay camera?</li>
+<li>Are there any closeups?</li>
+<li>Are there cinematics that require higher quality of the materials?</li>
+</ul>
+<p>The same wall is seen from one meter and from fifty. At fifty meters, many texels fall inside one screen pixel, so the pixel can only show their average. Fine contrast that looked rich up close fades into a flat tone at a distance. That means you should not only focus on the finest details visible only when you’re staring at it up close, but also on larger shapes that woiuld give a good detail on the distance, rather than noise.</p>
+<p>If you’re working on a project with a very distant camera, then spending time on microdetail is a waste of time, and you should focus of larger detail of the scene.</p>
+<p>If you’re working on a project with a lot of closeups, you should consider having a transition between micto and macro details in materials to support different distances of camera.</p>
 </section>
+<section id="tiling-or-unique" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="tiling-or-unique"><span class="header-section-number">3.1.2</span> Tiling or unique</h3>
+<p>A tiling texture repeats across a surface and gets its variety from the material. A unique texture is painted or baked for one object. Tiling saves memory and keeps density high. Unique textures give control over every area and cost memory in proportion to their size. Real projects use both, and the tiling and breakup chapter is where the working methods live.</p>
+</section>
+</section>
+<section id="compression-settings" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Compression settings</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Setting (5.8 display name)</th>
+<th>Stored format</th>
+<th>Bits per pixel</th>
+<th>2048² with mips, MiB</th>
+<th>Channel read from source</th>
+<th>Material sampler type</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Default (BC1 or BC3 with A)</td>
+<td>BC1, or BC3 if there is alpha</td>
+<td>4 or 8</td>
+<td>2.67 or 5.33</td>
+<td>RGB(A)</td>
+<td>Color if sRGB on, LinearColor if off</td>
+<td>Base color, emissive, most color textures</td>
+</tr>
+<tr class="even">
+<td>Normalmap (BC5)</td>
+<td>BC5</td>
+<td>8</td>
+<td>5.33</td>
+<td>RG (Z rebuilt in shader)</td>
+<td>Normal (sRGB must be off)</td>
+<td>Standard tangent-space normal maps</td>
+</tr>
+<tr class="odd">
+<td>Masks (no sRGB)</td>
+<td>Same as Default</td>
+<td>4 or 8</td>
+<td>2.67 or 5.33</td>
+<td>RGB(A)</td>
+<td>Masks (sRGB must be off)</td>
+<td>Packed masks: roughness, metallic, AO, and so on</td>
+</tr>
+<tr class="even">
+<td>Grayscale (G8/16) from source R</td>
+<td>G8 or G16, uncompressed. If sRGB is set, uncompressed RGBA8</td>
+<td>8 (G8)</td>
+<td>5.33</td>
+<td>R</td>
+<td>Grayscale if sRGB on, LinearGrayscale if off</td>
+<td>Single-channel data; the tooltip says prefer BC4</td>
+</tr>
+<tr class="odd">
+<td>Displacementmap (G8/16) from source A</td>
+<td>G8 or G16, uncompressed</td>
+<td>8 (G8)</td>
+<td>5.33</td>
+<td>A</td>
+<td>Color or LinearColor, by sRGB</td>
+<td>Legacy displacement. The tooltip says to use TC_Alpha for Nanite displacement</td>
+</tr>
+<tr class="even">
+<td>Vector Displacementmap (RGBA8)</td>
+<td>RGBA8, uncompressed</td>
+<td>32</td>
+<td>21.33</td>
+<td>RGBA</td>
+<td>Color or LinearColor, by sRGB</td>
+<td>Vector displacement</td>
+</tr>
+<tr class="odd">
+<td>HDR (RGBA16F, no sRGB)</td>
+<td>RGBA16F, uncompressed</td>
+<td>64</td>
+<td>42.67</td>
+<td>RGBA</td>
+<td>Color or LinearColor, by sRGB</td>
+<td>HDR data. The tooltip says prefer HDR Compressed</td>
+</tr>
+<tr class="even">
+<td>Uncompressed (RGBA8)</td>
+<td>RGBA8, uncompressed</td>
+<td>32</td>
+<td>21.33</td>
+<td>RGBA</td>
+<td>Color or LinearColor, by sRGB</td>
+<td>UI and icons. The tooltip warns of very high memory use and says prefer BC7 or Default</td>
+</tr>
+<tr class="odd">
+<td>Alpha (no sRGB, BC4) from source R</td>
+<td>BC4</td>
+<td>4</td>
+<td>2.67</td>
+<td>R</td>
+<td>Alpha</td>
+<td>Single-channel masks, gray, displacement (per the tooltip)</td>
+</tr>
+<tr class="even">
+<td>DistanceFieldFont (G8) from source A</td>
+<td>G8, uncompressed</td>
+<td>8</td>
+<td>5.33</td>
+<td>A</td>
+<td>DistanceFieldFont</td>
+<td>Distance field fonts</td>
+</tr>
+<tr class="odd">
+<td>HDR Compressed (BC6H)</td>
+<td>BC6H</td>
+<td>8</td>
+<td>5.33</td>
+<td>RGB</td>
+<td>Color or LinearColor, by sRGB</td>
+<td>HDR color, such as HDRI and cubemaps</td>
+</tr>
+<tr class="even">
+<td>BC7 Compressed (BC7)</td>
+<td>BC7</td>
+<td>8</td>
+<td>5.33</td>
+<td>RGB(A)</td>
+<td>Color or LinearColor, by sRGB</td>
+<td>High quality color or packed data. The tooltip says same size as BC3</td>
+</tr>
+<tr class="odd">
+<td>Half Float (R16F)</td>
+<td>R16F</td>
+<td>16</td>
+<td>10.67</td>
+<td>R</td>
+<td>Color or LinearColor, by sRGB</td>
+<td>Single-channel float data</td>
+</tr>
+<tr class="even">
+<td>Single Float (R32F)</td>
+<td>R32F</td>
+<td>32</td>
+<td>21.33</td>
+<td>R</td>
+<td>Color or LinearColor, by sRGB</td>
+<td>Single-channel full-precision float data</td>
+</tr>
+<tr class="odd">
+<td>HDR High Precision (RGBA32F)</td>
+<td>RGBA32F</td>
+<td>128</td>
+<td>85.33</td>
+<td>RGBA</td>
+<td>Color or LinearColor, by sRGB</td>
+<td>Full-precision HDR data</td>
+</tr>
+</tbody>
+</table>
+
+
 </section>
 
 </main> <!-- /main -->
@@ -878,13 +1145,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/basics.html" class="pagination-link" aria-label="Basics">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Basics</span></span>
+      <a href="../../chapters/foundations/references-research.html" class="pagination-link" aria-label="References">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">References</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/texture.html" class="pagination-link" aria-label="Texture">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Texture</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../chapters/pbr-channels/base-color.html" class="pagination-link" aria-label="Base Color">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Base Color</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
