@@ -1,0 +1,64 @@
+# Hair and fur {#sec-hair-and-fur}
+
+## Three ways to put hair on a character
+
+In Unreal, you can make hair as Strands, Cards or Meshes. All three use the same Hair shading model for lighting, but they are fed differently.
+
+| Representation | What it is | Platforms | Use it for |
+| --- | --- | --- | --- |
+| Strands | Real curves from a Groom asset (imported from Alembic), rasterized as thin camera-facing ribbons | Windows (DX11, DX12, Vulkan), Mac (SM6, M2 and up), Linux, PS5, Xbox Series S/X | Hero characters, close-ups, cinematics |
+| Cards | Flat polygon strips with Depth, Coverage, Tangent, Attributes textures baked from the strands | All platforms | Mid and far LODs, games on weaker hardware, mobile |
+| Meshes | Solid geometry with a hair material (helmet-like hair, far LOD) | All platforms | Stylized hair |
+
+## Setting up the material
+
+### Shading model and usage flag
+
+- Set the material's Shading Model to **Hair**. The material must also have **Use with Hair Strands** enabled (`bUsedWithHairStrands`) to be used with Strands. The editor sets it automatically the first time the material is applied to a groom.
+- Project requirements for Strands: Support Compute Skin Cache enabled, and the Groom and Alembic Groom Importer plugins enabled.
+
+### The pins are renamed, and one of them is dead for strands
+
+With the Hair shading model, three pins keep their internal slot but change their name.
+
+| Pin in the Hair model | Normal PBR slot it reuses | What it does |
+| --- | --- | --- |
+| Base Color | Base Color | Tints the TT and TRT lobes (the colored glow). Does **not** tint the primary R highlight. |
+| Scatter | Metallic | **Strands: not read.** Cards and meshes: feeds the Kajiya-Kay multiple-scatter term. |
+| Specular | Specular | Multiplies the R highlight (the code uses `Specular * 2`). |
+| Roughness | Roughness | Widens all three lobes. Clamped to at least 1/255. |
+| Tangent | Normal | The hair direction, not a surface normal. Strands without a connection use the vertex tangent. |
+| Backlit | Custom Data 0 | Scales highlight and transmission when the light is behind the hair. Saturated to 0 to 1. |
+| Emissive, Ambient Occlusion, World Position Offset, Pixel Depth Offset | same | Standard |
+
+*Note that the engine ignores Scatter pin for strands.*
+
+## Under the hood: the hair BSDF
+
+Hair is lit as a cylinder, not a surface. The BSDF is a Marschner-style approximation. Light entering a fiber at refractive index n = 1.55 splits into three paths.
+
+R: reflects off the outer cuticle. Narrow, white (uncolored), shifted toward the root. TT: passes through the fiber and out the far side. Colored by Base Color, strongest when the light is behind. TRT: enters, bounces off the inside back wall, exits. Colored, wider, shifted toward the tip. That is why real hair shows two highlights: a white one and a colored one at a different position.
+
+## 4. Color: the Hair Color and Hair Attributes nodes
+
+### Hair Color (melanin) node
+
+The node builds an absorption color from melanin the way real hair does. Inputs: **Melanin** (default 0.5), **Redness** (default 0) and **Dye Color** (default white). [MaterialExpressions.cpp; HairShadingCommon.ush `GetHairColorFromMelanin`]
+
+- melanin = −log(1 − m)
+- eumelanin = melanin · (1 − redness)
+- pheomelanin = melanin · redness
+- Absorption = eumelanin · (0.506, 0.841, 1.653) + pheomelanin · (0.343, 0.733, 1.924), then dyed through the same absorption conversion.
+
+Eumelanin is the dark brown to black pigment and pheomelanin the red to blond one. Low melanin gives blond, high melanin brown or black, redness shifts toward ginger. Gray and white hair are low melanin plus a white Dye Color.
+
+### Hair Attributes node
+
+| Output | Description | Strands | Cards and meshes |
+| --- | --- | --- | --- |
+| U | Along the hair, 0 at the root and 1 at the tip | ✔ | ✔ |
+| V | Across the hair, 0 left and 1 right | ✔ | ✔ |
+| Length | Root to shading point in cm | ✔ | ✔ |
+| Radius, Seed, Tangent, Root UV, Group Index, Clump ID | Per-strand data | ✔ | ✔ |
+| BaseColor, Roughness, AO | Per-strand authored attributes | if present in the groom | from the Attributes and Material textures |
+| Depth, Coverage, Auxiliary, AtlasUVs | Card texture data | no | ✔ |

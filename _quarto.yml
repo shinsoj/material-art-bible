@@ -32,6 +32,8 @@ book:
       chapters:
         - chapters/metals.qmd
     - part: "Part V: Characters"
+      chapters:
+        - chapters/hair-and-fur.qmd
     - part: "Part VI: Substrate"
       chapters:
         - chapters/substrate.qmd
