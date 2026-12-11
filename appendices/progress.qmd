@@ -2,8 +2,6 @@
 
 How far along the book is. The numbers are counted live from the published chapter pages every time this page opens, so they are always up to date.
 
-Only the chapter text is counted: headings, paragraphs, lists, tables, callouts and figure captions. Menus, the sidebar, page navigation, code blocks, equations and interactive diagrams are left out. Sources sections are counted separately and don't count toward the goal.
-
 ```{=html}
 <div id="mab-progress" class="mab-progress">
   <p class="mab-loading">Counting words…</p>
