@@ -1,0 +1,35 @@
+# Decals {#sec-decals}
+
+There are four ways to get a decal: 
+
+- deferred decal (a projected box)
+- DBuffer decal (the same box, but written before the base pass)
+- mesh decal (real geometry) 
+- Substrate decal (the same projection, authored with Substrate). 
+
+They share one material domain and differ in where they write.
+
+## Performance and quality
+
+The cost comes from shader complexity and screen pixels covered by the box.
+
+That means you should avoid overscaling the decals, box should not cover too large areas. You also should keep amount of decals in view in limits.
+
+### The screen-size fade
+
+Small, distant decals fade out and are skipped. You can set fade size per decal and `r.Decal.FadeScreenSizeMult` (default 1) scales it globally.
+
+`CurrentScreenSize = (Radius / Distance) * r.Decal.FadeScreenSizeMult`, where Radius is the largest axis scale of the decal's transform including Decal Size and Distance is the view origin to the decal's origin. The fade coefficient is `FadeScreenSize * FOVFactor`, with `FOVFactor = (2 / ViewToClip[0][0]) / ViewWidth * 600`, so it grows with field of view and shrinks with resolution. `Alpha = (CurrentScreenSize - Coeff) / (Coeff * 0.5)`, clamped 0-1. So a decal is fully visible at 1.5 times the coefficient, fades to 0 at the coefficient, and is skipped at 0.
+
+## Common problems and fixes
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| Decal shows the default grey or wrong material | Material Domain is not Deferred Decal | Set the domain. |
+| Decal does not appear on one object | Receives Decals is off, or the object's Decal Response is None | Enable it, or set a Decal Response with the channels you need. |
+| Texture repeats at the box edge | Wrap sampler | Clamp, plus a transparent border. |
+| Hard edge at the box depth | Opacity is not tapered | Make the box deeper than the relief. |
+| Decal disappears when you move away | Screen-size fade | Lower Fade Screen Size. |
+| Decal paints through a wall | Box is too deep | Reduce Decal Size X, or move the box. |
+| Metal under the decal turns into plastic | Decal writes Metallic 0 | Do not write Metallic, or write the metal value. |
+| Mesh decal flickers or cuts at distance | Depth precision | Make the box deeper if the side is too close to the surface. Push it out with a small negative World Position Offset. |

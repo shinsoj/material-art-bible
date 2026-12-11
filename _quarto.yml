@@ -27,6 +27,8 @@ book:
         - chapters/pbr-channels/metallic.qmd
         - chapters/pbr-channels/normal.qmd
     - part: "Part III: Building materials"
+      chapters:
+        - chapters/building-materials/decals.qmd
     - part: "Part IV: Surfaces"
       chapters:
         - chapters/surfaces/metals.qmd
