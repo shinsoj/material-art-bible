@@ -1,4 +1,6 @@
-# Perfirmance Budgets {#sec-performance-budgets}
+# Performance & Optimization {#sec-performance-optimization}
+
+## Performance Budgets
 
 You should establish the budgets for your game and follow them during production to avoid huge optimization passes and cuts later in post-production, when the project would not run well on target pratforms.
 

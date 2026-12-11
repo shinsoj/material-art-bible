@@ -2,7 +2,7 @@
 
 ::: {.content-visible when-format="html"}
 ::: {#fig-substrate-converter}
-<iframe src="../widgets/specular-substrate-converter.html" title="Classic Specular to Substrate F0 converter" width="100%" height="520" style="border:0" loading="lazy"></iframe>
+<iframe src="../../widgets/specular-substrate-converter.html" title="Classic Specular to Substrate F0 converter" width="100%" height="520" style="border:0" loading="lazy"></iframe>
 
 Classic Specular to Substrate F0. Type a material, a Specular value or an IOR, and read the gray F0 to enter in Substrate.
 :::

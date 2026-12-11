@@ -11,7 +11,7 @@ A common layout puts the normal's X and Y in R and G, because those are the only
 | B | Ambient Occlusion | Grayscale |
 | A | Roughness | Grayscale. Needs a compression format with an alpha channel |
 
-![MF_UnpackNOR](../images/normal/normal-nor-unpack.png)
+![MF_UnpackNOR](../../images/normal/normal-nor-unpack.png)
 
 A packed map is set to **Masks (no sRGB)**, or to **BC7**, with sRGB off.
 

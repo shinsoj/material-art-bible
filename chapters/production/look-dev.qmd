@@ -8,7 +8,7 @@ A Look-dev Technical Artist sits between art direction and rendering. They trans
 
 ### Art
 
-- everything mentioned in the Basics chapter observation, value, color, composition and the language of critique. The difference is that you have to judge the look across many assets and lighting conditions at once, not one asset at a time.
+- everything mentioned in the Basics chapter: observation, value, color, composition and the language of critique. The difference is that you have to judge the look across many assets and lighting conditions at once, not one asset at a time.
 
 ### Rendering and PBR
 

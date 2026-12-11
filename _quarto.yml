@@ -17,33 +17,36 @@ book:
     - index.qmd
     - part: "Part I: Foundations"
       chapters:
-        - chapters/basics.qmd
-        - chapters/references-research.qmd
-        - chapters/texture.qmd
+        - chapters/foundations/basics.qmd
+        - chapters/foundations/references-research.qmd
+        - chapters/foundations/texture.qmd
     - part: "Part II: The PBR channels"
       chapters:
-        - chapters/base-color.qmd
-        - chapters/specular.qmd
-        - chapters/metallic.qmd
-        - chapters/normal.qmd
+        - chapters/pbr-channels/base-color.qmd
+        - chapters/pbr-channels/specular.qmd
+        - chapters/pbr-channels/metallic.qmd
+        - chapters/pbr-channels/normal.qmd
     - part: "Part III: Building materials"
     - part: "Part IV: Surfaces"
       chapters:
-        - chapters/metals.qmd
-        - chapters/subsurface-scattering.qmd
+        - chapters/surfaces/metals.qmd
+        - chapters/surfaces/subsurface-scattering.qmd
     - part: "Part V: Characters"
       chapters:
-        - chapters/hair-and-fur.qmd
+        - chapters/characters/hair-and-fur.qmd
     - part: "Part VI: Lighting and rendering"
+      chapters:
+        - chapters/lighting-and-rendering/hdr.qmd
     - part: "Part VII: Substrate"
       chapters:
-        - chapters/substrate.qmd
+        - chapters/substrate/substrate.qmd
     - part: "Part VII: Production"
       chapters:
-      - chapters/material-artist-role.qmd
-      - chapters/look-dev.qmd
-      - chapters/art-bible.qmd
-      - chapters/technical-style-guide.qmd
+      - chapters/production/material-artist-role.qmd
+      - chapters/production/look-dev.qmd
+      - chapters/production/art-bible.qmd
+      - chapters/production/technical-style-guide.qmd
+      - chapters/production/performance-optimization.qmd
     - references.qmd
   appendices:
     - appendices/recommended-reading.qmd

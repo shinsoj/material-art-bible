@@ -18,7 +18,7 @@ The texture stores numbers in sRGB. The engine converts them to linear before an
 
 ::: {.content-visible when-format="html"}
 ::: {#fig-srgb-linear}
-<iframe src="../widgets/srgb-linear-converter.html" title="sRGB and linear color converter" width="100%" height="300" style="border:0" loading="lazy"></iframe>
+<iframe src="../../widgets/srgb-linear-converter.html" title="sRGB and linear color converter" width="100%" height="300" style="border:0" loading="lazy"></iframe>
 
 Converting a color between sRGB (what you paint) and linear (what the lighting math and material color fields use). Edit either side.
 :::
@@ -28,7 +28,7 @@ If you switch sRGB off on a texture, the colors will be washed out. Example belo
 
 ::: {.content-visible when-format="html"}
 ::: {#fig-srgb-misread}
-<iframe src="../widgets/srgb-misread.html" title="What happens to a color when the sRGB flag is off" width="100%" height="320" style="border:0" loading="lazy"></iframe>
+<iframe src="../../widgets/srgb-misread.html" title="What happens to a color when the sRGB flag is off" width="100%" height="320" style="border:0" loading="lazy"></iframe>
 
 A color texture imported with the sRGB flag off. Left: the color as painted in sRGB. Right: what the lighting math reads from the same numbers, and what that looks like on screen.
 :::
@@ -42,7 +42,7 @@ This is where most confusion comes from, because both are used at the same time.
 - **Data textures** (roughness, metallic, normal, ambient occlusion, masks) are linear. Turn sRGB off.
 - **Color constants, parameters** and light colors are using linear values, while Hex is in sRGB by default (you can change that to linear as well). The preview is also sRGB by default.
 
-![The color picker uses linear values on channels, but Hex and Preview are in sRGB by default. Which is why mid-grey is set as 0.18.](../images/base-color/color-picker.png){#fig-color-picker}
+![The color picker uses linear values on channels, but Hex and Preview are in sRGB by default. Which is why mid-grey is set as 0.18.](../../images/base-color/color-picker.png){#fig-color-picker}
 
 ### sRGB to Linear conversion
 
@@ -81,7 +81,7 @@ Just keep in mind that this shortcut has certain error, mainly in the darker val
 
 ::: {.content-visible when-format="html"}
 ::: {#fig-srgb-exact-gamma}
-<iframe src="../widgets/srgb-exact-vs-gamma22.html" title="Exact sRGB to linear conversion compared with the gamma 2.2 shortcut" width="100%" height="560" style="border:0" loading="lazy"></iframe>
+<iframe src="../../widgets/srgb-exact-vs-gamma22.html" title="Exact sRGB to linear conversion compared with the gamma 2.2 shortcut" width="100%" height="560" style="border:0" loading="lazy"></iframe>
 
 Exact sRGB to linear conversion compared with the gamma 2.2 shortcut
 :::
@@ -101,18 +101,18 @@ $$
 
 The formula is a dot product. Desaturation node with default parameters gives exactly the same result:
 
-![Alt text](../images/base-color/desaturation-node.png){#fig-desaturation-node}
+![Alt text](../../images/base-color/desaturation-node.png){#fig-desaturation-node}
 
 Which means all these options would give the same result:
 
-![How to calculate luminance](../images/base-color/luminance-nodes.png){#fig-luminance-nodes}
+![How to calculate luminance](../../images/base-color/luminance-nodes.png){#fig-luminance-nodes}
 
 ### Albedo range
 
 - A range for albedo for non-metals is from 0.04 to 0.87 (56-240 sRGB).
 - Albedo values for metals range from 0.5 to 0.98 (180 to 250 sRGB).
 
-![The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.](../images/base-color/albedo-tiers.png){#fig-albedo-tiers fig-alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."}
+![The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.](../../images/base-color/albedo-tiers.png){#fig-albedo-tiers fig-alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."}
 
 Summary:
 
@@ -124,7 +124,7 @@ This is true whether the game is realistic or stylized. A stylized look built on
 
 ::: {.content-visible when-format="html"}
 ::: {#fig-albedo-range}
-<iframe src="../widgets/albedo-range-explorer-vertical.html" title="Albedo of common surfaces against the safe range" width="100%" height="1070" style="border:0" loading="lazy"></iframe>
+<iframe src="../../widgets/albedo-range-explorer-vertical.html" title="Albedo of common surfaces against the safe range" width="100%" height="1070" style="border:0" loading="lazy"></iframe>
 
 Albedo of common non-metal surfaces on an sRGB axis. The hatched areas outside the dashed lines are beyond the safe range, from coal (linear 0.04, sRGB 56) up to sRGB 240. Drag the handle to read an sRGB value and its linear equivalent.
 :::
@@ -136,4 +136,4 @@ Each color channel loses light separately, so bounced light becomes more saturat
 
 What you get at the end is an amount of light, in linear numbers. Before it reaches your screen it is multiplied by the exposure, passed through the tone mapper and converted back to sRGB.
 
-![Alt text](../images/base-color/bounce-grid.png){#fig-bounce-grid}
+![Alt text](../../images/base-color/bounce-grid.png){#fig-bounce-grid}

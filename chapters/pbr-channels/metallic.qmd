@@ -37,7 +37,7 @@ Below you can compare the reflectance of metals with a default non-metal surface
 
 ::: {.content-visible when-format="html"}
 ::: {#fig-metal-fresnel}
-<iframe src="../widgets/metal-fresnel-curve.html" title="Reflectance of metals by viewing angle" width="100%" height="1030" style="border:0" loading="lazy"></iframe>
+<iframe src="../../widgets/metal-fresnel-curve.html" title="Reflectance of metals by viewing angle" width="100%" height="1030" style="border:0" loading="lazy"></iframe>
 
 Reflectance of a metal by viewing angle, per color channel, against a non-metal. Pick a metal, then move Metallic to see F0 changing.
 :::
@@ -58,10 +58,10 @@ Sometimes the material itself is right, and the surface still reads as plastic i
 - **A decal overrides metalness.** A dirt, leak or grime decal that also writes metallic, often at its default of 0, turns everything under it into a non-metal. The surface loses its tinted reflections and goes flat.
 - **The lighting gives the metal nothing to reflect.** Missing or badly placed reflection captures, a sky light that doesn’t match the scene, low-quality or disabled reflections, or lights with a big soft source radius all can leave the metal look as plastic.
 
-![Increasing source radius can flatten the materials. If you don't have any sharp reflections on glossy surface, it will read as rough.](../images/metallic/source-radius.png)
+![Increasing source radius can flatten the materials. If you don't have any sharp reflections on glossy surface, it will read as rough.](../../images/metallic/source-radius.png)
 
 - **The Fully Rough flag is on.** The engine sets roughness to 1 and also removes the specular term entirely.
 - **Its roughness sits above Lumen’s trace threshold.** Lumen traces dedicated reflection rays only for pixels below Max Roughness To Trace (0.4 by default). Rougher pixels use a cheaper approximation based on Lumen’s global illumination. 
 
-![Dedicated rays view mode, values above 0.4 use cheaper approximation](../images/metallic/dedicated-rays.gif)
+![Dedicated rays view mode, values above 0.4 use cheaper approximation](../../images/metallic/dedicated-rays.gif)
 

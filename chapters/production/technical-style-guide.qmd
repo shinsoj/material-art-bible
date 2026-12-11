@@ -47,7 +47,7 @@ Parameters must be self-explanatory. Always.
 
 Imagine opening a material and seeing that over 20 parameters are all called Param_XX. Noone would want to work with something like this:
 
-![Params, params everywhere.](../images/technical-style-guide/param-param.png)
+![Params, params everywhere.](../../images/technical-style-guide/param-param.png)
 
 Respect others’ time, and don’t assume someone else will come and clean up after you.
 
