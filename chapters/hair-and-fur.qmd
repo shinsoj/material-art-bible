@@ -17,7 +17,7 @@ In Unreal, you can make hair as Strands, Cards or Meshes. All three use the same
 - Set the material's Shading Model to **Hair**. The material must also have **Use with Hair Strands** enabled (`bUsedWithHairStrands`) to be used with Strands. The editor sets it automatically the first time the material is applied to a groom.
 - Project requirements for Strands: Support Compute Skin Cache enabled, and the Groom and Alembic Groom Importer plugins enabled.
 
-### The pins are renamed, and one of them is dead for strands
+### The pins usage
 
 With the Hair shading model, three pins keep their internal slot but change their name.
 
@@ -33,13 +33,17 @@ With the Hair shading model, three pins keep their internal slot but change thei
 
 *Note that the engine ignores Scatter pin for strands.*
 
-## Under the hood: the hair BSDF
+## The hair BSDF
 
 Hair is lit as a cylinder, not a surface. The BSDF is a Marschner-style approximation. Light entering a fiber at refractive index n = 1.55 splits into three paths.
 
-R: reflects off the outer cuticle. Narrow, white (uncolored), shifted toward the root. TT: passes through the fiber and out the far side. Colored by Base Color, strongest when the light is behind. TRT: enters, bounces off the inside back wall, exits. Colored, wider, shifted toward the tip. That is why real hair shows two highlights: a white one and a colored one at a different position.
+- R: reflects off the outer cuticle. Narrow, white (uncolored), shifted toward the root. 
+- TT: passes through the fiber and out the far side. Colored by Base Color, strongest when the light is behind. 
+- TRT: enters, bounces off the inside back wall, exits. Colored, wider, shifted toward the tip. 
 
-## 4. Color: the Hair Color and Hair Attributes nodes
+That is why real hair shows two highlights: a white one and a colored one at a different position.
+
+## The Hair Color and Hair Attributes nodes
 
 ### Hair Color (melanin) node
 

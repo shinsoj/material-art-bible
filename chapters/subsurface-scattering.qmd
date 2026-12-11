@@ -1,0 +1,48 @@
+# Subsurface Scattering {#sec-subsurface-scattering}
+
+### Scattering vs translucency vs transmission
+
+These three words are used loosely, so lets define them:
+
+- **Scattering (blur):** light enters and exits near the same place on the same side. Soft shadow terminators, soft skin, wax. Needs neighbour information (screen-space blur, pre-integrated LUT or wrap lighting).
+- **Transmission (back-lighting):** light enters on the far side and exits towards the camera. Ears against the sun, leaves, candle wax, thin cloth. Needs thickness or shadow information.
+- **Translucency (see-through):** you see objects behind. That is the Translucent blend mode and Thin Translucent, covered in the Transparent surfaces chapter. It is not the same as SSS.
+
+## What subsurface scattering is
+
+Most non-metal materials are not opaque at the scale of light. A photon that enters the surface is refracted, then bounces around between particles inside the material. At each bounce it can be absorbed (turned into heat) or scattered (sent in a new direction). Some photons leave through the surface again, at a different point from where they entered. That exit light is what we call subsurface scattering (SSS).
+
+| Quantity | Meaning | Where you meet it in Unreal |
+| --- | --- | --- |
+| Mean free path (MFP) | Average distance between scattering/absorption events. Large MFP means light travels far, the blur is wide and the object looks translucent. | Subsurface Profile: Mean Free Path Color x Mean Free Path Distance. |
+| Surface albedo | The color you see after all the internal bounces. For thick, opaque scatterers it is the diffuse color. | Base Color; Surface Albedo in the profile, which Epic says should match the material Base Color as closely as possible. |
+| Absorption vs scattering | Absorption removes light (color comes from here). Scattering only redirects it (softness and glow come from here). | Subsurface Color / Falloff Color in the classic models; MFP per channel in Substrate. |
+| Phase anisotropy | Whether scattering favors forward or backward directions. Skin and wax scatter strongly forward. | Scattering Distribution in the profile (default 0.93). |
+
+## Classic models: Subsurface, Preintegrated Skin, Two Sided Foliage
+
+| Model | Extra inputs | What the extra term does | Use it for |
+| --- | --- | --- | --- |
+| Subsurface | Subsurface Color, Opacity | Wrapped diffuse back-scatter plus a view-dependent in-scatter lobe, tinted by Subsurface Color. Transmission through shadows is derived from the occluder distance. | Wax, ice, jelly, fruit, thick leaves, marble. |
+| Preintegrated Skin | Subsurface Color, Opacity | Looks up a 2D texture by N.L and (1 - Opacity), multiplies by Subsurface Color. | Cheap skin, stylised characters, mobile-friendly projects. |
+| Two Sided Foliage | Subsurface Color (no Opacity) | Wrap lighting on the back side with a broad GGX scatter lobe around the view-light axis. | Leaves, grass blades, paper, thin cloth. |
+
+### Subsurface
+
+
+
+### Preintegrated Skin
+
+
+
+### Two Sided Foliage
+
+- `WrapNoL = saturate((-dot(N,L) + 0.5) / (1.5^2))`
+- `Scatter = D_GGX(0.6*0.6, saturate(-dot(V,L)))`
+- `Transmission = FalloffColor * Falloff * WrapNoL * Scatter * SubsurfaceColor`
+
+Subsurface Color is therefore both the transmission color and the mask (dark veins and stems get less transmission). 
+
+## Subsurface Profile
+
+The SS Profile needs an inverted mask in opacity compared to SSS. In Subsurface Profile, high Opacity means more scatter, at or below 0.10 means none. In Subsurface, low Opacity means stronger scatter glow.

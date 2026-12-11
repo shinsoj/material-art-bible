@@ -35,8 +35,8 @@ How far along the book is. The numbers are counted live from the published chapt
 (function () {
   // Word goals for the main text, smallest first. Add, remove or rename tiers here.
   var TIERS = [
-    { words: 50000, name: 'Minimum goal' },
-    { words: 80000, name: 'Full goal' }
+    { words: 80000, name: 'Minimum goal' },
+    { words: 150000, name: 'Full goal' }
   ];
   var GOAL = TIERS[TIERS.length - 1].words;   // the progress bar runs up to the last tier
   var WORDS_PER_PAGE = 300;    // page estimate: words / 300 ...

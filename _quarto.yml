@@ -20,26 +20,28 @@ book:
         - chapters/basics.qmd
         - chapters/references-research.qmd
         - chapters/texture.qmd
-
     - part: "Part II: The PBR channels"
       chapters:
         - chapters/base-color.qmd
         - chapters/specular.qmd
         - chapters/metallic.qmd
         - chapters/normal.qmd
-    - part: "Part III: The Unreal material toolkit"
+    - part: "Part III: Building materials"
     - part: "Part IV: Surfaces"
       chapters:
         - chapters/metals.qmd
+        - chapters/subsurface-scattering.qmd
     - part: "Part V: Characters"
       chapters:
         - chapters/hair-and-fur.qmd
-    - part: "Part VI: Substrate"
+    - part: "Part VI: Lighting and rendering"
+    - part: "Part VII: Substrate"
       chapters:
         - chapters/substrate.qmd
     - part: "Part VII: Production"
       chapters:
       - chapters/material-artist-role.qmd
+      - chapters/look-dev.qmd
       - chapters/art-bible.qmd
       - chapters/technical-style-guide.qmd
     - references.qmd

@@ -1,0 +1,10 @@
+# Color guidance and readability {#sec-color-guidance}
+
+
+pair guidance colors with shape, icon, motion or sound, and test the scheme in a color-vision-deficiency view.
+
+Color blindness
+
+Unreal has a debug view for color deficiency
+
+![Alt text](../images/color-guidance-readability/color-vision-deficiency-preview.png)

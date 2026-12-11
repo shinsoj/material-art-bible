@@ -1,0 +1,29 @@
+# Look-dev Technical Artist {#sec-look-dev}
+
+Look development (look-dev) is the work of deciding how things look in the final render, and making them look that way reliably. In film it means defining how a surface looks under different conditions, balancing texturing, lighting and rendering against reference, so the look stays consistent across shots. In games it means the same thing under real-time limits: the look has to hold in every lighting condition the game uses, on every target platform, and within the frame budget.
+
+A Look-dev Technical Artist sits between art direction and rendering. They translate the Art Director’s targets into materials, shaders, lighting setups and post-processing, and they make sure the result is fast enough and that other artists can use it.
+
+## What you need to know
+
+### Art
+
+- everything mentioned in the Basics chapter observation, value, color, composition and the language of critique. The difference is that you have to judge the look across many assets and lighting conditions at once, not one asset at a time.
+
+### Rendering and PBR
+
+- Physically based rendering in depth: how base color, metallic, specular and roughness reach the lighting, energy conservation, and where the engine’s shading model departs from the textbook (see the Specular and Metals chapters).
+- Lighting: real-time global illumination and reflections, exposure, and how post-processing (tone mapping, color grading) changes what the player sees.
+- Shading models for special surfaces: skin, hair, eyes, cloth, foliage, water and transparent surfaces.
+
+### Unreal Engine
+
+- The Material Editor at expert level: master materials, material functions, material layers, static switches and their cost in shader permutations, substrate.
+- Profiling: optimization view modes, material stats, and GPU profiling on target hardware.
+- Scalability: how the look changes on lower settings and other platforms, and how to keep it acceptable there.
+
+### Tools and code
+
+- DCCs: Substance Painter and Designer, Maya or Blender, and potentially Houdini for procedural work.
+- Scripting: Python for tools and automation is desirable.
+- Shader code: reading and writing HLSL (custom nodes, reading the engine’s shader source to understand what it does). Treat this as a strong advantage rather than a universal requirement.
