@@ -251,157 +251,223 @@
     ]
   },
   {
+    "objectID": "chapters/subsurface-scattering.html",
+    "href": "chapters/subsurface-scattering.html",
+    "title": "9  Subsurface Scattering",
+    "section": "",
+    "text": "9.0.1 Scattering vs translucency vs transmission\nThese three words are used loosely, so lets define them:",
+    "crumbs": [
+      "Part IV: Surfaces",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Subsurface Scattering</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/subsurface-scattering.html#what-subsurface-scattering-is",
+    "href": "chapters/subsurface-scattering.html#what-subsurface-scattering-is",
+    "title": "9  Subsurface Scattering",
+    "section": "9.1 What subsurface scattering is",
+    "text": "9.1 What subsurface scattering is\nMost non-metal materials are not opaque at the scale of light. A photon that enters the surface is refracted, then bounces around between particles inside the material. At each bounce it can be absorbed (turned into heat) or scattered (sent in a new direction). Some photons leave through the surface again, at a different point from where they entered. That exit light is what we call subsurface scattering (SSS).\n\n\n\n\n\n\n\n\nQuantity\nMeaning\nWhere you meet it in Unreal\n\n\n\n\nMean free path (MFP)\nAverage distance between scattering/absorption events. Large MFP means light travels far, the blur is wide and the object looks translucent.\nSubsurface Profile: Mean Free Path Color x Mean Free Path Distance.\n\n\nSurface albedo\nThe color you see after all the internal bounces. For thick, opaque scatterers it is the diffuse color.\nBase Color; Surface Albedo in the profile, which Epic says should match the material Base Color as closely as possible.\n\n\nAbsorption vs scattering\nAbsorption removes light (color comes from here). Scattering only redirects it (softness and glow come from here).\nSubsurface Color / Falloff Color in the classic models; MFP per channel in Substrate.\n\n\nPhase anisotropy\nWhether scattering favors forward or backward directions. Skin and wax scatter strongly forward.\nScattering Distribution in the profile (default 0.93).",
+    "crumbs": [
+      "Part IV: Surfaces",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Subsurface Scattering</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/subsurface-scattering.html#classic-models-subsurface-preintegrated-skin-two-sided-foliage",
+    "href": "chapters/subsurface-scattering.html#classic-models-subsurface-preintegrated-skin-two-sided-foliage",
+    "title": "9  Subsurface Scattering",
+    "section": "9.2 Classic models: Subsurface, Preintegrated Skin, Two Sided Foliage",
+    "text": "9.2 Classic models: Subsurface, Preintegrated Skin, Two Sided Foliage\n\n\n\n\n\n\n\n\n\nModel\nExtra inputs\nWhat the extra term does\nUse it for\n\n\n\n\nSubsurface\nSubsurface Color, Opacity\nWrapped diffuse back-scatter plus a view-dependent in-scatter lobe, tinted by Subsurface Color. Transmission through shadows is derived from the occluder distance.\nWax, ice, jelly, fruit, thick leaves, marble.\n\n\nPreintegrated Skin\nSubsurface Color, Opacity\nLooks up a 2D texture by N.L and (1 - Opacity), multiplies by Subsurface Color.\nCheap skin, stylised characters, mobile-friendly projects.\n\n\nTwo Sided Foliage\nSubsurface Color (no Opacity)\nWrap lighting on the back side with a broad GGX scatter lobe around the view-light axis.\nLeaves, grass blades, paper, thin cloth.\n\n\n\n\n9.2.1 Subsurface\n\n\n9.2.2 Preintegrated Skin\n\n\n9.2.3 Two Sided Foliage\n\nWrapNoL = saturate((-dot(N,L) + 0.5) / (1.5^2))\nScatter = D_GGX(0.6*0.6, saturate(-dot(V,L)))\nTransmission = FalloffColor * Falloff * WrapNoL * Scatter * SubsurfaceColor\n\nSubsurface Color is therefore both the transmission color and the mask (dark veins and stems get less transmission).",
+    "crumbs": [
+      "Part IV: Surfaces",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Subsurface Scattering</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/subsurface-scattering.html#subsurface-profile",
+    "href": "chapters/subsurface-scattering.html#subsurface-profile",
+    "title": "9  Subsurface Scattering",
+    "section": "9.3 Subsurface Profile",
+    "text": "9.3 Subsurface Profile\nThe SS Profile needs an inverted mask in opacity compared to SSS. In Subsurface Profile, high Opacity means more scatter, at or below 0.10 means none. In Subsurface, low Opacity means stronger scatter glow.",
+    "crumbs": [
+      "Part IV: Surfaces",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Subsurface Scattering</span>"
+    ]
+  },
+  {
     "objectID": "chapters/hair-and-fur.html",
     "href": "chapters/hair-and-fur.html",
-    "title": "9  Hair and fur",
+    "title": "10  Hair and fur",
     "section": "",
-    "text": "9.1 Three ways to put hair on a character\nIn Unreal, you can make hair as Strands, Cards or Meshes. All three use the same Hair shading model for lighting, but they are fed differently.",
+    "text": "10.1 Three ways to put hair on a character\nIn Unreal, you can make hair as Strands, Cards or Meshes. All three use the same Hair shading model for lighting, but they are fed differently.",
     "crumbs": [
       "Part V: Characters",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Hair and fur</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Hair and fur</span>"
     ]
   },
   {
     "objectID": "chapters/hair-and-fur.html#three-ways-to-put-hair-on-a-character",
     "href": "chapters/hair-and-fur.html#three-ways-to-put-hair-on-a-character",
-    "title": "9  Hair and fur",
+    "title": "10  Hair and fur",
     "section": "",
     "text": "Representation\nWhat it is\nPlatforms\nUse it for\n\n\n\n\nStrands\nReal curves from a Groom asset (imported from Alembic), rasterized as thin camera-facing ribbons\nWindows (DX11, DX12, Vulkan), Mac (SM6, M2 and up), Linux, PS5, Xbox Series S/X\nHero characters, close-ups, cinematics\n\n\nCards\nFlat polygon strips with Depth, Coverage, Tangent, Attributes textures baked from the strands\nAll platforms\nMid and far LODs, games on weaker hardware, mobile\n\n\nMeshes\nSolid geometry with a hair material (helmet-like hair, far LOD)\nAll platforms\nStylized hair",
     "crumbs": [
       "Part V: Characters",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Hair and fur</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Hair and fur</span>"
     ]
   },
   {
     "objectID": "chapters/hair-and-fur.html#setting-up-the-material",
     "href": "chapters/hair-and-fur.html#setting-up-the-material",
-    "title": "9  Hair and fur",
-    "section": "9.2 Setting up the material",
-    "text": "9.2 Setting up the material\n\n9.2.1 Shading model and usage flag\n\nSet the material’s Shading Model to Hair. The material must also have Use with Hair Strands enabled (bUsedWithHairStrands) to be used with Strands. The editor sets it automatically the first time the material is applied to a groom.\nProject requirements for Strands: Support Compute Skin Cache enabled, and the Groom and Alembic Groom Importer plugins enabled.\n\n\n\n9.2.2 The pins are renamed, and one of them is dead for strands\nWith the Hair shading model, three pins keep their internal slot but change their name.\n\n\n\n\n\n\n\n\nPin in the Hair model\nNormal PBR slot it reuses\nWhat it does\n\n\n\n\nBase Color\nBase Color\nTints the TT and TRT lobes (the colored glow). Does not tint the primary R highlight.\n\n\nScatter\nMetallic\nStrands: not read. Cards and meshes: feeds the Kajiya-Kay multiple-scatter term.\n\n\nSpecular\nSpecular\nMultiplies the R highlight (the code uses Specular * 2).\n\n\nRoughness\nRoughness\nWidens all three lobes. Clamped to at least 1/255.\n\n\nTangent\nNormal\nThe hair direction, not a surface normal. Strands without a connection use the vertex tangent.\n\n\nBacklit\nCustom Data 0\nScales highlight and transmission when the light is behind the hair. Saturated to 0 to 1.\n\n\nEmissive, Ambient Occlusion, World Position Offset, Pixel Depth Offset\nsame\nStandard\n\n\n\nNote that the engine ignores Scatter pin for strands.",
+    "title": "10  Hair and fur",
+    "section": "10.2 Setting up the material",
+    "text": "10.2 Setting up the material\n\n10.2.1 Shading model and usage flag\n\nSet the material’s Shading Model to Hair. The material must also have Use with Hair Strands enabled (bUsedWithHairStrands) to be used with Strands. The editor sets it automatically the first time the material is applied to a groom.\nProject requirements for Strands: Support Compute Skin Cache enabled, and the Groom and Alembic Groom Importer plugins enabled.\n\n\n\n10.2.2 The pins usage\nWith the Hair shading model, three pins keep their internal slot but change their name.\n\n\n\n\n\n\n\n\nPin in the Hair model\nNormal PBR slot it reuses\nWhat it does\n\n\n\n\nBase Color\nBase Color\nTints the TT and TRT lobes (the colored glow). Does not tint the primary R highlight.\n\n\nScatter\nMetallic\nStrands: not read. Cards and meshes: feeds the Kajiya-Kay multiple-scatter term.\n\n\nSpecular\nSpecular\nMultiplies the R highlight (the code uses Specular * 2).\n\n\nRoughness\nRoughness\nWidens all three lobes. Clamped to at least 1/255.\n\n\nTangent\nNormal\nThe hair direction, not a surface normal. Strands without a connection use the vertex tangent.\n\n\nBacklit\nCustom Data 0\nScales highlight and transmission when the light is behind the hair. Saturated to 0 to 1.\n\n\nEmissive, Ambient Occlusion, World Position Offset, Pixel Depth Offset\nsame\nStandard\n\n\n\nNote that the engine ignores Scatter pin for strands.",
     "crumbs": [
       "Part V: Characters",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Hair and fur</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Hair and fur</span>"
     ]
   },
   {
-    "objectID": "chapters/hair-and-fur.html#under-the-hood-the-hair-bsdf",
-    "href": "chapters/hair-and-fur.html#under-the-hood-the-hair-bsdf",
-    "title": "9  Hair and fur",
-    "section": "9.3 Under the hood: the hair BSDF",
-    "text": "9.3 Under the hood: the hair BSDF\nHair is lit as a cylinder, not a surface. The BSDF is a Marschner-style approximation. Light entering a fiber at refractive index n = 1.55 splits into three paths.\nR: reflects off the outer cuticle. Narrow, white (uncolored), shifted toward the root. TT: passes through the fiber and out the far side. Colored by Base Color, strongest when the light is behind. TRT: enters, bounces off the inside back wall, exits. Colored, wider, shifted toward the tip. That is why real hair shows two highlights: a white one and a colored one at a different position.",
+    "objectID": "chapters/hair-and-fur.html#the-hair-bsdf",
+    "href": "chapters/hair-and-fur.html#the-hair-bsdf",
+    "title": "10  Hair and fur",
+    "section": "10.3 The hair BSDF",
+    "text": "10.3 The hair BSDF\nHair is lit as a cylinder, not a surface. The BSDF is a Marschner-style approximation. Light entering a fiber at refractive index n = 1.55 splits into three paths.\n\nR: reflects off the outer cuticle. Narrow, white (uncolored), shifted toward the root.\nTT: passes through the fiber and out the far side. Colored by Base Color, strongest when the light is behind.\nTRT: enters, bounces off the inside back wall, exits. Colored, wider, shifted toward the tip.\n\nThat is why real hair shows two highlights: a white one and a colored one at a different position.",
     "crumbs": [
       "Part V: Characters",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Hair and fur</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Hair and fur</span>"
     ]
   },
   {
-    "objectID": "chapters/hair-and-fur.html#color-the-hair-color-and-hair-attributes-nodes",
-    "href": "chapters/hair-and-fur.html#color-the-hair-color-and-hair-attributes-nodes",
-    "title": "9  Hair and fur",
-    "section": "9.4 4. Color: the Hair Color and Hair Attributes nodes",
-    "text": "9.4 4. Color: the Hair Color and Hair Attributes nodes\n\n9.4.1 Hair Color (melanin) node\nThe node builds an absorption color from melanin the way real hair does. Inputs: Melanin (default 0.5), Redness (default 0) and Dye Color (default white). [MaterialExpressions.cpp; HairShadingCommon.ush GetHairColorFromMelanin]\n\nmelanin = −log(1 − m)\neumelanin = melanin · (1 − redness)\npheomelanin = melanin · redness\nAbsorption = eumelanin · (0.506, 0.841, 1.653) + pheomelanin · (0.343, 0.733, 1.924), then dyed through the same absorption conversion.\n\nEumelanin is the dark brown to black pigment and pheomelanin the red to blond one. Low melanin gives blond, high melanin brown or black, redness shifts toward ginger. Gray and white hair are low melanin plus a white Dye Color.\n\n\n9.4.2 Hair Attributes node\n\n\n\n\n\n\n\n\n\nOutput\nDescription\nStrands\nCards and meshes\n\n\n\n\nU\nAlong the hair, 0 at the root and 1 at the tip\n✔\n✔\n\n\nV\nAcross the hair, 0 left and 1 right\n✔\n✔\n\n\nLength\nRoot to shading point in cm\n✔\n✔\n\n\nRadius, Seed, Tangent, Root UV, Group Index, Clump ID\nPer-strand data\n✔\n✔\n\n\nBaseColor, Roughness, AO\nPer-strand authored attributes\nif present in the groom\nfrom the Attributes and Material textures\n\n\nDepth, Coverage, Auxiliary, AtlasUVs\nCard texture data\nno\n✔",
+    "objectID": "chapters/hair-and-fur.html#the-hair-color-and-hair-attributes-nodes",
+    "href": "chapters/hair-and-fur.html#the-hair-color-and-hair-attributes-nodes",
+    "title": "10  Hair and fur",
+    "section": "10.4 The Hair Color and Hair Attributes nodes",
+    "text": "10.4 The Hair Color and Hair Attributes nodes\n\n10.4.1 Hair Color (melanin) node\nThe node builds an absorption color from melanin the way real hair does. Inputs: Melanin (default 0.5), Redness (default 0) and Dye Color (default white). [MaterialExpressions.cpp; HairShadingCommon.ush GetHairColorFromMelanin]\n\nmelanin = −log(1 − m)\neumelanin = melanin · (1 − redness)\npheomelanin = melanin · redness\nAbsorption = eumelanin · (0.506, 0.841, 1.653) + pheomelanin · (0.343, 0.733, 1.924), then dyed through the same absorption conversion.\n\nEumelanin is the dark brown to black pigment and pheomelanin the red to blond one. Low melanin gives blond, high melanin brown or black, redness shifts toward ginger. Gray and white hair are low melanin plus a white Dye Color.\n\n\n10.4.2 Hair Attributes node\n\n\n\n\n\n\n\n\n\nOutput\nDescription\nStrands\nCards and meshes\n\n\n\n\nU\nAlong the hair, 0 at the root and 1 at the tip\n✔\n✔\n\n\nV\nAcross the hair, 0 left and 1 right\n✔\n✔\n\n\nLength\nRoot to shading point in cm\n✔\n✔\n\n\nRadius, Seed, Tangent, Root UV, Group Index, Clump ID\nPer-strand data\n✔\n✔\n\n\nBaseColor, Roughness, AO\nPer-strand authored attributes\nif present in the groom\nfrom the Attributes and Material textures\n\n\nDepth, Coverage, Auxiliary, AtlasUVs\nCard texture data\nno\n✔",
     "crumbs": [
       "Part V: Characters",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Hair and fur</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Hair and fur</span>"
     ]
   },
   {
     "objectID": "chapters/substrate.html",
     "href": "chapters/substrate.html",
-    "title": "10  Substrate",
+    "title": "11  Substrate",
     "section": "",
-    "text": "Figure 10.1: Classic Specular to Substrate F0. Type a material, a Specular value or an IOR, and read the gray F0 to enter in Substrate.",
+    "text": "Figure 11.1: Classic Specular to Substrate F0. Type a material, a Specular value or an IOR, and read the gray F0 to enter in Substrate.",
     "crumbs": [
-      "Part VI: Substrate",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Substrate</span>"
+      "Part VII: Substrate",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Substrate</span>"
     ]
   },
   {
     "objectID": "chapters/material-artist-role.html",
     "href": "chapters/material-artist-role.html",
-    "title": "11  Material Artist Role",
+    "title": "12  Material Artist Role",
     "section": "",
-    "text": "11.1 What a Material Artist does?\nHere I’m focusing on Unreal-based work, since it’s my field of expertise. Requirements may vary in other studios with proprietary engines. This list is compiled from multiple jobs requirements, to represent most common overview of Material Artist work.\nIn different projects you can be in different team - Environment Art or Tech Art. Depending on that, you may be asked for a different skillset, but even as a part of Environment Art team you must know all the technical details, to be able to support the team with advanced materials, not only with textures making.",
+    "text": "12.1 What a Material Artist does?\nHere I’m focusing on Unreal-based work, since it’s my field of expertise. Requirements may vary in other studios with proprietary engines. This list is compiled from multiple jobs requirements, to represent most common overview of Material Artist work.\nIn different projects you can be in different team - Environment Art or Tech Art. Depending on that, you may be asked for a different skillset, but even as a part of Environment Art team you must know all the technical details, to be able to support the team with advanced materials, not only with textures making.",
     "crumbs": [
       "Part VII: Production",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Material Artist Role</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Material Artist Role</span>"
     ]
   },
   {
     "objectID": "chapters/material-artist-role.html#what-a-material-artist-does",
     "href": "chapters/material-artist-role.html#what-a-material-artist-does",
-    "title": "11  Material Artist Role",
+    "title": "12  Material Artist Role",
     "section": "",
-    "text": "11.1.1 Tasks\nYour daily tasks may include:\n\nCreating high-quality textures using tools, such as Substance Designer / Painter, ZBrush & Photoshop.\nMaking different types of surfaces (for example architectural or organic)\nMaking smart materials in Substance\nCreating UVs and baking textures\nMaking game-ready master materials (ability to develop complex advanced shaders, or a material system for a project is required for Senior)\nBuilding and maintaining a high-quality PBR material library\nOptimization of shaders, understanding of how shaders affect the performance and how to keep them within budgets\nDefining studio texturing standards\nProfiling materials\nWriting documentation and standards\n\n\n\n11.1.2 Collaboration\nCollaboration is a huge part of daily work. If you’re not a very people-person and prefer to work in your own pace and your own way, a freelance might be a better option rather than trying to fit into a team, where you’ll be expected to communicate and adapt a lot. These are the collaborations you may be having within a team:\n\nworking closely with the Art Director and Art Lead to achieve a consistent look for the visuals (seeking feedback is a must)\ncollaborating with Tech Art to develop advanced shaders and material art pipelines, as well as support on gameplay-related shaders (certain material effects that are triggered in game)\ncollaborating with Technical Artists to optimize shader math and ensure materials run efficiently without sacrificing visual quality\nworking closely with Environment  Level  3D Artists to create either tileable and unique textures and masks\nmentorship, artistic and technical guidance to junior/regular artists (as Senior) as well as growing together as a team\nworking with VFX artists on shared material functions and gameplay effects that drive material parameters (dissolve, damage, burn, wetness from weather)\nworking with Character Artists on skin, hair, eye and cloth materials, and keeping shared master materials consistent between characters and environments\nworking with Lighting Artists when a material only breaks under certain light, so the fix lands in the right place: the material or the lighting\nworking with Rendering Engineers (together with Tech Art) to keep shader content within performance targets\nreviewing work from outsourcing partners: checking their textures and materials against the project’s PBR values, texel density, naming and compression settings before they go into the game\n\n\n\n11.1.3 Requirements\nRequirements for anyone applying to a position:\n\na portfolio of realistic/stylized, high-quality, game-ready materials/textures\nskills in Substance Designer/Substance Painter/ZBrush/Photoshop (expert skills for Senior position)\nstrong understanding of PBR rendering and the interaction between materials and lighting.\nability to work with concepts and references\nunderstanding of material graphs, modes and how shaders work to be able to maintain them\ngreat understanding of next-gen asset creation workflow\ndeep understanding of art fundamentals and design, a keen eye for composition, shape, color and detail\n\nIf you’re only doing textures, you’re a texture artist (this might not be the case in other studios, especially if they are using custom engines where shaders are done entirely by techart, for example, so position name and description might be different).\n\n\n11.1.4 Seniority levels\n\n\n\n\n\n\n\n\n\nLevel\nScope of work\nMaterial system\nTeam and communication\n\n\n\n\nJunior\nSingle textures and material instances, with detailed guidance and regular reviews\nUses existing master materials correctly; learns the project’s standards\nAsks for feedback early and applies it; learns the vocabulary of critique\n\n\nMid\nWhole material sets for an area or asset type, with little supervision\nExtends master materials and material functions; spots performance problems in own work\nTakes initiative and explains own decisions; works directly with other departments\n\n\nSenior\nOwns a material domain (for example terrain, architecture, characters) from look to budget\nDesigns and maintains complex master materials; profiles and optimizes; writes documentation and best practices\nReliable expert in at least one area; mentors juniors; gives feedback; works with Tech Art and Rendering Engineers on performance targets\n\n\nLead / Principal\nThe material quality bar for the whole project\nDefines the material and shader architecture and pipelines; sets technical standards\nGives technical direction to other artists; works with Art Direction and Rendering leadership. Lead adds people management; Principal stays on the expert track",
+    "text": "12.1.1 Tasks\nYour daily tasks may include:\n\nCreating high-quality textures using tools, such as Substance Designer / Painter, ZBrush & Photoshop.\nMaking different types of surfaces (for example architectural or organic)\nMaking smart materials in Substance\nCreating UVs and baking textures\nMaking game-ready master materials (ability to develop complex advanced shaders, or a material system for a project is required for Senior)\nBuilding and maintaining a high-quality PBR material library\nOptimization of shaders, understanding of how shaders affect the performance and how to keep them within budgets\nDefining studio texturing standards\nProfiling materials\nWriting documentation and standards\n\n\n\n12.1.2 Collaboration\nCollaboration is a huge part of daily work. If you’re not a very people-person and prefer to work in your own pace and your own way, a freelance might be a better option rather than trying to fit into a team, where you’ll be expected to communicate and adapt a lot. These are the collaborations you may be having within a team:\n\nworking closely with the Art Director and Art Lead to achieve a consistent look for the visuals (seeking feedback is a must)\ncollaborating with Tech Art to develop advanced shaders and material art pipelines, as well as support on gameplay-related shaders (certain material effects that are triggered in game)\ncollaborating with Technical Artists to optimize shader math and ensure materials run efficiently without sacrificing visual quality\nworking closely with Environment  Level  3D Artists to create either tileable and unique textures and masks\nmentorship, artistic and technical guidance to junior/regular artists (as Senior) as well as growing together as a team\nworking with VFX artists on shared material functions and gameplay effects that drive material parameters (dissolve, damage, burn, wetness from weather)\nworking with Character Artists on skin, hair, eye and cloth materials, and keeping shared master materials consistent between characters and environments\nworking with Lighting Artists when a material only breaks under certain light, so the fix lands in the right place: the material or the lighting\nworking with Rendering Engineers (together with Tech Art) to keep shader content within performance targets\nreviewing work from outsourcing partners: checking their textures and materials against the project’s PBR values, texel density, naming and compression settings before they go into the game\n\n\n\n12.1.3 Requirements\nRequirements for anyone applying to a position:\n\na portfolio of realistic/stylized, high-quality, game-ready materials/textures\nskills in Substance Designer/Substance Painter/ZBrush/Photoshop (expert skills for Senior position)\nstrong understanding of PBR rendering and the interaction between materials and lighting.\nability to work with concepts and references\nunderstanding of material graphs, modes and how shaders work to be able to maintain them\ngreat understanding of next-gen asset creation workflow\ndeep understanding of art fundamentals and design, a keen eye for composition, shape, color and detail\n\nIf you’re only doing textures, you’re a texture artist (this might not be the case in other studios, especially if they are using custom engines where shaders are done entirely by techart, for example, so position name and description might be different).\n\n\n12.1.4 Seniority levels\n\n\n\n\n\n\n\n\n\nLevel\nScope of work\nMaterial system\nTeam and communication\n\n\n\n\nJunior\nSingle textures and material instances, with detailed guidance and regular reviews\nUses existing master materials correctly; learns the project’s standards\nAsks for feedback early and applies it; learns the vocabulary of critique\n\n\nMid\nWhole material sets for an area or asset type, with little supervision\nExtends master materials and material functions; spots performance problems in own work\nTakes initiative and explains own decisions; works directly with other departments\n\n\nSenior\nOwns a material domain (for example terrain, architecture, characters) from look to budget\nDesigns and maintains complex master materials; profiles and optimizes; writes documentation and best practices\nReliable expert in at least one area; mentors juniors; gives feedback; works with Tech Art and Rendering Engineers on performance targets\n\n\nLead / Principal\nThe material quality bar for the whole project\nDefines the material and shader architecture and pipelines; sets technical standards\nGives technical direction to other artists; works with Art Direction and Rendering leadership. Lead adds people management; Principal stays on the expert track",
     "crumbs": [
       "Part VII: Production",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Material Artist Role</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Material Artist Role</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/look-dev.html",
+    "href": "chapters/look-dev.html",
+    "title": "13  Look-dev Technical Artist",
+    "section": "",
+    "text": "13.1 What you need to know\nLook development (look-dev) is the work of deciding how things look in the final render, and making them look that way reliably. In film it means defining how a surface looks under different conditions, balancing texturing, lighting and rendering against reference, so the look stays consistent across shots. In games it means the same thing under real-time limits: the look has to hold in every lighting condition the game uses, on every target platform, and within the frame budget.\nA Look-dev Technical Artist sits between art direction and rendering. They translate the Art Director’s targets into materials, shaders, lighting setups and post-processing, and they make sure the result is fast enough and that other artists can use it.",
+    "crumbs": [
+      "Part VII: Production",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Look-dev Technical Artist</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/look-dev.html#what-you-need-to-know",
+    "href": "chapters/look-dev.html#what-you-need-to-know",
+    "title": "13  Look-dev Technical Artist",
+    "section": "",
+    "text": "13.1.1 Art\n\neverything mentioned in the Basics chapter observation, value, color, composition and the language of critique. The difference is that you have to judge the look across many assets and lighting conditions at once, not one asset at a time.\n\n\n\n13.1.2 Rendering and PBR\n\nPhysically based rendering in depth: how base color, metallic, specular and roughness reach the lighting, energy conservation, and where the engine’s shading model departs from the textbook (see the Specular and Metals chapters).\nLighting: real-time global illumination and reflections, exposure, and how post-processing (tone mapping, color grading) changes what the player sees.\nShading models for special surfaces: skin, hair, eyes, cloth, foliage, water and transparent surfaces.\n\n\n\n13.1.3 Unreal Engine\n\nThe Material Editor at expert level: master materials, material functions, material layers, static switches and their cost in shader permutations, substrate.\nProfiling: optimization view modes, material stats, and GPU profiling on target hardware.\nScalability: how the look changes on lower settings and other platforms, and how to keep it acceptable there.\n\n\n\n13.1.4 Tools and code\n\nDCCs: Substance Painter and Designer, Maya or Blender, and potentially Houdini for procedural work.\nScripting: Python for tools and automation is desirable.\nShader code: reading and writing HLSL (custom nodes, reading the engine’s shader source to understand what it does). Treat this as a strong advantage rather than a universal requirement.",
+    "crumbs": [
+      "Part VII: Production",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Look-dev Technical Artist</span>"
     ]
   },
   {
     "objectID": "chapters/technical-style-guide.html",
     "href": "chapters/technical-style-guide.html",
-    "title": "13  Technical Style Guide",
+    "title": "15  Technical Style Guide",
     "section": "",
-    "text": "13.1 Why a style guide exists\nStyle guide is a basis for scalable authoring. It keeps project clean and healthy, and saves everyones time in long run.\nIf you’re working on a project in a studio — respect your coworkers, and spend some time to make it easy for anyone who open your graph later, to understand the whole logic, and start working with it, adding new features or changing something, without spending hours scratching their heads over a mess.",
+    "text": "15.1 Why a style guide exists\nStyle guide is a basis for scalable authoring. It keeps project clean and healthy, and saves everyones time in long run.\nIf you’re working on a project in a studio — respect your coworkers, and spend some time to make it easy for anyone who open your graph later, to understand the whole logic, and start working with it, adding new features or changing something, without spending hours scratching their heads over a mess.",
     "crumbs": [
       "Part VII: Production",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Technical Style Guide</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Technical Style Guide</span>"
     ]
   },
   {
     "objectID": "chapters/technical-style-guide.html#why-a-style-guide-exists",
     "href": "chapters/technical-style-guide.html#why-a-style-guide-exists",
-    "title": "13  Technical Style Guide",
+    "title": "15  Technical Style Guide",
     "section": "",
-    "text": "13.1.1 Messy materials cost performance, not only time\nA messy setup doesn’t only slow down the next person who opens it. It also shows up in build times, in memory, and in what the player sees on screen.\nThe biggest hidden cost is shader permutations. Every unique combination of static switches that instances actually use compiles into a separate shader. Usage flags, such as using the same material on static meshes, skeletal meshes and particles, multiply that number again. Many games contain thousands of materials, so a few careless switches spread across instances quickly turn into thousands of extra shaders.\nThose shaders costs lay in three places:\n\nBuild and iteration. Every permutation has to be compiled. Shader compile times grow, and every change to a master material triggers a bigger rebuild.\nDisk and memory. More compiled shaders mean bigger shader caches and bigger packages.\nRuntime. Shader compilation stutter players complain about. Unreal’s PSO precaching reduces this, but fewer permutations still means fewer chances for it to go wrong.\n\nThe usual causes are the wrong habits:\n\nA new master material copied for each asset instead of reusing a shared one.\nStatic switches added for one-off features, then set in random combinations across instances.\nSeveral masters that do almost the same thing, because nobody could understand the existing one and it was easier to start again.",
+    "text": "15.1.1 Messy materials cost performance, not only time\nA messy setup doesn’t only slow down the next person who opens it. It also shows up in build times, in memory, and in what the player sees on screen.\nThe biggest hidden cost is shader permutations. Every unique combination of static switches that instances actually use compiles into a separate shader. Usage flags, such as using the same material on static meshes, skeletal meshes and particles, multiply that number again. Many games contain thousands of materials, so a few careless switches spread across instances quickly turn into thousands of extra shaders.\nThose shaders costs lay in three places:\n\nBuild and iteration. Every permutation has to be compiled. Shader compile times grow, and every change to a master material triggers a bigger rebuild.\nDisk and memory. More compiled shaders mean bigger shader caches and bigger packages.\nRuntime. Shader compilation stutter players complain about. Unreal’s PSO precaching reduces this, but fewer permutations still means fewer chances for it to go wrong.\n\nThe usual causes are the wrong habits:\n\nA new master material copied for each asset instead of reusing a shared one.\nStatic switches added for one-off features, then set in random combinations across instances.\nSeveral masters that do almost the same thing, because nobody could understand the existing one and it was easier to start again.",
     "crumbs": [
       "Part VII: Production",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Technical Style Guide</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Technical Style Guide</span>"
     ]
   },
   {
     "objectID": "chapters/technical-style-guide.html#while-you-build-the-graph",
     "href": "chapters/technical-style-guide.html#while-you-build-the-graph",
-    "title": "13  Technical Style Guide",
-    "section": "13.2 While you build the graph",
-    "text": "13.2 While you build the graph\n\n\n\n\n\n\n\n\nDon’t\nDo instead\nWhy\n\n\n\n\nUse native-language names, slang or in-jokes\nEnglish only: BaseColorTint, RoughnessContrast, WearEdgeWidth\nA multinational team must be able to read every name and comment\n\n\nMix conventions\nOne style for the whole project, for example PascalCase parameters and prefix, name, variant assets (M_Rock, MI_Rock_Moss)\nSpecific sets of materials and textures must be searchable. One style keeps everything easy to read and search through\n\n\nLeave random names like Param_1, Adjustments, Value or Mask2\nNaming must be self-explanatory: BaseColorTint, RoughnessContrast, WearEdgeWidth, MossCoverageMask\nUsers adjust everything blindly and leave it at “did something, looks fine”\n\n\nLeave parameters in the default group, or in “Misc”, “Other” or “Settings”\nName groups after the part of the graph they control, in order: 01 Base Color, 02 Roughness. A small material with five or six parameters can use one group\nForty parameters in a flat list are unusable\n\n\nExpose a value without a range, such as an emissive strength of one million\nGive every parameter a sensible default, a slider range that matches real use and a description. EmissiveIntensity: default 1, range 0 to 10\nWithout a clear range the user can’t tell what it does and how far it is safe to push it\n\n\nLeave spaghetti, repeating logic or meaningless comments\nFlow left to right, name comment boxes after what the section does, put repeated logic in a function\nA colleague should be able to find where particular material’s function is built and modify it without asking you\n\n\n\nParameters must be self-explanatory. Always.\n\n\n\nBad\nGood\n\n\n\n\nParam_1\nBaseColorTint\n\n\nAdjustments\nRoughnessContrast\n\n\nValue\nWearEdgeWidth\n\n\nMask2\nMossCoverageMask\n\n\nStrength\nEmissiveIntensity\n\n\n\nImagine opening a material and seeing that over 20 parameters are all called Param_XX. Noone would want to work with something like this:\n\n\n\nParams, params everywhere.\n\n\nRespect others’ time, and don’t assume someone else will come and clean up after you.",
+    "title": "15  Technical Style Guide",
+    "section": "15.2 While you build the graph",
+    "text": "15.2 While you build the graph\n\n\n\n\n\n\n\n\nDon’t\nDo instead\nWhy\n\n\n\n\nUse native-language names, slang or in-jokes\nEnglish only: BaseColorTint, RoughnessContrast, WearEdgeWidth\nA multinational team must be able to read every name and comment\n\n\nMix conventions\nOne style for the whole project, for example PascalCase parameters and prefix, name, variant assets (M_Rock, MI_Rock_Moss)\nSpecific sets of materials and textures must be searchable. One style keeps everything easy to read and search through\n\n\nLeave random names like Param_1, Adjustments, Value or Mask2\nNaming must be self-explanatory: BaseColorTint, RoughnessContrast, WearEdgeWidth, MossCoverageMask\nUsers adjust everything blindly and leave it at “did something, looks fine”\n\n\nLeave parameters in the default group, or in “Misc”, “Other” or “Settings”\nName groups after the part of the graph they control, in order: 01 Base Color, 02 Roughness. A small material with five or six parameters can use one group\nForty parameters in a flat list are unusable\n\n\nExpose a value without a range, such as an emissive strength of one million\nGive every parameter a sensible default, a slider range that matches real use and a description. EmissiveIntensity: default 1, range 0 to 10\nWithout a clear range the user can’t tell what it does and how far it is safe to push it\n\n\nLeave spaghetti, repeating logic or meaningless comments\nFlow left to right, name comment boxes after what the section does, put repeated logic in a function\nA colleague should be able to find where particular material’s function is built and modify it without asking you\n\n\n\nParameters must be self-explanatory. Always.\n\n\n\nBad\nGood\n\n\n\n\nParam_1\nBaseColorTint\n\n\nAdjustments\nRoughnessContrast\n\n\nValue\nWearEdgeWidth\n\n\nMask2\nMossCoverageMask\n\n\nStrength\nEmissiveIntensity\n\n\n\nImagine opening a material and seeing that over 20 parameters are all called Param_XX. Noone would want to work with something like this:\n\n\n\nParams, params everywhere.\n\n\nRespect others’ time, and don’t assume someone else will come and clean up after you.",
     "crumbs": [
       "Part VII: Production",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Technical Style Guide</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Technical Style Guide</span>"
     ]
   },
   {
     "objectID": "chapters/technical-style-guide.html#when-you-set-up-textures",
     "href": "chapters/technical-style-guide.html#when-you-set-up-textures",
-    "title": "13  Technical Style Guide",
-    "section": "13.3 When you set up textures",
-    "text": "13.3 When you set up textures\n\n\n\n\n\n\n\n\nDon’t\nDo instead\nWhy\n\n\n\n\nName a texture without saying which asset, which variation and what data it is\nAsset, variation, then a data suffix: T_Cobblestone_01_BC\nMakes it easier to search and filter only what you need, keeps everything organized\n\n\nMake a mask bigger than it needs to be\nCrop it, scale it down, pack multiple masks in one texture\nAn uncompressed 4096 by 4096 texture with four 8-bit channels is 64 MB before compression and mips\n\n\nGive a cup the budget of a wall\nAgree budgets per asset type with the art director and tech art, for example small props 512 to 1024 and tiling environment materials 1024 to 2048\nBudgets keep the project in a healthy state, otherwise you will end up optimizing the game for months at the end of production and cutting content or quality, which you could avoid\n\n\nLeave a grayscale mask with sRGB on\nPick compression by what the texture stores\nWrong compression not only affects the size of the texture but also affects colors, for example if you mess up sRGB toggles",
+    "title": "15  Technical Style Guide",
+    "section": "15.3 When you set up textures",
+    "text": "15.3 When you set up textures\n\n\n\n\n\n\n\n\nDon’t\nDo instead\nWhy\n\n\n\n\nName a texture without saying which asset, which variation and what data it is\nAsset, variation, then a data suffix: T_Cobblestone_01_BC\nMakes it easier to search and filter only what you need, keeps everything organized\n\n\nMake a mask bigger than it needs to be\nCrop it, scale it down, pack multiple masks in one texture\nAn uncompressed 4096 by 4096 texture with four 8-bit channels is 64 MB before compression and mips\n\n\nGive a cup the budget of a wall\nAgree budgets per asset type with the art director and tech art, for example small props 512 to 1024 and tiling environment materials 1024 to 2048\nBudgets keep the project in a healthy state, otherwise you will end up optimizing the game for months at the end of production and cutting content or quality, which you could avoid\n\n\nLeave a grayscale mask with sRGB on\nPick compression by what the texture stores\nWrong compression not only affects the size of the texture but also affects colors, for example if you mess up sRGB toggles",
     "crumbs": [
       "Part VII: Production",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Technical Style Guide</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Technical Style Guide</span>"
     ]
   },
   {
     "objectID": "chapters/technical-style-guide.html#before-you-submit",
     "href": "chapters/technical-style-guide.html#before-you-submit",
-    "title": "13  Technical Style Guide",
-    "section": "13.4 Before you submit",
-    "text": "13.4 Before you submit\n\n\n\n\n\n\n\n\nDon’t\nDo instead\nWhy\n\n\n\n\nLeave a typo in a parameter name\nSearch for each parameter name once after finishing a material\nA name with a typo is not searchable\n\n\nKeep a layer that makes no visible difference\nName layers by what they represent (Rock_Base, Moss_Overlay, Snow_TopCoat), switch each one off once, and remove it if nothing visibly changes. Bake a small color tweak into the base texture\nExtra complexity and cost for no reason\n\n\nLeave orphans and old experiments in the graph\nDelete disconnected leftovers\nLeftovers often pull certain references along, like textures and functions, which should be removed\n\n\nSkip testing in game\nRun the checklist in the actual game: static or movable, emissive in real lighting, far and close, two lighting conditions, target platform, compared with the reference\nCountless bugs come from artists not checking. Examples: emissive is too weak or too bright in the level, a world-space texture stays in place when the door opens, characters looking very low-quality and broken in game",
+    "title": "15  Technical Style Guide",
+    "section": "15.4 Before you submit",
+    "text": "15.4 Before you submit\n\n\n\n\n\n\n\n\nDon’t\nDo instead\nWhy\n\n\n\n\nLeave a typo in a parameter name\nSearch for each parameter name once after finishing a material\nA name with a typo is not searchable\n\n\nKeep a layer that makes no visible difference\nName layers by what they represent (Rock_Base, Moss_Overlay, Snow_TopCoat), switch each one off once, and remove it if nothing visibly changes. Bake a small color tweak into the base texture\nExtra complexity and cost for no reason\n\n\nLeave orphans and old experiments in the graph\nDelete disconnected leftovers\nLeftovers often pull certain references along, like textures and functions, which should be removed\n\n\nSkip testing in game\nRun the checklist in the actual game: static or movable, emissive in real lighting, far and close, two lighting conditions, target platform, compared with the reference\nCountless bugs come from artists not checking. Examples: emissive is too weak or too bright in the level, a world-space texture stays in place when the door opens, characters looking very low-quality and broken in game",
     "crumbs": [
       "Part VII: Production",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Technical Style Guide</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Technical Style Guide</span>"
     ]
   },
   {
     "objectID": "chapters/technical-style-guide.html#checklist-for-production",
     "href": "chapters/technical-style-guide.html#checklist-for-production",
-    "title": "13  Technical Style Guide",
-    "section": "13.5 Checklist for production",
-    "text": "13.5 Checklist for production\nFor the team, once per project\n\nBudgets per asset type are agreed with the art director and tech art, and written down.\nAn automated naming check runs on submit.\nA validator flags parameters left in the default group.\nA validator flags data textures with sRGB on, single-channel textures that are not BC4, UserInterface2D outside UI folders, and textures above their budget.\n\nWhile you build the graph\n\nAll names are in English.\nEvery name follows the project’s case style.\nEvery parameter and mask name says what it affects and what it does. No Param_1, Adjustments, Value or Mask2.\nEvery exposed parameter is in a named group. None is left in the default group.\nEvery parameter has a default, a slider range that matches real use, and a description where context is needed.\nGraph flows left to right, comment boxes are named after what the section does, and repeated logic is in a function.\n\nWhen you set up textures\n\nEvery texture name says the asset, the variation and the data type, so the suffix tells how to import it.\nNo mask is bigger than it needs to be: each one is cropped, scaled down, or stored in a spare channel.\nEvery texture is within the budget for its asset type.\nEvery texture’s compression fits what it stores: data textures have sRGB off, and single-channel masks are on Alpha (BC4).\n\nBefore you submit\n\nCompared result against the reference or concept, and confirmed that it matches, not just “looks fine”.\nEvery layer is named by what it represents. I switched each one off once, removed every layer that changed nothing, and baked small color tweaks into the base texture.\nNo disconnected nodes or old experiments are left in the graph. (Keep experiments in Dev folder)\nI searched for each parameter name once and found it, so there are no typos.\nI ran the in-game checklist from section 6 in the real game.\nThe biggest textures are reviewed with the Size Map before each milestone.\nStatic or movable? If the object moves (doors, platforms, props), check that textures don’t slide.\nEmissive checked in the game’s real lighting and exposure.\nViewed from far away as well as close up, to catch mip and LOD problems.\nTested in at least two lighting conditions, for example day and night, or inside and outside.\nTested on the target platform and quality settings.",
+    "title": "15  Technical Style Guide",
+    "section": "15.5 Checklist for production",
+    "text": "15.5 Checklist for production\nFor the team, once per project\n\nBudgets per asset type are agreed with the art director and tech art, and written down.\nAn automated naming check runs on submit.\nA validator flags parameters left in the default group.\nA validator flags data textures with sRGB on, single-channel textures that are not BC4, UserInterface2D outside UI folders, and textures above their budget.\n\nWhile you build the graph\n\nAll names are in English.\nEvery name follows the project’s case style.\nEvery parameter and mask name says what it affects and what it does. No Param_1, Adjustments, Value or Mask2.\nEvery exposed parameter is in a named group. None is left in the default group.\nEvery parameter has a default, a slider range that matches real use, and a description where context is needed.\nGraph flows left to right, comment boxes are named after what the section does, and repeated logic is in a function.\n\nWhen you set up textures\n\nEvery texture name says the asset, the variation and the data type, so the suffix tells how to import it.\nNo mask is bigger than it needs to be: each one is cropped, scaled down, or stored in a spare channel.\nEvery texture is within the budget for its asset type.\nEvery texture’s compression fits what it stores: data textures have sRGB off, and single-channel masks are on Alpha (BC4).\n\nBefore you submit\n\nCompared result against the reference or concept, and confirmed that it matches, not just “looks fine”.\nEvery layer is named by what it represents. I switched each one off once, removed every layer that changed nothing, and baked small color tweaks into the base texture.\nNo disconnected nodes or old experiments are left in the graph. (Keep experiments in Dev folder)\nI searched for each parameter name once and found it, so there are no typos.\nI ran the in-game checklist from section 6 in the real game.\nThe biggest textures are reviewed with the Size Map before each milestone.\nStatic or movable? If the object moves (doors, platforms, props), check that textures don’t slide.\nEmissive checked in the game’s real lighting and exposure.\nViewed from far away as well as close up, to catch mip and LOD problems.\nTested in at least two lighting conditions, for example day and night, or inside and outside.\nTested on the target platform and quality settings.",
     "crumbs": [
       "Part VII: Production",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Technical Style Guide</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Technical Style Guide</span>"
     ]
   },
   {
