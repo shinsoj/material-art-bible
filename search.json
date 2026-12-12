@@ -661,7 +661,7 @@
     "href": "appendices/changelog.html#sec-changelog-2026-12-13",
     "title": "Changelog",
     "section": "",
-    "text": "Update for albedo diagram to look cleaner.\nAdded bounce light section to Base Color.\nAdded drafts for Texture, Subsurface Scattering, References, Material Artist Role, Recommended Resources, Technical Style Guide, Look-dev.\nAdded Writing Progress counter.\nUpdated Specular chapter.\nAdded IEEE for Bibliography and citations.",
+    "text": "Update for albedo diagram to look cleaner.\nAdded bounce light section to Base Color.\nAdded drafts for Texture, Subsurface Scattering, Wetness, References, Material Artist Role, Recommended Resources, Technical Style Guide, Look-dev.\nAdded Writing Progress counter.\nUpdated Specular chapter.\nAdded IEEE for Bibliography and citations.",
     "crumbs": [
       "Appendices",
       "Changelog"
