@@ -44,23 +44,23 @@
   {
     "objectID": "chapters/foundations/references-research.html",
     "href": "chapters/foundations/references-research.html",
-    "title": "2  References",
+    "title": "2  References and research",
     "section": "",
     "text": "2.1 Importance of research\nOne of the requirements is “ability to work with concepts and references”, and it might sound basic, but in reality it’s also a skill not everyone has by default.\nYou need to have good eye on details, be able to deconstruct what you see and reconstruct it in a material precisely, with an artistic touch, to fit the art direction. And for this to happen, you need to a lot of research and train your eye.\nStudy the surfaces under various conditions — raw vs polished, dry vs wet, weathered, rot, covered with patina etc, to understand how each material behaves in different situations.\nPinterest and Artstation are the most common places to find most of the resources. For more specific research, you’ll need to walk through specific resources for each topic.\nYou should gather references from various sources — games, movies, photography, fine arts.\nEveryone has their own idea in their mind, everyone has their own kind of imagination. Most people don’t imagine perfect pictures of the ideas, and even if a team was told the same idea by an Art Director — each of the team members might imagine something completely different from each other, until they actually see the references and align on what’s expected.\nIt’s even more important, when you’re working on recreating specific areas, biomes, interiors or centuries.\nIgnoring references leads to inefficiency and inconsistency in quality and style. Without concept and references you would create random materials that might still look nice by it’s own but won’t match each other on the level and will not create a coherent image. This will end up in extended development times with reworks and constant adjustments.",
     "crumbs": [
       "Part I: Foundations",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>References</span>"
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>References and research</span>"
     ]
   },
   {
     "objectID": "chapters/foundations/references-research.html#importance-of-research",
     "href": "chapters/foundations/references-research.html#importance-of-research",
-    "title": "2  References",
+    "title": "2  References and research",
     "section": "",
     "text": "Image 07-01 placeholder\n\n\n\n\n\n\n2.1.1 Quality expectations and feedback\nGathering references from other games also helps you to stay up to date with current tech and possibilities. This will help you understand what’s possible to achieve or see what are the most common issues, and think about how to avoid them.\nQuality expectations are very important to establish and follow. If expectation is not set, then you’ll get various results from the artists, and overall confusion among the team. Having an art bible and references ensures everyone is on the same page and understand the direction they should follow.\nConstantly seek the feedback from Art Lead or Art Director, to have understanding of the expectations and where your materials stand on the range of completion. You should understand if the material is in the right direction or maybe you need to rework it because it’s not aligned with the vision. Earlier you figure it out — the better.",
     "crumbs": [
       "Part I: Foundations",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>References</span>"
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>References and research</span>"
     ]
   },
   {
@@ -244,7 +244,7 @@
     "href": "chapters/building-materials/decals.html#dbuffer-decals",
     "title": "8  Decals",
     "section": "8.1 DBuffer decals",
-    "text": "8.1 DBuffer decals\nInstead of changing the GBuffer after the base pass, DBuffer decals are drawn into three small buffers before the base pass. The base pass then applies them while it shades each opaque object, so the decal is part of the object’s material for lighting, which gives more consistent results with baked lighting.\n\n\n\n\n\n\n\nBuffer\nContents\n\n\n\n\nDBuffer A\nBase Color, RGB premultiplied by alpha, A = one minus alpha\n\n\nDBuffer B\nWorld Normal, same convention\n\n\nDBuffer C\nR Roughness, G Metallic, B Specular, all premultiplied, A = one minus alpha\n\n\n\n\n8.1.1 Turning it on\nThe CVar is r.DBuffer (and r.Mobile.DBuffer for mobile). DBuffer decals are on by default in UE5 projects and the engine chooses DBuffer or GBuffer per platform.\n; DefaultEngine.ini\n[/Script/Engine.RendererSettings]\nr.DBuffer=True\nIn the receiving material you can set the decal response under Material &gt; Advanced. It decides which DBuffer channels that material accepts. It is only editable for Surface-domain materials and only when DBuffer is on. Default: Color Normal Roughness.\n\n\n\nDecal response setting in a material\n\n\nSet each material to only the channels it needs; every channel adds shader instructions.",
+    "text": "8.1 DBuffer decals\nInstead of changing the GBuffer after the base pass, DBuffer decals are drawn into three small buffers before the base pass. The base pass then applies them while it shades each opaque object, so the decal is part of the object’s material for lighting, which gives more consistent results with baked lighting.\n\n\n\n\n\n\n\nBuffer\nContents\n\n\n\n\nDBuffer A\nBase Color, RGB premultiplied by alpha, A = one minus alpha\n\n\nDBuffer B\nWorld Normal, same convention\n\n\nDBuffer C\nR Roughness, G Metallic, B Specular, all premultiplied, A = one minus alpha\n\n\n\n\n8.1.1 Turning it on\nThe CVar is r.DBuffer (and r.Mobile.DBuffer for mobile). DBuffer decals are on by default in UE5 projects.\n; DefaultEngine.ini\n[/Script/Engine.RendererSettings]\nr.DBuffer=True\nIn the receiving material you can set the decal response under Material &gt; Advanced. It decides which DBuffer channels that material accepts. It is only editable for Surface-domain materials and only when DBuffer is on. Default: Color Normal Roughness.\n\n\n\nDecal response setting in a material\n\n\nSet each material to only the channels it needs; every channel adds shader instructions.",
     "crumbs": [
       "Part III: Building materials",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decals</span>"
@@ -255,7 +255,7 @@
     "href": "chapters/building-materials/decals.html#mesh-decals",
     "title": "8  Decals",
     "section": "8.2 Mesh decals",
-    "text": "8.2 Mesh decals\nA mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Surface with a decal-type blend.",
+    "text": "8.2 Mesh decals\nA mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Deferred Decal, applied to a static or skeletal mesh instead of a Decal Actor, with Translucent, AlphaComposite or Modulate blend.",
     "crumbs": [
       "Part III: Building materials",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decals</span>"

@@ -137,7 +137,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/foundations/references-research.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">References and research</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -297,7 +297,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+ <span class="menu-text">Bibliography</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -404,7 +404,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>Decal Lifetime Opacity</td>
 <td>A 0-1 value from the fade-in and fade-out settings</td>
-<td>Multiply it into Opacity (or emissive, roughness change and so on) for custom fade looks. It is computed from world time and the proxy’s fade delays and durations, 1 when no fade is set up, and 1 in captures that have no time.</td>
+<td>Multiply it into Opacity (or emissive, roughness change and so on) for custom fade looks.</td>
 </tr>
 <tr class="odd">
 <td>Decal Mipmap Level</td>
@@ -455,7 +455,7 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <section id="turning-it-on" class="level3" data-number="8.1.1">
 <h3 data-number="8.1.1" class="anchored" data-anchor-id="turning-it-on"><span class="header-section-number">8.1.1</span> Turning it on</h3>
-<p>The CVar is <code>r.DBuffer</code> (and <code>r.Mobile.DBuffer</code> for mobile). DBuffer decals are on by default in UE5 projects and the engine chooses DBuffer or GBuffer per platform.</p>
+<p>The CVar is <code>r.DBuffer</code> (and <code>r.Mobile.DBuffer</code> for mobile). DBuffer decals are on by default in UE5 projects.</p>
 <pre><code>; DefaultEngine.ini
 [/Script/Engine.RendererSettings]
 r.DBuffer=True</code></pre>
@@ -471,7 +471,7 @@ r.DBuffer=True</code></pre>
 </section>
 <section id="mesh-decals" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="mesh-decals"><span class="header-section-number">8.2</span> Mesh decals</h2>
-<p>A mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Surface with a decal-type blend.</p>
+<p>A mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Deferred Decal, applied to a static or skeletal mesh instead of a Decal Actor, with Translucent, AlphaComposite or Modulate blend.</p>
 </section>
 <section id="performance-and-quality" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="performance-and-quality"><span class="header-section-number">8.3</span> Performance and quality</h2>
