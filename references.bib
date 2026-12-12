@@ -1,19 +1,60 @@
-@article{knuth84,
-  author = {Knuth, Donald E.},
-  title = {Literate Programming},
-  year = {1984},
-  issue_date = {May 1984},
-  publisher = {Oxford University Press, Inc.},
-  address = {USA},
-  volume = {27},
-  number = {2},
-  issn = {0010-4620},
-  url = {https://doi.org/10.1093/comjnl/27.2.97},
-  doi = {10.1093/comjnl/27.2.97},
-  journal = {Comput. J.},
-  month = may,
-  pages = {97–111},
-  numpages = {15}
+@comment{
+  BIBLIOGRAPHY FOR MATERIAL ART BIBLE
+  One entry per source. Cite it in a chapter with its key: [@pharr2023]
+  Several at once: [@pharr2023; @epic-decals]   With a page: [@pharr2023, p. 12]
+  Numbers [1], [2] ... are added automatically (ieee.csl), in order of first citation.
+  Only cited sources appear on the Bibliography page.
+
+  Keys: lowercase, author or organization plus year or topic, e.g. pharr2023, epic-decals, karis2013.
+  Never change a key once it is cited.
+  The IEEE style lowercases titles: wrap names that must keep capitals in braces,
+  e.g. title = {Decal Materials in {Unreal Engine}}.
+
+  Templates (copy one below this comment and fill it in):
+
+  Book:
+    book{key,
+      author    = {Last, First and Last, First},
+      title     = {Title},
+      edition   = {2},
+      publisher = {Publisher},
+      address   = {City},
+      year      = {2023},
+      url       = {https://...}
+    }
+
+  Web page or documentation:
+    online{key,
+      author  = {{Epic Games}},
+      title   = {Page Title in {Unreal Engine}},
+      url     = {https://dev.epicgames.com/documentation/...},
+      urldate = {2026-12-12}
+    }
+
+  Talk or course notes (SIGGRAPH, GDC):
+    inproceedings{key,
+      author    = {Last, First},
+      title     = {Talk Title},
+      booktitle = {SIGGRAPH Course: Physically Based Shading in Theory and Practice},
+      year      = {2013},
+      url       = {https://...}
+    }
+
+  Video:
+    online{key,
+      author  = {Channel or Speaker},
+      title   = {Video Title},
+      url     = {https://www.youtube.com/watch?v=...},
+      urldate = {2026-12-12},
+      note    = {Video}
+    }
+
+  Engine source code:
+    software{key,
+      author  = {{Epic Games}},
+      title   = {{Unreal Engine} 5.8 source: Engine/Source/Runtime/Renderer/Private/DecalRenderingShared.cpp},
+      year    = {2026},
+      url     = {https://github.com/EpicGames/UnrealEngine}
+    }
+  (Put @ before book, online, inproceedings, software when you copy a template.)
 }
-
-

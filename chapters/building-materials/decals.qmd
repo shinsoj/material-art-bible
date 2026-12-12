@@ -14,7 +14,7 @@ They share one material domain and differ in where they write.
 | Node | What it gives you | Notes |
 | --- | --- | --- |
 | Decal Color | The Decal Color property of the component or actor | Lets Blueprint tint one material for many decals without separate instances. |
-| Decal Lifetime Opacity | A 0-1 value from the fade-in and fade-out settings | Multiply it into Opacity (or emissive, roughness change and so on) for custom fade looks. It is computed from world time and the proxy's fade delays and durations, 1 when no fade is set up, and 1 in captures that have no time. |
+| Decal Lifetime Opacity | A 0-1 value from the fade-in and fade-out settings | Multiply it into Opacity (or emissive, roughness change and so on) for custom fade looks. |
 | Decal Mipmap Level | Mip level for texture samples inside a decal, with optional Texture Size input (default is the Const Width and Const Height) | Needed because the decal UVs have no screen-space derivatives like a normal mesh. Feed it to the Mip Value input of a Texture Sample. |
 | Decal Derivative | The UV derivative for decals | Used to fix 2x2 block artifacts. |
 | DBuffer Texture | A read of DBuffer A (Base Color), B (World Normal) or C (Roughness, Metallic, Specular), UV in 0-1 | Belongs in the receiving material, not in the decal. |
@@ -31,7 +31,7 @@ Instead of changing the GBuffer after the base pass, DBuffer decals are drawn in
 
 ### Turning it on
 
-The CVar is `r.DBuffer` (and `r.Mobile.DBuffer` for mobile). DBuffer decals are on by default in UE5 projects and the engine chooses DBuffer or GBuffer per platform. 
+The CVar is `r.DBuffer` (and `r.Mobile.DBuffer` for mobile). DBuffer decals are on by default in UE5 projects. 
 
 ```
 ; DefaultEngine.ini
@@ -47,7 +47,7 @@ Set each material to only the channels it needs; every channel adds shader instr
 
 ## Mesh decals
 
-A mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Surface with a decal-type blend.
+A mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Deferred Decal, applied to a static or skeletal mesh instead of a Decal Actor, with Translucent, AlphaComposite or Modulate blend.
 
 ## Performance and quality
 

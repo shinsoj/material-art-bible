@@ -3,7 +3,7 @@ aliases:
   - ../references-research.html
 ---
 
-# References {#sec-references}
+# References and research {#sec-references-research}
 
 One of the requirements is “ability to work with concepts and references”, and it might sound basic, but in reality it’s also a skill not everyone has by default.
 

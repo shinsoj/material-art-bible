@@ -56,6 +56,7 @@ book:
     - appendices/progress.qmd
 
 bibliography: references.bib
+csl: ieee.csl              # numbered citations: [1], [2] ... in order of first use
 
 language:
   title-block-published: "Last updated"
