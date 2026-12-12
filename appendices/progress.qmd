@@ -18,13 +18,11 @@ How far along the book is. The numbers are counted live from the published chapt
 .mab-progress .mab-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; line-height: 1.25; opacity: 0.7; }
 .mab-progress .mab-ticks span.mab-last { transform: translateX(-100%); text-align: right; }
 .mab-progress .mab-ticks span.mab-done { opacity: 1; color: var(--bs-primary, #4ec9b0); }
-.mab-progress .mab-next { margin: 0 0 1.4rem; }
+.mab-progress .mab-next { margin: 0 0 0.3rem; }
+.mab-progress .mab-pages { margin: 0 0 1.6rem; }
 .mab-progress .mab-bar > div { height: 100%; background: var(--bs-primary, #4ec9b0); }
 .mab-progress .mab-mini { height: 0.35rem; border-radius: 0.2rem; background: rgba(255,255,255,0.08); overflow: hidden; min-width: 4rem; }
 .mab-progress .mab-mini > div { height: 100%; background: var(--bs-primary, #4ec9b0); }
-.mab-progress .mab-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin-bottom: 1.6rem; }
-.mab-progress .mab-stat { border: 1px solid rgba(255,255,255,0.1); border-radius: 0.4rem; padding: 0.6rem 0.8rem; }
-.mab-progress .mab-stat b { display: block; font-size: 1.25rem; }
 .mab-progress table { width: 100%; }
 .mab-progress td.num, .mab-progress th.num { text-align: right; white-space: nowrap; }
 .mab-progress tr.mab-part td { font-weight: 600; padding-top: 1rem; }
@@ -153,12 +151,7 @@ How far along the book is. The numbers are counted live from the published chapt
          (reached ? '<b>' + reached.name + ' reached.</b> ' : '') +
          (next ? fmt(next.words - t.main) + ' words to go until ' + next.name + ' (' + fmt(next.words) + ', ' + (t.main / next.words * 100).toFixed(1) + '% there).'
                : 'All goals reached!') + '</p>';
-    h += '<div class="mab-stats">' +
-         '<div class="mab-stat"><b>' + fmt(pages) + '</b><span class="mab-muted">pages (estimate)</span></div>' +
-         '<div class="mab-stat"><b>' + t.started + ' / ' + t.chapters + '</b><span class="mab-muted">chapters with text</span></div>' +
-         '<div class="mab-stat"><b>' + fmt(t.images) + '</b><span class="mab-muted">images and diagrams</span></div>' +
-         '<div class="mab-stat"><b>' + fmt(t.sources) + '</b><span class="mab-muted">words in sources (not counted)</span></div>' +
-         '</div>';
+    h += '<p class="mab-pages">About ' + fmt(pages) + ' pages (estimate).</p>';
     h += '<table class="table table-sm"><thead><tr><th>Chapter</th><th class="num">Words</th><th></th><th class="num">Sources</th><th class="num">Images</th></tr></thead><tbody>';
     groups.forEach(function (g) {
       if (g.name) {

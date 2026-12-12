@@ -10,7 +10,7 @@ Log will combine all the changes done during the week.
 
 - Update for albedo diagram to look cleaner.
 - Added bounce light section to Base Color.
-- Added drafts for Texture, Subsurface Scattering, References, Material Artist Role, Recommended Resources, Technical Style Guide, Look-dev.
+- Added drafts for Texture, Subsurface Scattering, Wetness, References, Material Artist Role, Recommended Resources, Technical Style Guide, Look-dev.
 - Added Writing Progress counter.
 - Updated Specular chapter.
 - Added IEEE for Bibliography and citations.
