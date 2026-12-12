@@ -19,7 +19,7 @@ Most non-metal materials are not opaque at the scale of light. A photon that ent
 
 | Quantity | Meaning | Where you meet it in Unreal |
 | --- | --- | --- |
-| Mean free path (MFP) | Average distance between scattering/absorption events. Large MFP means light travels far, the blur is wide and the object looks translucent. | Subsurface Profile: Mean Free Path Color x Mean Free Path Distance. |
+| Mean free path (MFP) | Average distance light travels before an event. There are two versions. The extinction MFP is the distance between scattering or absorption events. The diffuse MFP is the attenuation length of the diffusion approximation, and it is longer than the extinction MFP. Large MFP means light travels far, the blur is wide and the object looks translucent. | Subsurface Profile: Mean Free Path Color x Mean Free Path Distance, which the shader stores and scales as a diffuse MFP. Substrate: the slab's SSS MFP is a different quantity; for per-pixel MFP the engine converts it to a diffuse MFP using Base Color. Do not paste values between the two. |
 | Surface albedo | The color you see after all the internal bounces. For thick, opaque scatterers it is the diffuse color. | Base Color; Surface Albedo in the profile, which Epic says should match the material Base Color as closely as possible. |
 | Absorption vs scattering | Absorption removes light (color comes from here). Scattering only redirects it (softness and glow come from here). | Subsurface Color / Falloff Color in the classic models; MFP per channel in Substrate. |
 | Phase anisotropy | Whether scattering favors forward or backward directions. Skin and wax scatter strongly forward. | Scattering Distribution in the profile (default 0.93). |

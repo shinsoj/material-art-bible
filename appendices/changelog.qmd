@@ -2,15 +2,18 @@
 
 What changed in the book, newest first.
 
-Log will be updated weekly and combine all the changes done during the week.
+Updates are planned to go weekly, as I have most of the core chaptrers drafts written locally, and need to clean them up and organnize into this book. 
 
-## 2026-12-11 {#sec-changelog-2026-12-11 .unnumbered}
+Log will combine all the changes done during the week.
+
+## 2026-12-13 {#sec-changelog-2026-12-13 .unnumbered}
 
 - Update for albedo diagram to look cleaner.
 - Added bounce light section to Base Color.
-- Added Texture, Subsurface Scattering, References, Material Artist Role, Recommended Resources, Technical Style Guide, Look-dev.
+- Added drafts for Texture, Subsurface Scattering, References, Material Artist Role, Recommended Resources, Technical Style Guide, Look-dev.
 - Added Writing Progress counter.
 - Updated Specular chapter.
+- Added IEEE for Bibliography and citations.
 
 ## 2026-12-06 {#sec-changelog-2026-12-06 .unnumbered}
 

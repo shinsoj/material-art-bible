@@ -5,6 +5,8 @@ aliases:
 
 # Normal Map {#sec-normal}
 
+Normal maps are important for representing the surface of the material, whether it’s smooth and polished, or rough and damaged. Normal map is important to represent the surface, to distinguish sheet of metal from a rough slab of cement. Without a good normal map you get blobby and flat results.
+
 ## Packing Normal
 
 A common layout puts the normal's X and Y in R and G, because those are the only two channels a normal needs, and uses B and A for the next two maps. Usually, ambient occlusion and roughness.

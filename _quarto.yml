@@ -31,6 +31,7 @@ book:
         - chapters/building-materials/decals.qmd
     - part: "Part IV: Surfaces"
       chapters:
+        - chapters/surfaces/wetness.qmd
         - chapters/surfaces/metals.qmd
         - chapters/surfaces/subsurface-scattering.qmd
     - part: "Part V: Characters"
@@ -56,7 +57,7 @@ book:
     - appendices/progress.qmd
 
 bibliography: references.bib
-csl: ieee.csl              # numbered citations: [1], [2] ... in order of first use
+csl: ieee-mab.csl              # IEEE without access dates: [1], [2] ...
 
 language:
   title-block-published: "Last updated"

@@ -4,6 +4,8 @@
   Several at once: [@pharr2023; @epic-decals]   With a page: [@pharr2023, p. 12]
   Numbers [1], [2] ... are added automatically (ieee.csl), in order of first citation.
   Only cited sources appear on the Bibliography page.
+  Keep entries grouped in book order: one @comment header per part and per chapter
+  (see below), new sources under the chapter that first cites them.
 
   Keys: lowercase, author or organization plus year or topic, e.g. pharr2023, epic-decals, karis2013.
   Never change a key once it is cited.
@@ -57,4 +59,21 @@
       url     = {https://github.com/EpicGames/UnrealEngine}
     }
   (Put @ before book, online, inproceedings, software when you copy a template.)
+}
+
+@comment{ ===== Part III: Building materials ===== }
+@comment{ --- Decals (chapters/building-materials/decals.qmd) --- }
+
+@online{epic-decal-materials,
+  author  = {{Epic Games}},
+  title   = {Decal Materials in {Unreal Engine}},
+  url     = {https://dev.epicgames.com/documentation/en-us/unreal-engine/decal-materials-in-unreal-engine},
+  urldate = {2026-12-12}
+}
+
+@online{epic-mesh-decals,
+  author  = {{Epic Games}},
+  title   = {Using Mesh Decals in {Unreal Engine}},
+  url     = {https://dev.epicgames.com/documentation/en-us/unreal-engine/using-mesh-decals-in-unreal-engine},
+  urldate = {2026-12-12}
 }

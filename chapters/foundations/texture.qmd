@@ -9,7 +9,9 @@ aliases:
 
 Textures define the surface details, colors, style, 
 
-A texture represents what the surface is made of, so the renderer can work out the light. Shadows, ambient occlusion, and highlights that are baked into base color are lighting stored in the wrong place: the engine will add its own shadows and reflections on top, and the surface ends up lit twice. The chapter on albedo covers how to measure whether a base color texture is clean.
+A texture represents what the surface is made of, so the renderer can work out the light and reflections. Texture defines how surface feels - is it rough or glossy, dry or wet. Good textures make surfaces believable, while bad ones make them looks fake and generic.
+
+Shadows, ambient occlusion, and highlights that are baked into base color are lighting stored in the wrong place: the engine will add its own shadows and reflections on top, and the surface ends up lit twice. The chapter on albedo covers how to measure whether a base color texture is clean.
 
 | Map | W |
 | --- | --- |

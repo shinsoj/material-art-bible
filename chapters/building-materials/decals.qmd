@@ -7,7 +7,7 @@ There are four ways to get a decal:
 - mesh decal (real geometry) 
 - Substrate decal (the same projection, authored with Substrate). 
 
-They share one material domain and differ in where they write.
+They share one material domain and differ in where they write [@epic-decal-materials; @epic-mesh-decals].
 
 ### Material nodes for decals
 
