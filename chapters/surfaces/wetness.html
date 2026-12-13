@@ -69,6 +69,9 @@ div.csl-indent {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-6dd6e6706e21cf2a1e9efd8cfbfe4482.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -361,12 +364,12 @@ div.csl-indent {
   <ul>
   <li><a href="#wet-versus-water-on-top" id="toc-wet-versus-water-on-top" class="nav-link active" data-scroll-target="#wet-versus-water-on-top"><span class="header-section-number">9.1</span> Wet versus water-on-top</a></li>
   <li><a href="#why-wet-surfaces-darken-but-not-all" id="toc-why-wet-surfaces-darken-but-not-all" class="nav-link" data-scroll-target="#why-wet-surfaces-darken-but-not-all"><span class="header-section-number">9.2</span> Why wet surfaces darken (but not all)</a></li>
-  <li><a href="#porosity" id="toc-porosity" class="nav-link" data-scroll-target="#porosity"><span class="header-section-number">9.3</span> Porosity</a>
+  <li><a href="#porosity-saturation-and-capillarity" id="toc-porosity-saturation-and-capillarity" class="nav-link" data-scroll-target="#porosity-saturation-and-capillarity"><span class="header-section-number">9.3</span> Porosity, saturation and capillarity</a>
   <ul class="collapse">
   <li><a href="#porosity-per-surface-type-artist-values" id="toc-porosity-per-surface-type-artist-values" class="nav-link" data-scroll-target="#porosity-per-surface-type-artist-values"><span class="header-section-number">9.3.1</span> Porosity per surface type (artist values)</a></li>
   <li><a href="#shader-implementation-step-by-step" id="toc-shader-implementation-step-by-step" class="nav-link" data-scroll-target="#shader-implementation-step-by-step"><span class="header-section-number">9.3.2</span> Shader implementation: step by step</a></li>
   </ul></li>
-  <li><a href="#water-drips-and-drops" id="toc-water-drips-and-drops" class="nav-link" data-scroll-target="#water-drips-and-drops"><span class="header-section-number">9.4</span> Water drips and drops</a></li>
+  <li><a href="#puddles-drips-and-drops" id="toc-puddles-drips-and-drops" class="nav-link" data-scroll-target="#puddles-drips-and-drops"><span class="header-section-number">9.4</span> Puddles, drips and drops</a></li>
   </ul>
 </nav>
     </div>
@@ -392,10 +395,12 @@ div.csl-indent {
 </header>
 
 
+<p>To make a cave of tunnel look humid, you should follow the rules of how each material wettens, and not overuse that. You should have breakups in the roughness to not have a flat looking effect. What actually makes area look wet and humid, is extra detail, like dripping water lines on the walls, moss, lichen, patina. If you have all of that with correct roughness values, scene will feel humid and natural. If you only reduce roughness on everything uniformly, it will look like a plastic cheap backdrop, generic, unnatural and overly glossy.</p>
+<p>Research references.</p>
 <p>Wetnessing of materials involves multiple textures working together — Base Color, Roughness, Normal Map.</p>
-<p>Adding wetness doesn’t mean adding a constant fill with lower roughness, it must have variety to actually feel wet and believable, otherwise you get plastic everywhere instead.</p>
-<p>Implementing wetness as a generic function working the same way on every material is a mistake that reduces overall visual quality and believability of the scene.</p>
+<p>Adding wetness doesn’t mean adding a constant fill with lower roughness, it must have variety to actually feel wet and believable, otherwise you get plastic everywhere instead. Implementing wetness as a generic function working the same way on every material is a mistake that reduces overall visual quality and believability of the scene.</p>
 <p>Different surfaces are accumulating wetness differently and will look differently. Some absorb water and they are less reflective than materials that don’t absorb. Many materials also appear darker when they are wet, because the water reduces the amount of diffuse reflection.</p>
+<p>In addition to changing Roughness and Base Color, you can also add <strong>Porosity</strong> parameter to control the surface behavior more precisely.</p>
 <section id="wet-versus-water-on-top" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="wet-versus-water-on-top"><span class="header-section-number">9.1</span> Wet versus water-on-top</h2>
 <p>Two different things happen and they need two different controls:</p>
@@ -412,12 +417,16 @@ div.csl-indent {
 <p>Already smooth, glossy, or very dark surfaces change much less — a glossy surface already reflects mostly from its outer face, and a near-black surface already absorbs light when dry.</p>
 <p>Glass, polished stone, metal and paint have no pores and no rough multiple-scattering path, so there is nothing for the water to fill. Only the thin film matters. <span class="citation" data-cites="lagarde2013a"><a href="../../references.html#ref-lagarde2013a" role="doc-biblioref">[1]</a></span></p>
 </section>
-<section id="porosity" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="porosity"><span class="header-section-number">9.3</span> Porosity</h2>
-<p>In addition to roughness, you can also add <strong>porosity</strong> parameter to control the surface behavior, driving weather and aging effects. You can read more about wetness and porosity here:</p>
+<section id="porosity-saturation-and-capillarity" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="porosity-saturation-and-capillarity"><span class="header-section-number">9.3</span> Porosity, saturation and capillarity</h2>
+<ul>
+<li><strong>Porosity</strong>: how much empty space (pores) a material has. <strong>Open</strong> (effective) porosity is the part connected to the outside, and only that part can take up water. <span class="citation" data-cites="lagarde2013a"><a href="../../references.html#ref-lagarde2013a" role="doc-biblioref">[1]</a></span></li>
+<li><strong>Saturation</strong>: how much of that space is filled with a liquid. Wetness in the shader is closest to this. <span class="citation" data-cites="pan2025"><a href="../../references.html#ref-pan2025" role="doc-biblioref">[2]</a></span></li>
+<li><strong>Capillarity</strong> is not the same as porosity. Well-connected pores let fluids pass through faster.</li>
+</ul>
 <section id="porosity-per-surface-type-artist-values" class="level3" data-number="9.3.1">
 <h3 data-number="9.3.1" class="anchored" data-anchor-id="porosity-per-surface-type-artist-values"><span class="header-section-number">9.3.1</span> Porosity per surface type (artist values)</h3>
-<p>Lagarde states that his porosity is not a physical parameter. It is an artist value that scales the darkening. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span> The table maps surfaces to a starting 0–1 value. I used roughly open porosity ÷ 40%, clamped to 0–1, then rounded.</p>
+<p>Lagarde states that his porosity is not a physical parameter. It is an artist value that scales the darkening. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[3]</a></span> The table maps surfaces to a starting 0–1 value. I used roughly open porosity ÷ 40%, clamped to 0–1, then rounded.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -435,12 +444,12 @@ div.csl-indent {
 <tr class="odd">
 <td>Fired brick</td>
 <td>0.8</td>
-<td>32.6% <span class="citation" data-cites="feng2021"><a href="../../references.html#ref-feng2021" role="doc-biblioref">[3]</a></span>, high capillarity</td>
+<td>32.6% <span class="citation" data-cites="feng2021"><a href="../../references.html#ref-feng2021" role="doc-biblioref">[4]</a></span>, high capillarity</td>
 </tr>
 <tr class="even">
 <td>Soft limestone, sandstone</td>
 <td>0.45–0.85</td>
-<td>18–33% <span class="citation" data-cites="molina2011"><a href="../../references.html#ref-molina2011" role="doc-biblioref">[4]</a></span></td>
+<td>18–33% <span class="citation" data-cites="molina2011"><a href="../../references.html#ref-molina2011" role="doc-biblioref">[5]</a></span></td>
 </tr>
 <tr class="odd">
 <td>Concrete</td>
@@ -450,7 +459,7 @@ div.csl-indent {
 <tr class="even">
 <td>Sand</td>
 <td>0.6–1.0</td>
-<td>25% <span class="citation" data-cites="lagarde2013a"><a href="../../references.html#ref-lagarde2013a" role="doc-biblioref">[1]</a></span> to 42.5% <span class="citation" data-cites="pan2025"><a href="../../references.html#ref-pan2025" role="doc-biblioref">[5]</a></span>; measured darkening 0.5 <span class="citation" data-cites="lekner1988"><a href="../../references.html#ref-lekner1988" role="doc-biblioref">[6]</a></span></td>
+<td>25% <span class="citation" data-cites="lagarde2013a"><a href="../../references.html#ref-lagarde2013a" role="doc-biblioref">[1]</a></span>; measured darkening 0.5 <span class="citation" data-cites="lekner1988"><a href="../../references.html#ref-lekner1988" role="doc-biblioref">[6]</a></span></td>
 </tr>
 <tr class="odd">
 <td>Clay</td>
@@ -489,25 +498,32 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
+<p>Porosity can also come from a texture mask, for example a rougher, less worn area.</p>
 </section>
 <section id="shader-implementation-step-by-step" class="level3" data-number="9.3.2">
 <h3 data-number="9.3.2" class="anchored" data-anchor-id="shader-implementation-step-by-step"><span class="header-section-number">9.3.2</span> Shader implementation: step by step</h3>
-<p>The model follows Lagarde <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span>:</p>
+<p>The model follows Lagarde <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[3]</a></span>:</p>
 <ol type="1">
-<li><strong>Effective porosity</strong> = <code>Porosity × (1 − Metallic)</code>. Metals do not absorb. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span></li>
-<li><strong>Darkening factor</strong> = <code>lerp(1, DarkeningFloor, PorosityEff)</code>. Lagarde uses 0.2 as the floor <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span>. This might be too dark for in-game materials, so I keep it at 0.5 instead.</li>
+<li><strong>Effective porosity</strong> = <code>Porosity × (1 − Metallic)</code>. Metals do not absorb. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[3]</a></span></li>
+<li><strong>Darkening factor</strong> = <code>lerp(1, DarkeningFloor, PorosityEff)</code>. Lagarde uses 0.2 as the floor <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[3]</a></span>. This might be too dark for in-game materials, so I keep it at 0.5 instead.</li>
 <li><strong>Wet factor</strong> = <code>lerp(1, factor, Wetness)</code>.</li>
 <li><strong>Base Color out</strong> = <code>Base Color × wet factor</code>.</li>
-<li><strong>Roughness (absorbed)</strong>: <code>Roughness × lerp(1, factor, RoughnessBoost × Wetness)</code>. With RoughnessBoost 0.5 this matches Lagarde’s gloss formula if Gloss = 1 − Roughness. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span></li>
-<li><strong>Roughness (film)</strong>: lerp toward WaterRoughness (default 0.02) by WaterFilm. Water F0 is 0.02 (n = 1.33). <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span></li>
-<li><strong>Normal</strong>: lerp toward the geometry normal (0,0,1 in tangent space) by WaterFilm, then normalize. Lagarde blends toward the vertex normal by accumulated water. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span></li>
-<li><strong>Drying</strong>: fade Wetness and WaterFilm over time, about one minute in Lagarde’s example. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span></li>
+<li><strong>Roughness (absorbed)</strong>: <code>Roughness × lerp(1, factor, RoughnessBoost × Wetness)</code>. With RoughnessBoost 0.5 this matches Lagarde’s gloss formula if Gloss = 1 − Roughness. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[3]</a></span></li>
+<li><strong>Roughness (film)</strong>: lerp toward WaterRoughness (default 0.02) by WaterFilm. Water F0 is 0.02 (n = 1.33).</li>
+<li><strong>Normal</strong>: lerp toward the geometry normal (0,0,1 in tangent space) by WaterFilm, then normalize. Lagarde blends toward the vertex normal by accumulated water. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[3]</a></span></li>
+<li><strong>Drying</strong>: fade Wetness and WaterFilm over time, about one minute in Lagarde’s example. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[3]</a></span></li>
 </ol>
-<p><em>Note: Lagarde’s lerp(1, 0.2, Porosity) gives a factor of 0.2 at full porosity, so full wetness at porosity 1 can darken to 20% of the dry color. That is stronger than the measured 0.5–0.6. <span class="citation" data-cites="lekner1988"><a href="../../references.html#ref-lekner1988" role="doc-biblioref">[6]</a></span> If your surfaces look too dark, raise DarkeningFloor.</em></p>
+<p><em>Note: Lagarde’s lerp(1, 0.2, Porosity) gives a factor of 0.2 at full porosity, so full wetness at porosity 1 can darken to 20% of the dry color. Two measured points exist: sand 0.50 and black mold 0.60 <span class="citation" data-cites="lekner1988"><a href="../../references.html#ref-lekner1988" role="doc-biblioref">[6]</a></span>. Treat the floor as a tuning value. If your surfaces look too dark, raise DarkeningFloor.</em></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../../images/wetness/mf-wetness-porosity.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="MF_WetnessPorosity"><img src="../../images/wetness/mf-wetness-porosity.png" class="img-fluid figure-img" alt="MF_WetnessPorosity"></a></p>
+<figcaption>MF_WetnessPorosity</figcaption>
+</figure>
+</div>
 </section>
 </section>
-<section id="water-drips-and-drops" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="water-drips-and-drops"><span class="header-section-number">9.4</span> Water drips and drops</h2>
+<section id="puddles-drips-and-drops" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="puddles-drips-and-drops"><span class="header-section-number">9.4</span> Puddles, drips and drops</h2>
 <p>The water dripping adds extra nice touch for the rainy scenes, making them much more alive.</p>
 
 
@@ -515,17 +531,17 @@ div.csl-indent {
 <div id="ref-lagarde2013a" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Lagarde, <span>“Water drop 3a: Physically based wet surfaces.”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://seblagarde.wordpress.com/2013/03/19/water-drop-3a-physically-based-wet-surfaces/">https://seblagarde.wordpress.com/2013/03/19/water-drop-3a-physically-based-wet-surfaces/</a></div>
 </div>
+<div id="ref-pan2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">G. Pan, Y. Cui, J. Yang, and B. Wang, <span>“A micro-ellipsoid model for wet porous materials rendering (<span class="nocase">arXiv</span>:2401.15628, first posted as <span>WetSpongeCake</span>).”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://arxiv.org/abs/2401.15628">https://arxiv.org/abs/2401.15628</a></div>
+</div>
 <div id="ref-lagarde2013b" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">S. Lagarde, <span>“Water drop 3b: Physically based wet surfaces.”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/">https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/</a></div>
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">S. Lagarde, <span>“Water drop 3b: Physically based wet surfaces.”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/">https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/</a></div>
 </div>
 <div id="ref-feng2021" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">C. Feng and H. Janssen, <span>“Hygric properties of porous building materials (<span>VII</span>): Full-range benchmark characterizations of three materials.”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://lirias.kuleuven.be/retrieve/620931">https://lirias.kuleuven.be/retrieve/620931</a></div>
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">C. Feng and H. Janssen, <span>“Hygric properties of porous building materials (<span>VII</span>): Full-range benchmark characterizations of three materials.”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://lirias.kuleuven.be/retrieve/620931">https://lirias.kuleuven.be/retrieve/620931</a></div>
 </div>
 <div id="ref-molina2011" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">E. Molina <em>et al.</em>, <span>“The pore system of sedimentary rocks as a key factor in the durability of building materials,”</span> <em>Engineering Geology</em>, vol. 118, pp. 110–121, 2011, Available: <a href="https://www.ugr.es/~grupo179/pdf/Eng%20Geol%202011.pdf">https://www.ugr.es/~grupo179/pdf/Eng%20Geol%202011.pdf</a></div>
-</div>
-<div id="ref-pan2025" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">G. Pan, Y. Cui, J. Yang, and B. Wang, <span>“A micro-ellipsoid model for wet porous materials rendering (<span class="nocase">arXiv</span>:2401.15628, first posted as <span>WetSpongeCake</span>).”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://arxiv.org/abs/2401.15628">https://arxiv.org/abs/2401.15628</a></div>
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">E. Molina <em>et al.</em>, <span>“The pore system of sedimentary rocks as a key factor in the durability of building materials,”</span> <em>Engineering Geology</em>, vol. 118, pp. 110–121, 2011, Available: <a href="https://www.ugr.es/~grupo179/pdf/Eng%20Geol%202011.pdf">https://www.ugr.es/~grupo179/pdf/Eng%20Geol%202011.pdf</a></div>
 </div>
 <div id="ref-lekner1988" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[6] </div><div class="csl-right-inline">J. Lekner and M. C. Dorf, <span>“Why some things are darker when wet,”</span> <em>Applied Optics</em>, vol. 27, no. 7, 1988, Available: <a href="https://opg.optica.org/abstract.cfm?URI=ao-27-7-1278">https://opg.optica.org/abstract.cfm?URI=ao-27-7-1278</a></div>
@@ -1088,6 +1104,38 @@ div.csl-indent {
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
