@@ -26,7 +26,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -48,7 +68,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c663d41b43cbe0eb00e87a76396caec3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-6dd6e6706e21cf2a1e9efd8cfbfe4482.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -373,7 +393,8 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Wetnessing of materials involves multiple textures working together — Base Color, Roughness, Normal Map.</p>
-<p>Adding wetness doesn’t mean adding a constant fill with lower roughness, it must have variety to actually feel wet and believable, otherwise you get plastic instead.</p>
+<p>Adding wetness doesn’t mean adding a constant fill with lower roughness, it must have variety to actually feel wet and believable, otherwise you get plastic everywhere instead.</p>
+<p>Implementing wetness as a generic function working the same way on every material is a mistake that reduces overall visual quality and believability of the scene.</p>
 <p>Different surfaces are accumulating wetness differently and will look differently. Some absorb water and they are less reflective than materials that don’t absorb. Many materials also appear darker when they are wet, because the water reduces the amount of diffuse reflection.</p>
 <section id="wet-versus-water-on-top" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="wet-versus-water-on-top"><span class="header-section-number">9.1</span> Wet versus water-on-top</h2>
@@ -382,19 +403,21 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Absorbed water</strong> (Wetness): water enters the pores. Base Color gets darker, roughness drops a little. Strength depends on porosity.</li>
 <li><strong>Surface film</strong> (WaterFilm): water sits on top. Roughness goes toward water, and small normal detail is flattened. Does not depend on porosity.</li>
 </ul>
-<p>A dry sandstone wall after light rain has Wetness high and WaterFilm near zero. A glazed tile has almost no Wetness but a strong WaterFilm.</p>
+<p>A dry sandstone wall after light rain has Wetness high and WaterFilm near zero. A glazed tile has almost no Wetness but a strong WaterFilm. A thin water film also levels out microscopic roughness and pulls loose fibers closer together, reducing diffuse scattering.</p>
 </section>
 <section id="why-wet-surfaces-darken-but-not-all" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="why-wet-surfaces-darken-but-not-all"><span class="header-section-number">9.2</span> Why wet surfaces darken (but not all)</h2>
-<p>Wet surfaces darken mainly because water traps light inside the material and reduces surface glare</p>
-<p>Glass, polished stone, metal and paint have no pores and no rough multiple-scattering path, so there is nothing for the water to fill. Only the thin film matters. [L3a]</p>
+<p>Wet surfaces darken mainly because water <strong>traps light inside</strong> the material and reduces surface glare. Water has a higher refractive index (~1.33) than air (~1.00). Light that bounces off the material and hits the water–air boundary at a shallow enough angle gets reflected back into the liquid and material instead of escaping.</p>
+<p>Rough, porous, or light-colored surfaces (concrete, sand, stone, wood, denim, textile) show the strongest darkening because dry air pockets scatter lots of light and light-colored surfaces normally reflect most of it.</p>
+<p>Already smooth, glossy, or very dark surfaces change much less — a glossy surface already reflects mostly from its outer face, and a near-black surface already absorbs light when dry.</p>
+<p>Glass, polished stone, metal and paint have no pores and no rough multiple-scattering path, so there is nothing for the water to fill. Only the thin film matters. <span class="citation" data-cites="lagarde2013a"><a href="../../references.html#ref-lagarde2013a" role="doc-biblioref">[1]</a></span></p>
 </section>
 <section id="porosity" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="porosity"><span class="header-section-number">9.3</span> Porosity</h2>
 <p>In addition to roughness, you can also add <strong>porosity</strong> parameter to control the surface behavior, driving weather and aging effects. You can read more about wetness and porosity here:</p>
 <section id="porosity-per-surface-type-artist-values" class="level3" data-number="9.3.1">
 <h3 data-number="9.3.1" class="anchored" data-anchor-id="porosity-per-surface-type-artist-values"><span class="header-section-number">9.3.1</span> Porosity per surface type (artist values)</h3>
-<p>Lagarde states that his porosity is not a physical parameter. It is an artist value that scales the darkening. [L3b] The table maps surfaces to a starting 0–1 value. I used roughly open porosity ÷ 40%, clamped to 0–1, then rounded.</p>
+<p>Lagarde states that his porosity is not a physical parameter. It is an artist value that scales the darkening. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span> The table maps surfaces to a starting 0–1 value. I used roughly open porosity ÷ 40%, clamped to 0–1, then rounded.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -412,42 +435,52 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>Fired brick</td>
 <td>0.8</td>
-<td>32.6% [KUL], high capillarity</td>
+<td>32.6% <span class="citation" data-cites="feng2021"><a href="../../references.html#ref-feng2021" role="doc-biblioref">[3]</a></span>, high capillarity</td>
 </tr>
 <tr class="even">
 <td>Soft limestone, sandstone</td>
-<td>0.5–0.8</td>
-<td>19–33% [MOL]</td>
+<td>0.45–0.85</td>
+<td>18–33% <span class="citation" data-cites="molina2011"><a href="../../references.html#ref-molina2011" role="doc-biblioref">[4]</a></span></td>
 </tr>
 <tr class="odd">
 <td>Concrete</td>
 <td>0.6</td>
-<td>25% [L3a]</td>
+<td>25% <span class="citation" data-cites="lagarde2013a"><a href="../../references.html#ref-lagarde2013a" role="doc-biblioref">[1]</a></span>, a typical value quoted by Lagarde, not a measurement of one mix</td>
 </tr>
 <tr class="even">
-<td>Asphalt</td>
-<td>0.65</td>
-<td>Lagarde example factor [L3b]; porosity itself [unverified]</td>
+<td>Sand</td>
+<td>0.6–1.0</td>
+<td>25% <span class="citation" data-cites="lagarde2013a"><a href="../../references.html#ref-lagarde2013a" role="doc-biblioref">[1]</a></span> to 42.5% <span class="citation" data-cites="pan2025"><a href="../../references.html#ref-pan2025" role="doc-biblioref">[5]</a></span>; measured darkening 0.5 <span class="citation" data-cites="lekner1988"><a href="../../references.html#ref-lekner1988" role="doc-biblioref">[6]</a></span></td>
 </tr>
 <tr class="odd">
-<td>Raw wood</td>
-<td>0.5</td>
-<td>[unverified]</td>
+<td>Clay</td>
+<td>1.0</td>
+<td>40–50% <span class="citation" data-cites="lagarde2013a"><a href="../../references.html#ref-lagarde2013a" role="doc-biblioref">[1]</a></span></td>
 </tr>
 <tr class="even">
-<td>Sand, soil, clay</td>
-<td>0.7–1.0</td>
-<td>25–50% [L3a]; sand measured darkening 0.5 [LD]</td>
+<td>Granite</td>
+<td>0.0–0.15</td>
+<td>0.3–6.5% connected porosity, fresh to heavily altered <span class="citation" data-cites="stanek2019"><a href="../../references.html#ref-stanek2019" role="doc-biblioref">[7]</a></span></td>
 </tr>
 <tr class="odd">
-<td>Dense stone (marble, polished granite)</td>
-<td>0.0–0.1</td>
-<td>0.6% marble [USGS]; granite [unverified]</td>
+<td>Marble</td>
+<td>0.0–0.05</td>
+<td>0.6% <span class="citation" data-cites="manger1963"><a href="../../references.html#ref-manger1963" role="doc-biblioref">[8]</a></span></td>
 </tr>
 <tr class="even">
-<td>Painted or sealed surfaces, plastic</td>
+<td>Asphalt (dense-graded)</td>
+<td>0.1–0.2</td>
+<td>3–8% air voids <span class="citation" data-cites="txdot-compaction"><a href="../../references.html#ref-txdot-compaction" role="doc-biblioref">[9]</a></span>. Air voids are not the same as open, water-reachable porosity, so raise the value if it looks too dry</td>
+</tr>
+<tr class="odd">
+<td>Wood</td>
+<td>tune by eye</td>
+<td>60–70% void volume <span class="citation" data-cites="durbak-wood"><a href="../../references.html#ref-durbak-wood" role="doc-biblioref">[10]</a></span>, but it is mostly cell cavities, so the ÷ 40% rule does not apply</td>
+</tr>
+<tr class="even">
+<td>Glass, paint</td>
 <td>0</td>
-<td>no open pores</td>
+<td>no pores, only the film matters <span class="citation" data-cites="lagarde2013a"><a href="../../references.html#ref-lagarde2013a" role="doc-biblioref">[1]</a></span></td>
 </tr>
 <tr class="odd">
 <td>Metal</td>
@@ -459,18 +492,18 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="shader-implementation-step-by-step" class="level3" data-number="9.3.2">
 <h3 data-number="9.3.2" class="anchored" data-anchor-id="shader-implementation-step-by-step"><span class="header-section-number">9.3.2</span> Shader implementation: step by step</h3>
-<p>The model follows Lagarde [L3b]:</p>
+<p>The model follows Lagarde <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span>:</p>
 <ol type="1">
-<li><strong>Effective porosity</strong> = <code>Porosity × (1 − Metallic)</code>. Metals do not absorb. [L3b]</li>
-<li><strong>Darkening factor</strong> = <code>lerp(1, DarkeningFloor, PorosityEff)</code>. Lagarde uses 0.2 as the floor [L3b]. This might be too dark for in-game materials, so I keep it at 0.5 instead.</li>
+<li><strong>Effective porosity</strong> = <code>Porosity × (1 − Metallic)</code>. Metals do not absorb. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span></li>
+<li><strong>Darkening factor</strong> = <code>lerp(1, DarkeningFloor, PorosityEff)</code>. Lagarde uses 0.2 as the floor <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span>. This might be too dark for in-game materials, so I keep it at 0.5 instead.</li>
 <li><strong>Wet factor</strong> = <code>lerp(1, factor, Wetness)</code>.</li>
 <li><strong>Base Color out</strong> = <code>Base Color × wet factor</code>.</li>
-<li><strong>Roughness (absorbed)</strong>: <code>Roughness × lerp(1, factor, RoughnessBoost × Wetness)</code>. With RoughnessBoost 0.5 this matches Lagarde’s gloss formula if Gloss = 1 − Roughness. [L3b]</li>
-<li><strong>Roughness (film)</strong>: lerp toward WaterRoughness (default 0.02) by WaterFilm. Water F0 is 0.02 (n = 1.33). [L3b]</li>
-<li><strong>Normal</strong>: lerp toward the geometry normal (0,0,1 in tangent space) by WaterFilm, then normalize. Lagarde blends toward the vertex normal by accumulated water. [L3b]</li>
-<li><strong>Drying</strong>: fade Wetness and WaterFilm over time, about one minute in Lagarde’s example. [L3b]</li>
+<li><strong>Roughness (absorbed)</strong>: <code>Roughness × lerp(1, factor, RoughnessBoost × Wetness)</code>. With RoughnessBoost 0.5 this matches Lagarde’s gloss formula if Gloss = 1 − Roughness. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span></li>
+<li><strong>Roughness (film)</strong>: lerp toward WaterRoughness (default 0.02) by WaterFilm. Water F0 is 0.02 (n = 1.33). <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span></li>
+<li><strong>Normal</strong>: lerp toward the geometry normal (0,0,1 in tangent space) by WaterFilm, then normalize. Lagarde blends toward the vertex normal by accumulated water. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span></li>
+<li><strong>Drying</strong>: fade Wetness and WaterFilm over time, about one minute in Lagarde’s example. <span class="citation" data-cites="lagarde2013b"><a href="../../references.html#ref-lagarde2013b" role="doc-biblioref">[2]</a></span></li>
 </ol>
-<p><em>Note: Lagarde’s lerp(1, 0.2, Porosity) gives a factor of 0.2 at full porosity, so full wetness at porosity 1 can darken to 20% of the dry color. That is stronger than the measured 0.5–0.6. [LD] If your surfaces look too dark, raise DarkeningFloor.</em></p>
+<p><em>Note: Lagarde’s lerp(1, 0.2, Porosity) gives a factor of 0.2 at full porosity, so full wetness at porosity 1 can darken to 20% of the dry color. That is stronger than the measured 0.5–0.6. <span class="citation" data-cites="lekner1988"><a href="../../references.html#ref-lekner1988" role="doc-biblioref">[6]</a></span> If your surfaces look too dark, raise DarkeningFloor.</em></p>
 </section>
 </section>
 <section id="water-drips-and-drops" class="level2" data-number="9.4">
@@ -478,6 +511,38 @@ ul.task-list li input[type="checkbox"] {
 <p>The water dripping adds extra nice touch for the rainy scenes, making them much more alive.</p>
 
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-lagarde2013a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Lagarde, <span>“Water drop 3a: Physically based wet surfaces.”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://seblagarde.wordpress.com/2013/03/19/water-drop-3a-physically-based-wet-surfaces/">https://seblagarde.wordpress.com/2013/03/19/water-drop-3a-physically-based-wet-surfaces/</a></div>
+</div>
+<div id="ref-lagarde2013b" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">S. Lagarde, <span>“Water drop 3b: Physically based wet surfaces.”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/">https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/</a></div>
+</div>
+<div id="ref-feng2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">C. Feng and H. Janssen, <span>“Hygric properties of porous building materials (<span>VII</span>): Full-range benchmark characterizations of three materials.”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://lirias.kuleuven.be/retrieve/620931">https://lirias.kuleuven.be/retrieve/620931</a></div>
+</div>
+<div id="ref-molina2011" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">E. Molina <em>et al.</em>, <span>“The pore system of sedimentary rocks as a key factor in the durability of building materials,”</span> <em>Engineering Geology</em>, vol. 118, pp. 110–121, 2011, Available: <a href="https://www.ugr.es/~grupo179/pdf/Eng%20Geol%202011.pdf">https://www.ugr.es/~grupo179/pdf/Eng%20Geol%202011.pdf</a></div>
+</div>
+<div id="ref-pan2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">G. Pan, Y. Cui, J. Yang, and B. Wang, <span>“A micro-ellipsoid model for wet porous materials rendering (<span class="nocase">arXiv</span>:2401.15628, first posted as <span>WetSpongeCake</span>).”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://arxiv.org/abs/2401.15628">https://arxiv.org/abs/2401.15628</a></div>
+</div>
+<div id="ref-lekner1988" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">J. Lekner and M. C. Dorf, <span>“Why some things are darker when wet,”</span> <em>Applied Optics</em>, vol. 27, no. 7, 1988, Available: <a href="https://opg.optica.org/abstract.cfm?URI=ao-27-7-1278">https://opg.optica.org/abstract.cfm?URI=ao-27-7-1278</a></div>
+</div>
+<div id="ref-stanek2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">M. Staňěk and Y. Géraud, <span>“Granite microporosity changes due to fracturing and alteration: Secondary mineral phases as proxies for porosity and permeability estimation,”</span> <em>Solid Earth</em>, vol. 10, no. 1, pp. 251–274, 2019, Available: <a href="https://doi.org/10.5194/se-10-251-2019">https://doi.org/10.5194/se-10-251-2019</a></div>
+</div>
+<div id="ref-manger1963" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">G. E. Manger, <span>“Porosity and bulk density of sedimentary rocks,”</span> U.S. Geological Survey, Bulletin 1144-E, 1963. Available: <a href="https://pubs.usgs.gov/bul/1144e/report.pdf">https://pubs.usgs.gov/bul/1144e/report.pdf</a></div>
+</div>
+<div id="ref-txdot-compaction" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">Texas Department of Transportation, <span>“Flexible pavement construction manual: Compaction importance.”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://www.txdot.gov/manuals/mnt/pdm/flexible_pavement_construction/compaction-i1023495/compaction_importance-i1050717.html">https://www.txdot.gov/manuals/mnt/pdm/flexible_pavement_construction/compaction-i1023495/compaction_importance-i1050717.html</a></div>
+</div>
+<div id="ref-durbak-wood" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">I. Durbak <em>et al.</em>, <span>“Wood.”</span> Accessed: Dec. 13, 2026. [Online]. Available: <a href="https://www.fpl.fs.usda.gov/documnts/pdf2007/fpl_2007_kretschmann001.pdf">https://www.fpl.fs.usda.gov/documnts/pdf2007/fpl_2007_kretschmann001.pdf</a></div>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
