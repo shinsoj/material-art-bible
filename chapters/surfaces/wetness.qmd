@@ -2,7 +2,9 @@
 
 Wetnessing of materials involves multiple textures working together — Base Color, Roughness, Normal Map.
 
-Adding wetness doesn’t mean adding a constant fill with lower roughness, it must have variety to actually feel wet and believable, otherwise you get plastic instead.
+Adding wetness doesn’t mean adding a constant fill with lower roughness, it must have variety to actually feel wet and believable, otherwise you get plastic everywhere instead.
+
+Implementing wetness as a generic function working the same way on every material is a mistake that reduces overall visual quality and believability of the scene.
 
 Different surfaces are accumulating wetness differently and will look differently. Some absorb water and they are less reflective than materials that don’t absorb. Many materials also appear darker when they are wet, because the water reduces the amount of diffuse reflection.
 
@@ -13,13 +15,17 @@ Two different things happen and they need two different controls:
 - **Absorbed water** (Wetness): water enters the pores. Base Color gets darker, roughness drops a little. Strength depends on porosity.
 - **Surface film** (WaterFilm): water sits on top. Roughness goes toward water, and small normal detail is flattened. Does not depend on porosity.
 
-A dry sandstone wall after light rain has Wetness high and WaterFilm near zero. A glazed tile has almost no Wetness but a strong WaterFilm.
+A dry sandstone wall after light rain has Wetness high and WaterFilm near zero. A glazed tile has almost no Wetness but a strong WaterFilm. A thin water film also levels out microscopic roughness and pulls loose fibers closer together, reducing diffuse scattering. 
 
 ## Why wet surfaces darken (but not all)
 
-Wet surfaces darken mainly because water traps light inside the material and reduces surface glare
+Wet surfaces darken mainly because water **traps light inside** the material and reduces surface glare. Water has a higher refractive index (~1.33) than air (~1.00). Light that bounces off the material and hits the water–air boundary at a shallow enough angle gets reflected back into the liquid and material instead of escaping.
 
-Glass, polished stone, metal and paint have no pores and no rough multiple-scattering path, so there is nothing for the water to fill. Only the thin film matters. [L3a]
+Rough, porous, or light-colored surfaces (concrete, sand, stone, wood,  denim, textile) show the strongest darkening because dry air pockets scatter lots of light and light-colored surfaces normally reflect most of it.
+
+Already smooth, glossy, or very dark surfaces change much less — a glossy surface already reflects mostly from its outer face, and a near-black surface already absorbs light when dry.
+
+Glass, polished stone, metal and paint have no pores and no rough multiple-scattering path, so there is nothing for the water to fill. Only the thin film matters. [@lagarde2013a]
 
 ## Porosity
 
@@ -27,34 +33,37 @@ In addition to roughness, you can also add **porosity** parameter to control the
 
 ### Porosity per surface type (artist values)
 
-Lagarde states that his porosity is not a physical parameter. It is an artist value that scales the darkening. [L3b] The table maps surfaces to a starting 0–1 value. I used roughly open porosity ÷ 40%, clamped to 0–1, then rounded.
+Lagarde states that his porosity is not a physical parameter. It is an artist value that scales the darkening. [@lagarde2013b] The table maps surfaces to a starting 0–1 value. I used roughly open porosity ÷ 40%, clamped to 0–1, then rounded.
 
 | Surface | Start value | Basis |
 | --- | --- | --- |
-| Fired brick | 0.8 | 32.6% [KUL], high capillarity |
-| Soft limestone, sandstone | 0.5–0.8 | 19–33% [MOL] |
-| Concrete | 0.6 | 25% [L3a] |
-| Asphalt | 0.65 | Lagarde example factor [L3b]; porosity itself [unverified] |
-| Raw wood | 0.5 | [unverified] |
-| Sand, soil, clay | 0.7–1.0 | 25–50% [L3a]; sand measured darkening 0.5 [LD] |
-| Dense stone (marble, polished granite) | 0.0–0.1 | 0.6% marble [USGS]; granite [unverified] |
-| Painted or sealed surfaces, plastic | 0 | no open pores |
+| Fired brick | 0.8 | 32.6% [@feng2021], high capillarity |
+| Soft limestone, sandstone | 0.45–0.85 | 18–33% [@molina2011] |
+| Concrete | 0.6 | 25% [@lagarde2013a], a typical value quoted by Lagarde, not a measurement of one mix |
+| Sand | 0.6–1.0 | 25% [@lagarde2013a] to 42.5% [@pan2025]; measured darkening 0.5 [@lekner1988] |
+| Clay | 1.0 | 40–50% [@lagarde2013a] |
+| Granite | 0.0–0.15 | 0.3–6.5% connected porosity, fresh to heavily altered [@stanek2019] |
+| Marble | 0.0–0.05 | 0.6% [@manger1963] |
+| Asphalt (dense-graded) | 0.1–0.2 | 3–8% air voids [@txdot-compaction]. Air voids are not the same as open, water-reachable porosity, so raise the value if it looks too dry |
+| Wood | tune by eye | 60–70% void volume [@durbak-wood], but it is mostly cell cavities, so the ÷ 40% rule does not apply |
+| Glass, paint | 0 | no pores, only the film matters [@lagarde2013a] |
 | Metal | 0 | zeroed by Metallic in the function |
+
 
 ### Shader implementation: step by step
 
-The model follows Lagarde [L3b]:
+The model follows Lagarde [@lagarde2013b]:
 
-1. **Effective porosity** = `Porosity × (1 − Metallic)`. Metals do not absorb. [L3b]
-2. **Darkening factor** = `lerp(1, DarkeningFloor, PorosityEff)`. Lagarde uses 0.2 as the floor [L3b]. This might be too dark for in-game materials, so I keep it at 0.5 instead.
+1. **Effective porosity** = `Porosity × (1 − Metallic)`. Metals do not absorb. [@lagarde2013b]
+2. **Darkening factor** = `lerp(1, DarkeningFloor, PorosityEff)`. Lagarde uses 0.2 as the floor [@lagarde2013b]. This might be too dark for in-game materials, so I keep it at 0.5 instead.
 3. **Wet factor** = `lerp(1, factor, Wetness)`.
 4. **Base Color out** = `Base Color × wet factor`.
-5. **Roughness (absorbed)**: `Roughness × lerp(1, factor, RoughnessBoost × Wetness)`. With RoughnessBoost 0.5 this matches Lagarde's gloss formula if Gloss = 1 − Roughness. [L3b]
-6. **Roughness (film)**: lerp toward WaterRoughness (default 0.02) by WaterFilm. Water F0 is 0.02 (n = 1.33). [L3b]
-7. **Normal**: lerp toward the geometry normal (0,0,1 in tangent space) by WaterFilm, then normalize. Lagarde blends toward the vertex normal by accumulated water. [L3b]
-8. **Drying**: fade Wetness and WaterFilm over time, about one minute in Lagarde's example. [L3b]
+5. **Roughness (absorbed)**: `Roughness × lerp(1, factor, RoughnessBoost × Wetness)`. With RoughnessBoost 0.5 this matches Lagarde's gloss formula if Gloss = 1 − Roughness. [@lagarde2013b]
+6. **Roughness (film)**: lerp toward WaterRoughness (default 0.02) by WaterFilm. Water F0 is 0.02 (n = 1.33). [@lagarde2013b]
+7. **Normal**: lerp toward the geometry normal (0,0,1 in tangent space) by WaterFilm, then normalize. Lagarde blends toward the vertex normal by accumulated water. [@lagarde2013b]
+8. **Drying**: fade Wetness and WaterFilm over time, about one minute in Lagarde's example. [@lagarde2013b]
 
-*Note: Lagarde's lerp(1, 0.2, Porosity) gives a factor of 0.2 at full porosity, so full wetness at porosity 1 can darken to 20% of the dry color. That is stronger than the measured 0.5–0.6. [LD] If your surfaces look too dark, raise DarkeningFloor.*
+*Note: Lagarde's lerp(1, 0.2, Porosity) gives a factor of 0.2 at full porosity, so full wetness at porosity 1 can darken to 20% of the dry color. That is stronger than the measured 0.5–0.6. [@lekner1988] If your surfaces look too dark, raise DarkeningFloor.*
 
 ## Water drips and drops
 

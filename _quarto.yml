@@ -57,7 +57,7 @@ book:
     - appendices/progress.qmd
 
 bibliography: references.bib
-csl: ieee-mab.csl              # IEEE without access dates: [1], [2] ...
+csl: ieee.csl                  # numbered citations: [1], [2] ...
 
 language:
   title-block-published: "Last updated"

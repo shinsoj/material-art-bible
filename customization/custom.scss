@@ -41,3 +41,19 @@
   font-weight: inherit !important;
   opacity: 1 !important;
 }
+
+/* Bibliography entries */
+.csl-bib-body .csl-entry {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.csl-bib-body .csl-left-margin {
+  flex: 0 0 auto;
+  min-width: 2.5rem;
+}
+.csl-bib-body .csl-right-inline {
+  flex: 1 1 auto;
+  margin: 0;
+  overflow-wrap: anywhere;  /* long links wrap instead of overflowing */
+}
