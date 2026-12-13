@@ -25,7 +25,7 @@ The table below is an example comparison of clean steel with the dark finishes (
 
 ### Corrosion differs between metals
 
-Each metal ages differently, and getting that right is a quick way to look knowledgeable:
+Each metal ages differently:
 
 - **Iron and steel.** Red-brown iron oxide (rust). It expands, so it lifts paint, blisters, flakes, and pits the surface. Rust stains run down from the source and bleed onto neighboring surfaces.
 - **Copper, brass, and bronze.** Brown tarnish first, then blue-green verdigris. Patina forms in crevices and where water collects, and it runs in streaks.

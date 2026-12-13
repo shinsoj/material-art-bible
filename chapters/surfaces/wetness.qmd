@@ -1,12 +1,16 @@
 # Wetness {#sec-wetness}
 
+To make a cave of tunnel look humid, you should follow the rules of how each material wettens, and not overuse that. You should have breakups in the roughness to not have a flat looking effect. What actually makes area look wet and humid, is extra detail, like dripping water lines on the walls, moss, lichen, patina. If you have all of that with correct roughness values, scene will feel humid and natural. If you only reduce roughness on everything uniformly, it will look like a plastic cheap backdrop, generic, unnatural and overly glossy.
+
+Research references.
+
 Wetnessing of materials involves multiple textures working together — Base Color, Roughness, Normal Map.
 
-Adding wetness doesn’t mean adding a constant fill with lower roughness, it must have variety to actually feel wet and believable, otherwise you get plastic everywhere instead.
-
-Implementing wetness as a generic function working the same way on every material is a mistake that reduces overall visual quality and believability of the scene.
+Adding wetness doesn’t mean adding a constant fill with lower roughness, it must have variety to actually feel wet and believable, otherwise you get plastic everywhere instead. Implementing wetness as a generic function working the same way on every material is a mistake that reduces overall visual quality and believability of the scene.
 
 Different surfaces are accumulating wetness differently and will look differently. Some absorb water and they are less reflective than materials that don’t absorb. Many materials also appear darker when they are wet, because the water reduces the amount of diffuse reflection.
+
+In addition to changing Roughness and Base Color, you can also add **Porosity** parameter to control the surface behavior more precisely. 
 
 ## Wet versus water-on-top
 
@@ -27,9 +31,11 @@ Already smooth, glossy, or very dark surfaces change much less — a glossy surf
 
 Glass, polished stone, metal and paint have no pores and no rough multiple-scattering path, so there is nothing for the water to fill. Only the thin film matters. [@lagarde2013a]
 
-## Porosity
+## Porosity, saturation and capillarity
 
-In addition to roughness, you can also add **porosity** parameter to control the surface behavior, driving weather and aging effects. You can read more about wetness and porosity here:
+- **Porosity**: how much empty space (pores) a material has. **Open** (effective) porosity is the part connected to the outside, and only that part can take up water. [@lagarde2013a]
+- **Saturation**: how much of that space is filled with a liquid. Wetness in the shader is closest to this. [@pan2025]
+- **Capillarity** is not the same as porosity. Well-connected pores let fluids pass through faster.
 
 ### Porosity per surface type (artist values)
 
@@ -40,7 +46,7 @@ Lagarde states that his porosity is not a physical parameter. It is an artist va
 | Fired brick | 0.8 | 32.6% [@feng2021], high capillarity |
 | Soft limestone, sandstone | 0.45–0.85 | 18–33% [@molina2011] |
 | Concrete | 0.6 | 25% [@lagarde2013a], a typical value quoted by Lagarde, not a measurement of one mix |
-| Sand | 0.6–1.0 | 25% [@lagarde2013a] to 42.5% [@pan2025]; measured darkening 0.5 [@lekner1988] |
+| Sand | 0.6–1.0 | 25% [@lagarde2013a]; measured darkening 0.5 [@lekner1988] |
 | Clay | 1.0 | 40–50% [@lagarde2013a] |
 | Granite | 0.0–0.15 | 0.3–6.5% connected porosity, fresh to heavily altered [@stanek2019] |
 | Marble | 0.0–0.05 | 0.6% [@manger1963] |
@@ -49,6 +55,7 @@ Lagarde states that his porosity is not a physical parameter. It is an artist va
 | Glass, paint | 0 | no pores, only the film matters [@lagarde2013a] |
 | Metal | 0 | zeroed by Metallic in the function |
 
+Porosity can also come from a texture mask, for example a rougher, less worn area. 
 
 ### Shader implementation: step by step
 
@@ -59,12 +66,15 @@ The model follows Lagarde [@lagarde2013b]:
 3. **Wet factor** = `lerp(1, factor, Wetness)`.
 4. **Base Color out** = `Base Color × wet factor`.
 5. **Roughness (absorbed)**: `Roughness × lerp(1, factor, RoughnessBoost × Wetness)`. With RoughnessBoost 0.5 this matches Lagarde's gloss formula if Gloss = 1 − Roughness. [@lagarde2013b]
-6. **Roughness (film)**: lerp toward WaterRoughness (default 0.02) by WaterFilm. Water F0 is 0.02 (n = 1.33). [@lagarde2013b]
+6. **Roughness (film)**: lerp toward WaterRoughness (default 0.02) by WaterFilm. Water F0 is 0.02 (n = 1.33).
 7. **Normal**: lerp toward the geometry normal (0,0,1 in tangent space) by WaterFilm, then normalize. Lagarde blends toward the vertex normal by accumulated water. [@lagarde2013b]
 8. **Drying**: fade Wetness and WaterFilm over time, about one minute in Lagarde's example. [@lagarde2013b]
 
-*Note: Lagarde's lerp(1, 0.2, Porosity) gives a factor of 0.2 at full porosity, so full wetness at porosity 1 can darken to 20% of the dry color. That is stronger than the measured 0.5–0.6. [@lekner1988] If your surfaces look too dark, raise DarkeningFloor.*
+*Note: Lagarde's lerp(1, 0.2, Porosity) gives a factor of 0.2 at full porosity, so full wetness at porosity 1 can darken to 20% of the dry color. Two measured points exist: sand 0.50 and black mold 0.60 [@lekner1988]. Treat the floor as a tuning value. If your surfaces look too dark, raise DarkeningFloor.*
 
-## Water drips and drops
+![MF_WetnessPorosity](../../images/wetness/mf-wetness-porosity.png)
+
+## Puddles, drips and drops
 
 The water dripping adds extra nice touch for the rainy scenes, making them much more alive.
+
