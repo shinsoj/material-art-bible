@@ -395,17 +395,17 @@ div.csl-indent {
 </header>
 
 
-<p>To make a cave of tunnel look humid, you should follow the rules of how each material wettens, and not overuse that. You should have breakups in the roughness to not have a flat looking effect. What actually makes area look wet and humid, is extra detail, like dripping water lines on the walls, moss, lichen, patina. If you have all of that with correct roughness values, scene will feel humid and natural. If you only reduce roughness on everything uniformly, it will look like a plastic cheap backdrop, generic, unnatural and overly glossy.</p>
+<p>To make a cave or tunnel look humid, you should follow the rules of how each material wettens. Wetnessing of materials involves multiple textures working together — Base Color, Roughness, Normal Map.</p>
 <p>Research references.</p>
-<p>Wetnessing of materials involves multiple textures working together — Base Color, Roughness, Normal Map.</p>
 <p>Adding wetness doesn’t mean adding a constant fill with lower roughness, it must have variety to actually feel wet and believable, otherwise you get plastic everywhere instead. Implementing wetness as a generic function working the same way on every material is a mistake that reduces overall visual quality and believability of the scene.</p>
+<p>You should have breakups in the roughness to not have a flat looking effect. What actually makes area look wet and humid, is extra detail, like dripping water lines on the walls, moss, lichen, patina. If you have all of that with correct roughness values, scene will feel humid and natural. If you only reduce roughness on everything uniformly, it will look like a plastic cheap backdrop, generic, unnatural and overly glossy.</p>
 <p>Different surfaces are accumulating wetness differently and will look differently. Some absorb water and they are less reflective than materials that don’t absorb. Many materials also appear darker when they are wet, because the water reduces the amount of diffuse reflection.</p>
 <p>In addition to changing Roughness and Base Color, you can also add <strong>Porosity</strong> parameter to control the surface behavior more precisely.</p>
 <section id="wet-versus-water-on-top" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="wet-versus-water-on-top"><span class="header-section-number">9.1</span> Wet versus water-on-top</h2>
 <p>Two different things happen and they need two different controls:</p>
 <ul>
-<li><strong>Absorbed water</strong> (Wetness): water enters the pores. Base Color gets darker, roughness drops a little. Strength depends on porosity.</li>
+<li><strong>Absorbed water</strong> (Wetness): water enters the pores. Base Color gets darker, roughness drops. Strength depends on porosity.</li>
 <li><strong>Surface film</strong> (WaterFilm): water sits on top. Roughness goes toward water, and small normal detail is flattened. Does not depend on porosity.</li>
 </ul>
 <p>A dry sandstone wall after light rain has Wetness high and WaterFilm near zero. A glazed tile has almost no Wetness but a strong WaterFilm. A thin water film also levels out microscopic roughness and pulls loose fibers closer together, reducing diffuse scattering.</p>
@@ -422,7 +422,7 @@ div.csl-indent {
 <ul>
 <li><strong>Porosity</strong>: how much empty space (pores) a material has. <strong>Open</strong> (effective) porosity is the part connected to the outside, and only that part can take up water. <span class="citation" data-cites="lagarde2013a"><a href="../../references.html#ref-lagarde2013a" role="doc-biblioref">[1]</a></span></li>
 <li><strong>Saturation</strong>: how much of that space is filled with a liquid. Wetness in the shader is closest to this. <span class="citation" data-cites="pan2025"><a href="../../references.html#ref-pan2025" role="doc-biblioref">[2]</a></span></li>
-<li><strong>Capillarity</strong> is not the same as porosity. Well-connected pores let fluids pass through faster.</li>
+<li><strong>Capillarity</strong> is not the same as porosity. Fine pores are pulling liquid higher and requiring more pressure to push it out, while bigger pores drain faster but pull less.</li>
 </ul>
 <section id="porosity-per-surface-type-artist-values" class="level3" data-number="9.3.1">
 <h3 data-number="9.3.1" class="anchored" data-anchor-id="porosity-per-surface-type-artist-values"><span class="header-section-number">9.3.1</span> Porosity per surface type (artist values)</h3>
