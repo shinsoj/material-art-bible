@@ -1,12 +1,12 @@
 # Wetness {#sec-wetness}
 
-To make a cave of tunnel look humid, you should follow the rules of how each material wettens, and not overuse that. You should have breakups in the roughness to not have a flat looking effect. What actually makes area look wet and humid, is extra detail, like dripping water lines on the walls, moss, lichen, patina. If you have all of that with correct roughness values, scene will feel humid and natural. If you only reduce roughness on everything uniformly, it will look like a plastic cheap backdrop, generic, unnatural and overly glossy.
+To make a cave or tunnel look humid, you should follow the rules of how each material wettens. Wetnessing of materials involves multiple textures working together — Base Color, Roughness, Normal Map. 
 
 Research references.
 
-Wetnessing of materials involves multiple textures working together — Base Color, Roughness, Normal Map.
-
 Adding wetness doesn’t mean adding a constant fill with lower roughness, it must have variety to actually feel wet and believable, otherwise you get plastic everywhere instead. Implementing wetness as a generic function working the same way on every material is a mistake that reduces overall visual quality and believability of the scene.
+
+You should have breakups in the roughness to not have a flat looking effect. What actually makes area look wet and humid, is extra detail, like dripping water lines on the walls, moss, lichen, patina. If you have all of that with correct roughness values, scene will feel humid and natural. If you only reduce roughness on everything uniformly, it will look like a plastic cheap backdrop, generic, unnatural and overly glossy.
 
 Different surfaces are accumulating wetness differently and will look differently. Some absorb water and they are less reflective than materials that don’t absorb. Many materials also appear darker when they are wet, because the water reduces the amount of diffuse reflection.
 
@@ -16,7 +16,7 @@ In addition to changing Roughness and Base Color, you can also add **Porosity** 
 
 Two different things happen and they need two different controls:
 
-- **Absorbed water** (Wetness): water enters the pores. Base Color gets darker, roughness drops a little. Strength depends on porosity.
+- **Absorbed water** (Wetness): water enters the pores. Base Color gets darker, roughness drops. Strength depends on porosity.
 - **Surface film** (WaterFilm): water sits on top. Roughness goes toward water, and small normal detail is flattened. Does not depend on porosity.
 
 A dry sandstone wall after light rain has Wetness high and WaterFilm near zero. A glazed tile has almost no Wetness but a strong WaterFilm. A thin water film also levels out microscopic roughness and pulls loose fibers closer together, reducing diffuse scattering. 
@@ -35,7 +35,7 @@ Glass, polished stone, metal and paint have no pores and no rough multiple-scatt
 
 - **Porosity**: how much empty space (pores) a material has. **Open** (effective) porosity is the part connected to the outside, and only that part can take up water. [@lagarde2013a]
 - **Saturation**: how much of that space is filled with a liquid. Wetness in the shader is closest to this. [@pan2025]
-- **Capillarity** is not the same as porosity. Well-connected pores let fluids pass through faster.
+- **Capillarity** is not the same as porosity. Fine pores are pulling liquid higher and requiring more pressure to push it out, while bigger pores drain faster but pull less.
 
 ### Porosity per surface type (artist values)
 

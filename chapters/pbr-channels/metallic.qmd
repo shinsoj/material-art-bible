@@ -8,6 +8,16 @@ aliases:
 A surface is either a conductor or it isn’t. A good metalness map is mostly black and white, with crisp transitions. Nothing travels inside the material and comes back out somewhere else, which is the reason metals have **no diffuse and no subsurface scattering**. 
 That's why they are so sensitive to wrong lighting setup, and look dead and plastic when reflections are weak or entirely wrong.
 
+Difference between metal and non-metal materials:
+
+|  | Non-metal (Metallic 0) | Metal (Metallic 1) |
+| --- | --- | --- |
+| Where F0 comes from | Specular | Base Color. The Specular input has no effect on F0 |
+| Color of F0 | Gray (one value for all three channels) | Tinted (gold is yellow, copper is orange, etc) |
+| Diffuse | Base Color | None |
+| F90 (reflectance at the grazing edge) | White (1.0) | White (1.0) |
+
+
 ## Base color is the color of the reflection
 
 Base color in metals is the reflectance: how much light the surface reflects at each wavelength when you look straight at it. That is why metals sit in a narrow band on top of the range and Specular is not used.
@@ -34,11 +44,11 @@ Metallic map decides what Base Color does:
 | Chromium | $\textcolor{#C4C5C4}{\rule{2.5em}{1em}}$ | 0.550, 0.556, 0.554 | 196, 197, 196 | #C4C5C4 |
 | Titanium | $\textcolor{#C2BBB3}{\rule{2.5em}{1em}}$ | 0.542, 0.497, 0.449 | 194, 187, 179 | #C2BBB3 |
 
-*Sources: Epic Games, “Physically Based Materials” (Unreal Engine documentation); Adobe, “Metal material references” for the Adobe Standard Material. sRGB values are converted from linear with the exact sRGB formula. The two sources measure some metals differently (Adobe lists iron at about 0.90 linear, for example), so don’t mix their values for the same metal.*
+*Sources: Epic Games, “Physically Based Materials” (Unreal Engine documentation); Adobe, “Metal material references” for the Adobe Standard Material. sRGB values are converted from linear with the exact sRGB formula. The two sources measure some metals differently (Adobe lists iron at about 0.90 linear, for example).*
 
-The color comes from how the electrons respond to each wavelength. Silver and aluminum reflect fairly evenly across the visible range. Gold absorbs more at the blue end, and copper absorbs more of the blue and part of the green, so both reflect warm colors. That is why base color for a metal is really a reflectance curve.
+The color comes from how the electrons respond to each wavelength. Silver and aluminum reflect fairly evenly across the visible range. Gold absorbs more at the blue end, and copper absorbs more of the blue and part of the green, so both reflect warm colors.
 
-Below you can compare the reflectance of metals with a default non-metal surface. The color of a metal washes out only at the edge of the silhouette.
+Below you can compare the reflectance of metals with a default non-metal surface. The color of a metal washes out at the edge of the silhouette.
 
 ::: {.content-visible when-format="html"}
 ::: {#fig-metal-fresnel}
