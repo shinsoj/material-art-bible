@@ -2,6 +2,15 @@
 
 Book is currently WIP, weekly updates are planned.
 
+This book is written as a production-focused practitioner’s handbook with technical reference sections you can return during your work. Rather than simply documenting what Unreal Engine’s tools do — which official documentation already covers — this guide focuses on *how* and *why* to use them to build believable, shipping-ready materials.
+
+
+Who this book is for:
+
+- Material & Environment Artists
+- Look-Dev & Technical Artists
+- 3D Generalists
+
 ## License {.unnumbered}
 
 Text and original images are licensed under

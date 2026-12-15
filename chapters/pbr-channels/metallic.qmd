@@ -15,7 +15,7 @@ Difference between metal and non-metal materials:
 | Where F0 comes from | Specular | Base Color. The Specular input has no effect on F0 |
 | Color of F0 | Gray (one value for all three channels) | Tinted (gold is yellow, copper is orange, etc) |
 | Diffuse | Base Color | None |
-| F90 (reflectance at the grazing edge) | White (1.0) | White (1.0) |
+| F90 | White (1.0) | White (1.0) |
 
 
 ## Base color is the color of the reflection
