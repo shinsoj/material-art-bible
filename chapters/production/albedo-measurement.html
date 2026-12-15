@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -423,16 +388,17 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#formulas" id="toc-formulas" class="nav-link active" data-scroll-target="#formulas"><span class="header-section-number">20.1</span> Formulas</a>
+  <li><a href="#field-measurement-step-by-step" id="toc-field-measurement-step-by-step" class="nav-link active" data-scroll-target="#field-measurement-step-by-step"><span class="header-section-number">20.1</span> Field Measurement Step-by-Step</a>
   <ul class="collapse">
   <li><a href="#optional-cross-calibration-offset-delta_textcal" id="toc-optional-cross-calibration-offset-delta_textcal" class="nav-link" data-scroll-target="#optional-cross-calibration-offset-delta_textcal"><span class="header-section-number">20.1.1</span> (Optional) Cross-Calibration Offset (<span class="math inline">\Delta_{\text{cal}}</span>)</a></li>
-  <li><a href="#convert-lux-to-incident-ev-iso-100" id="toc-convert-lux-to-incident-ev-iso-100" class="nav-link" data-scroll-target="#convert-lux-to-incident-ev-iso-100"><span class="header-section-number">20.1.2</span> Convert Lux to Incident EV (ISO 100)</a></li>
-  <li><a href="#calibrated-surface-albedo" id="toc-calibrated-surface-albedo" class="nav-link" data-scroll-target="#calibrated-surface-albedo"><span class="header-section-number">20.1.3</span> Calibrated Surface Albedo</a></li>
-  <li><a href="#wet-vs.-dry-albedo-shift" id="toc-wet-vs.-dry-albedo-shift" class="nav-link" data-scroll-target="#wet-vs.-dry-albedo-shift"><span class="header-section-number">20.1.4</span> Wet vs.&nbsp;Dry Albedo Shift</a></li>
+  <li><a href="#record-data" id="toc-record-data" class="nav-link" data-scroll-target="#record-data"><span class="header-section-number">20.1.2</span> Record data</a></li>
+  <li><a href="#uneven-surfaces" id="toc-uneven-surfaces" class="nav-link" data-scroll-target="#uneven-surfaces"><span class="header-section-number">20.1.3</span> Uneven surfaces</a></li>
   </ul></li>
-  <li><a href="#field-measurement-step-by-step" id="toc-field-measurement-step-by-step" class="nav-link" data-scroll-target="#field-measurement-step-by-step"><span class="header-section-number">20.2</span> Field Measurement Step-by-Step</a>
+  <li><a href="#formulas" id="toc-formulas" class="nav-link" data-scroll-target="#formulas"><span class="header-section-number">20.2</span> Formulas</a>
   <ul class="collapse">
-  <li><a href="#uneven-surfaces-measurement" id="toc-uneven-surfaces-measurement" class="nav-link" data-scroll-target="#uneven-surfaces-measurement"><span class="header-section-number">20.2.1</span> Uneven surfaces measurement</a></li>
+  <li><a href="#convert-lux-to-incident-ev-iso-100" id="toc-convert-lux-to-incident-ev-iso-100" class="nav-link" data-scroll-target="#convert-lux-to-incident-ev-iso-100"><span class="header-section-number">20.2.1</span> Convert Lux to Incident EV (ISO 100)</a></li>
+  <li><a href="#calibrated-surface-albedo" id="toc-calibrated-surface-albedo" class="nav-link" data-scroll-target="#calibrated-surface-albedo"><span class="header-section-number">20.2.2</span> Calibrated Surface Albedo</a></li>
+  <li><a href="#wet-vs.-dry-albedo-shift" id="toc-wet-vs.-dry-albedo-shift" class="nav-link" data-scroll-target="#wet-vs.-dry-albedo-shift"><span class="header-section-number">20.2.3</span> Wet vs.&nbsp;Dry Albedo Shift</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -460,11 +426,22 @@ window.Quarto = {
 
 
 <p>To gather your own references, you need a light meter with incident and reflected metering.</p>
-<p>In short:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Incident <span class="op">=</span> Light Arriving</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Reflected <span class="op">=</span> Light Bouncing Back</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Reflected <span class="op">-</span> Incident <span class="op">=</span> Surface Reflectivity <span class="op">(</span>Albedo<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In more detail:</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Reflected - Incident = Albedo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Incident</strong> = Light Arriving<br>
+<strong>Reflected</strong> = Light Bouncing Back<br>
+<strong>Albedo</strong> = Surface Reflectivity = Reflected - Incident</p>
+</div>
+</div>
+<p>Incident vs.&nbsp;Reflected Metering:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -491,8 +468,8 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<section id="formulas" class="level2" data-number="20.1">
-<h2 data-number="20.1" class="anchored" data-anchor-id="formulas"><span class="header-section-number">20.1</span> Formulas</h2>
+<section id="field-measurement-step-by-step" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="field-measurement-step-by-step"><span class="header-section-number">20.1</span> Field Measurement Step-by-Step</h2>
 <section id="optional-cross-calibration-offset-delta_textcal" class="level3" data-number="20.1.1">
 <h3 data-number="20.1.1" class="anchored" data-anchor-id="optional-cross-calibration-offset-delta_textcal"><span class="header-section-number">20.1.1</span> (Optional) Cross-Calibration Offset (<span class="math inline">\Delta_{\text{cal}}</span>)</h3>
 <p>Do this step if you’re using separate devices (one with incident and other with reflected metering), to eliminate factory bias between the sensors. Measure a reference surface under diffused overcast light or indoor overhead lighting.</p>
@@ -511,49 +488,20 @@ window.Quarto = {
 \Delta_{\text{cal}} = \text{EV}_{\text{reflected (gray)}} - \text{EV}_{\text{incident}}
 </span></p>
 </section>
-<section id="convert-lux-to-incident-ev-iso-100" class="level3" data-number="20.1.2">
-<h3 data-number="20.1.2" class="anchored" data-anchor-id="convert-lux-to-incident-ev-iso-100"><span class="header-section-number">20.1.2</span> Convert Lux to Incident EV (ISO 100)</h3>
-<p>If your device shows Lux, and not EV, you can conver it. Using the standard Sekonic incident calibration constant (<span class="math inline">C = 2.5</span>) here:</p>
-<p><span class="math display">
-\text{EV}_{\text{incident}} = \log_2\left(\frac{\text{Lux}}{2.5}\right)
-</span></p>
-</section>
-<section id="calibrated-surface-albedo" class="level3" data-number="20.1.3">
-<h3 data-number="20.1.3" class="anchored" data-anchor-id="calibrated-surface-albedo"><span class="header-section-number">20.1.3</span> Calibrated Surface Albedo</h3>
-<p>Because photographic meters calibrate middle gray (<span class="math inline">0\text{ EV}</span> difference) to <strong>18% reflectance</strong>, surface albedo is calculated as:</p>
-<p><span class="math display">
-\text{Albedo} = 0.18 \times 2^{\Delta\text{EV}}
-</span></p>
-<p>where EV delta is:</p>
-<p><span class="math display">
-\Delta\text{EV} = \text{EV}{\text{reflected}} - \text{EV}{\text{incident}} - \Delta_{\text{cal}}
-</span></p>
-</section>
-<section id="wet-vs.-dry-albedo-shift" class="level3" data-number="20.1.4">
-<h3 data-number="20.1.4" class="anchored" data-anchor-id="wet-vs.-dry-albedo-shift"><span class="header-section-number">20.1.4</span> Wet vs.&nbsp;Dry Albedo Shift</h3>
-<p>To measure how much wetness darkens a surface:</p>
-<p><span class="math display">
-\Delta \text{Albedo} = \text{Albedo}_{\text{wet}} - \text{Albedo}_{\text{dry}}
-</span></p>
-</section>
-</section>
-<section id="field-measurement-step-by-step" class="level2" data-number="20.2">
-<h2 data-number="20.2" class="anchored" data-anchor-id="field-measurement-step-by-step"><span class="header-section-number">20.2</span> Field Measurement Step-by-Step</h2>
-<p>Rules:</p>
-<p><strong>Prevent Specular Glare on Wet Surfaces:</strong></p>
-<p>Wet asphalt and stone act like mirrors at low sun angles. Never aim the reflected meter at an angle toward the sun—always measure straight down 90°.</p>
-<p><strong>Match Test Patch Size to Sensor Cone:</strong></p>
-<p>At 1 meter height, a 30° meter reads a circle roughly <strong>54 cm wide</strong> (<span class="math inline">2 \times 1\text{ m} \times \tan(15^\circ)</span>). Ensure your wet or uniform test area is wider than that circle so dry edges do not skew the average.</p>
-<p><strong>Re-Check Sky Lux Between Readings:</strong></p>
+<section id="record-data" class="level3" data-number="20.1.2">
+<h3 data-number="20.1.2" class="anchored" data-anchor-id="record-data"><span class="header-section-number">20.1.2</span> Record data</h3>
+<ol type="1">
+<li><strong>Record environmental metadata:</strong> Date, Time, Phase (Dawn, Noon, Golden Hour, Night, etc), and Sky Condition.</li>
+<li><strong>Measure incident light:</strong> Hold the device flat and level facing straight up at the sky (waist or ground height, away from walls/trees). Record <strong>Lux</strong> (and optionally <strong>Kelvin (K)</strong>, and <strong>Duv</strong> if you also measure color temperature and tint).</li>
+<li><strong>Measure dry surface (reflected meter):</strong> Hold the device <strong>0.5–1.0 m</strong> above the target material pointing <strong>straight down 90°</strong>. Step away from the sun so your shadow never enters the measurement circle (~0.5 m diameter at 1 m height).</li>
+<li><strong>Measure wet surface (reflected meter):</strong> Thoroughly wet a patch at least <strong>0.7 m wide</strong> (or measure naturally rain-soaked pavement), let standing puddles drain so there is no mirror glare, and repeat the 90° downward reading immediately while incident sky Lux is unchanged.</li>
+</ol>
 <p>On partly cloudy days, incident Lux can jump 2–3 stops in seconds. Always capture Lux immediately before or after each reflected reading.</p>
-<p>Steps:</p>
-<ul class="task-list">
-<li><label><input type="checkbox"><strong>Log Environmental Metadata:</strong> Record Date, Time, Phase (Dawn, Noon, Golden Hour, Night, etc), and Sky Condition.</label></li>
-<li><label><input type="checkbox"><strong>Measure Incident Light:</strong> Hold the device flat and level facing straight up at the sky (waist or ground height, away from walls/trees). Record <strong>Lux</strong>, <strong>Kelvin (K)</strong>, and <strong>Duv</strong>.</label></li>
-<li><label><input type="checkbox"><strong>Measure Dry Surface (reflected):</strong> Hold the device <strong>0.5–1.0 m</strong> above the target material pointing <strong>straight down 90°</strong>. Step away from the sun so your shadow never enters the measurement circle (~0.5 m diameter at 1 m height).</label></li>
-<li><label><input type="checkbox"><strong>Measure Wet Surface (reflected):</strong> Thoroughly wet a patch at least <strong>0.7 m wide</strong> (or measure naturally rain-soaked pavement), let standing puddles drain so there is no mirror glare, and repeat the 90° downward reading immediately while incident sky Lux is unchanged.</label></li>
-</ul>
-<p>Example:</p>
+<p>You can use this converter, so you don’t need to do the math:</p>
+<iframe src="../../widgets/lux-ev-albedo-converter.html" title="Albedo from Lux and EV converter" width="100%" height="303" style="border:0" loading="lazy">
+</iframe>
+<p><em>Calibration delta <span class="math inline">\Delta_{\text{cal}}</span> is 0 if you’re using one device with both modes. Otherwise you need to use delta you found in previous step.</em></p>
+<p>Log example:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 10%">
@@ -592,10 +540,10 @@ window.Quarto = {
 <td>10.71</td>
 <td>11.7</td>
 <td>+0.99</td>
-<td>35.8%</td>
+<td>0.36</td>
 </tr>
 <tr class="even">
-<td>12-15-2026 13:14</td>
+<td>15-12-2026 13:14</td>
 <td>Afternoon</td>
 <td>Heavy Overcast</td>
 <td>Concrete Sidewalk</td>
@@ -604,12 +552,13 @@ window.Quarto = {
 <td>10.70</td>
 <td>10.3</td>
 <td>-0.40</td>
-<td>13.6%</td>
+<td>0.14</td>
 </tr>
 </tbody>
 </table>
-<section id="uneven-surfaces-measurement" class="level3" data-number="20.2.1">
-<h3 data-number="20.2.1" class="anchored" data-anchor-id="uneven-surfaces-measurement"><span class="header-section-number">20.2.1</span> Uneven surfaces measurement</h3>
+</section>
+<section id="uneven-surfaces" class="level3" data-number="20.1.3">
+<h3 data-number="20.1.3" class="anchored" data-anchor-id="uneven-surfaces"><span class="header-section-number">20.1.3</span> Uneven surfaces</h3>
 <p>If you try to measure an albedo of grass, for example, you are measuring canopy albedo (light bouncing off the blades plus the tiny micro-shadows trapped between them). Hold the meter slightly higher (1.0 to 1.5 m above the grass): If you hold a 30° reflected meter too close (e.g., 15 cm), it only sees a tiny ~8 cm patch of a few blades and clumps of dirt. Holding it at 1.0 to 1.5 meters averages a 55 to 80 cm circle, smoothing out individual blades, dead thatch, and soil gaps into a reliable field average.</p>
 <p>Prefer to measure it in overcast diffuse lighting. Also, heavy rain or morning dew coats the blades with water, so watch out for glares.</p>
 <p><strong>What Your Numbers Should Look Like</strong></p>
@@ -618,6 +567,35 @@ window.Quarto = {
 <li><strong>Dry yellow autumn or winter grass:</strong> Higher, typically <strong><code>0.25 – 0.32</code></strong> (<strong>25% – 32%</strong>) because dead straw-colored blades reflect more light than dark green chlorophyll.</li>
 <li><strong>Dark, dense wet grass:</strong> Drops to <strong><code>0.10 – 0.16</code></strong> (<strong>10% – 16%</strong>).</li>
 </ul>
+</section>
+</section>
+<section id="formulas" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="formulas"><span class="header-section-number">20.2</span> Formulas</h2>
+<p>Below are the formulas, if you want to know the under the hood details.</p>
+<section id="convert-lux-to-incident-ev-iso-100" class="level3" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="convert-lux-to-incident-ev-iso-100"><span class="header-section-number">20.2.1</span> Convert Lux to Incident EV (ISO 100)</h3>
+<p>If your device shows Lux, and not EV, you can conver it. Using the standard Sekonic incident calibration constant (<span class="math inline">C = 2.5</span>) here:</p>
+<p><span class="math display">
+\text{EV}_{\text{incident}} = \log_2\left(\frac{\text{Lux}}{2.5}\right)
+</span></p>
+</section>
+<section id="calibrated-surface-albedo" class="level3" data-number="20.2.2">
+<h3 data-number="20.2.2" class="anchored" data-anchor-id="calibrated-surface-albedo"><span class="header-section-number">20.2.2</span> Calibrated Surface Albedo</h3>
+<p>Because photographic meters calibrate middle gray (<span class="math inline">0\text{ EV}</span> difference) to <strong>18% reflectance</strong>, surface albedo is calculated as:</p>
+<p><span class="math display">
+\text{Albedo} = 0.18 \times 2^{\Delta\text{EV}}
+</span></p>
+<p>where EV delta is:</p>
+<p><span class="math display">
+\Delta\text{EV} = \text{EV}{\text{reflected}} - \text{EV}{\text{incident}} - \Delta_{\text{cal}}
+</span></p>
+</section>
+<section id="wet-vs.-dry-albedo-shift" class="level3" data-number="20.2.3">
+<h3 data-number="20.2.3" class="anchored" data-anchor-id="wet-vs.-dry-albedo-shift"><span class="header-section-number">20.2.3</span> Wet vs.&nbsp;Dry Albedo Shift</h3>
+<p>To measure how much wetness darkens a surface:</p>
+<p><span class="math display">
+\Delta \text{Albedo} = \text{Albedo}_{\text{wet}} - \text{Albedo}_{\text{dry}}
+</span></p>
 
 
 </section>

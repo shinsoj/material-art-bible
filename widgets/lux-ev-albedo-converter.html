@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albedo from Lux and EV converter</title>
+<link rel="stylesheet" href="widget-theme.css">
+<style>*{box-sizing:border-box}
+body{background:transparent;color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding:4px 2px 8px}
+main{max-width:500px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+@media(max-width:240px){.grid{grid-template-columns:minmax(0,1fr)}}
+label,.label{display:block;font:500 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+input{width:100%;font:16px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.big{font:600 44px/1 var(--f-head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.card{padding:18px 12px}.big{font-size:32px}}
+</style></head><body>
+<main>
+<div class="grid">
+  <div>
+    <div class="field"><label for="lux">Lux</label><input id="lux" type="number" step="any" min="0" inputmode="decimal" value="4200"></div>
+    <div class="field"><label for="ev">Incident EV</label><input id="ev" type="number" step="0.01"></div>
+    <div class="field"><label for="ref">Reflected EV</label><input id="ref" type="number" step="0.01" value="11.7"></div>
+    <div class="field"><label for="cal">Calibration Delta</label><input id="cal" type="number" step="0.01" value="0"></div>
+  </div>
+  <div>
+    <div class="label" id="albl">Albedo</div>
+    <div class="card"><div class="big" id="alb" role="status" aria-labelledby="albl"></div></div>
+  </div>
+</div>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const C=2.5; // incident calibration constant, ISO 100
+const num=id=>parseFloat($(id).value);
+const fmtLux=x=>String(x>=100?Math.round(x):+x.toPrecision(3));
+// Albedo = 0.18 * 2^(reflected EV - incident EV - calibration delta); an empty delta counts as 0
+function albedo(){
+  const a=0.18*Math.pow(2,num('ref')-num('ev')-(num('cal')||0));
+  $('alb').textContent=isFinite(a)?a.toFixed(2):'–';
+}
+function fromLux(){const x=num('lux');$('ev').value=x>0?Math.log2(x/C).toFixed(2):'';albedo()}
+function fromEv(){const e=num('ev');$('lux').value=isFinite(e)?fmtLux(C*Math.pow(2,e)):'';albedo()}
+$('lux').addEventListener('input',fromLux);
+$('ev').addEventListener('input',fromEv);
+$('ref').addEventListener('input',albedo);
+$('cal').addEventListener('input',albedo);
+function fit(){try{const f=window.frameElement;if(f)f.style.height=(Math.ceil(document.body.getBoundingClientRect().height)+6)+'px'}catch(e){}}
+new ResizeObserver(fit).observe(document.body);window.addEventListener('load',fit);
+fromLux();
+})();
+</script>
+</body></html>
