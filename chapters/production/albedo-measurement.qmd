@@ -1,0 +1,82 @@
+# Albedo Measurement {#sec-albedo-measurement}
+
+To gather your own references, you need a light meter with incident and reflected metering.
+
+- Incident diffuser — can tell you how much light is falling onto a room or field (depending on device, it tells you EV and\or Lux)
+- Reflected - measuring light bouncing off the surface, and lets you measure difference between brightest and darkest areas to see how many stops of contrast exist in a scene.
+- Incident meters cannot measure things that emit or transmit their own light — such as glowing screens, neon signs, stained glass, or the bright sky itself. Reflected mode reads them directly.
+
+## Formulas
+
+### (Optional) Cross-Calibration Offset ($\Delta_{\text{cal}}$)
+
+Do this step if you're using separate devices (one with incident and other with reflected metering), to eliminate factory bias between the sensors. Measure a reference surface under diffused overcast light or indoor overhead lighting.
+
+1. Place a clean, matte sheet of **A4 white office paper** (or an 18% gray card) flat on a ground-level surface outdoors under an **overcast sky** (avoid direct sun or angled lamps).
+2. Set the incident light meter flat on the paper facing straight up and record the **Lux** value.
+3. Hold the reflected light meter roughly **15–20 cm** above the center of the sheet pointing straight down 90°, ensuring the paper completely fills the sensor cone (check the specifications, it's usually around 30-40°) and no body shadow falls on the paper. Record the **EV** value.
+4. Apply both values into the $\Delta_{\text{cal}}$ formula below and save that constant in your database.
+
+**Using standard 80gsm white printer paper (~75% albedo, $+2.06\text{ EV}$ above middle gray):**
+
+$$
+\Delta_{\text{cal}} = \text{EV}_{\text{reflected (paper)}} - \left(\text{EV}_{\text{incident}} + 2.06\right)
+$$
+
+**Using an 18% photography gray card ($0.00\text{ EV}$ offset):**
+
+$$
+\Delta_{\text{cal}} = \text{EV}_{\text{reflected (gray)}} - \text{EV}_{\text{incident}}
+$$
+
+### Convert Lux to Incident EV (ISO 100)
+
+If your device shows Lux, and not EV, you can conver it. Using the standard Sekonic incident calibration constant ($C = 2.5$) here:
+
+$$
+\text{EV}_{\text{incident}} = \log_2\left(\frac{\text{Lux}}{2.5}\right)
+$$
+
+### Calibrated Surface Albedo (%)
+
+Because photographic meters calibrate middle gray ($0\text{ EV}$ difference) to **18% reflectance**, surface albedo is calculated as:
+
+$$
+\text{Albedo} = 0.18 \times 2^{\Delta\text{EV}}
+$$
+
+where EV delta is:
+
+$$
+\Delta\text{EV} = \text{EV}{\text{reflected}} - \text{EV}{\text{incident}} - \Delta_{\text{cal}}
+$$
+
+### Wet vs. Dry Albedo Shift
+
+To measure how much wetness darkens a surface:
+
+$$
+\Delta \text{Albedo (\%)} = \text{Albedo}_{\text{wet}} - \text{Albedo}_{\text{dry}}
+$$
+
+## Field Measurement Step-by-Step
+
+Rules:
+
+- **Prevent Specular Glare on Wet Surfaces:** Wet asphalt and stone act like mirrors at low sun angles. Never aim the reflected meter at an angle toward the sun—always measure straight down 90°.
+- **Match Test Patch Size to Sensor Cone:** At 1 meter height, a 30° meter reads a circle roughly **54 cm wide** ($2 \times 1\text{ m} \times \tan(15^\circ)$). Ensure your wet or uniform test area is wider than that circle so dry edges do not skew the average.
+- **Re-Check Sky Lux Between Readings:** On partly cloudy days, incident Lux can jump 2–3 stops in seconds. Always capture OPPLE Lux immediately before or after each reflected reading.
+
+Steps:
+
+- [ ]  **Log Environmental Metadata:** Record Date, Time, Phase (Dawn, Noon, Golden Hour, Night, etc), and Sky Condition.
+- [ ]  **Measure Incident Light (incident):** Hold the device flat and level facing straight up at the sky (waist or ground height, away from walls/trees). Record **Lux**, **Kelvin (K)**, and **Duv**.
+- [ ]  **Measure Dry Surface (reflected):** Hold the device **0.5–1.0 m** above the target material pointing **straight down 90°**. Step away from the sun so your shadow never enters the measurement circle (~0.5 m diameter at 1 m height).
+- [ ]  **Measure Wet Surface (reflected):** Thoroughly wet a patch at least **0.7 m wide** (or measure naturally rain-soaked pavement), let standing puddles drain so there is no mirror glare, and repeat the 90° downward reading immediately while incident sky Lux is unchanged.
+
+Example:
+
+| Date & Time | Phase | Sky / Weather | Surface | State | Lux | Incident EV | Reflected EV | EV Delta| Albedo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 15-12-2026 13:10 | Afternoon | Heavy Overcast | Concrete Sidewalk | Dry | 4200 | 10.71 | 11.7 | +0.99 | 35.8% |
+| 12-15-2026 13:14 | Afternoon | Heavy Overcast | Concrete Sidewalk | Wet | 4150 | 10.70 | 10.3 | -0.40 | 13.6% |

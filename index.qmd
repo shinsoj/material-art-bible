@@ -2,8 +2,7 @@
 
 Book is currently WIP, weekly updates are planned.
 
-This book is written as a production-focused practitioner’s handbook with technical reference sections you can return during your work. Rather than simply documenting what Unreal Engine’s tools do — which official documentation already covers — this guide focuses on *how* and *why* to use them to build believable, shipping-ready materials.
-
+This book is written as a **production-focused practitioner’s handbook** with technical reference sections you can return to during your work. Rather than simply documenting what Unreal Engine’s tools do — which official documentation already covers — this guide focuses on *how* and *why* to use them to build believable, shipping-ready materials. It's created to bridge the gap between basic tutorials about Unreal and materials, and the real production in studio.
 
 Who this book is for:
 

@@ -50,6 +50,7 @@ book:
       - chapters/production/art-bible.qmd
       - chapters/production/technical-style-guide.qmd
       - chapters/production/performance-optimization.qmd
+      - chapters/production/albedo-measurement.qmd
     - references.qmd
   appendices:
     - appendices/recommended-reading.qmd
@@ -57,7 +58,7 @@ book:
     - appendices/progress.qmd
 
 bibliography: references.bib
-csl: ieee.csl                  # numbered citations: [1], [2] ...
+csl: ieee.csl
 
 language:
   title-block-published: "Last updated"
