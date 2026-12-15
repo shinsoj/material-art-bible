@@ -4,7 +4,17 @@
     "href": "index.html",
     "title": "Material Art Bible",
     "section": "",
-    "text": "Preface\nBook is currently WIP, weekly updates are planned.",
+    "text": "Preface\nBook is currently WIP, weekly updates are planned.\nThis book is written as a production-focused practitioner’s handbook with technical reference sections you can return during your work. Rather than simply documenting what Unreal Engine’s tools do — which official documentation already covers — this guide focuses on how and why to use them to build believable, shipping-ready materials.\nWho this book is for:",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#preface",
+    "href": "index.html#preface",
+    "title": "Material Art Bible",
+    "section": "",
+    "text": "Material & Environment Artists\nLook-Dev & Technical Artists\n3D Generalists",
     "crumbs": [
       "Preface"
     ]
@@ -650,7 +660,7 @@
     "href": "appendices/changelog.html",
     "title": "Changelog",
     "section": "",
-    "text": "2026-12-13\nWhat changed in the book, newest first.\nUpdates are planned to go weekly, as I have most of the core chaptrers drafts written locally, and need to clean them up and organnize into this book.\nLog will combine all the changes done during the week.",
+    "text": "2026-12-13\nWhat changed in the book, newest first.\nUpdates are planned to happen weekly, as I have most of the core chaptrers drafts written locally, and need to clean them up and organize into this book.\nLog will combine all the changes done during the week on Sundays.",
     "crumbs": [
       "Appendices",
       "Changelog"
