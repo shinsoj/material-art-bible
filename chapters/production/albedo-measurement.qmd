@@ -37,7 +37,7 @@ $$
 \text{EV}_{\text{incident}} = \log_2\left(\frac{\text{Lux}}{2.5}\right)
 $$
 
-### Calibrated Surface Albedo (%)
+### Calibrated Surface Albedo
 
 Because photographic meters calibrate middle gray ($0\text{ EV}$ difference) to **18% reflectance**, surface albedo is calculated as:
 
@@ -56,7 +56,7 @@ $$
 To measure how much wetness darkens a surface:
 
 $$
-\Delta \text{Albedo (\%)} = \text{Albedo}_{\text{wet}} - \text{Albedo}_{\text{dry}}
+\Delta \text{Albedo} = \text{Albedo}_{\text{wet}} - \text{Albedo}_{\text{dry}}
 $$
 
 ## Field Measurement Step-by-Step
