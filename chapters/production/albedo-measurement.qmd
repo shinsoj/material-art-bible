@@ -2,23 +2,21 @@
 
 To gather your own references, you need a light meter with incident and reflected metering.
 
-In short:
+::: {.callout-tip}
+## Reflected - Incident = Albedo
+**Incident** = Light Arriving\
+**Reflected** = Light Bouncing Back\
+**Albedo** = Surface Reflectivity = Reflected - Incident
+:::
 
-```c
-Incident = Light Arriving
-Reflected = Light Bouncing Back
-Reflected - Incident = Surface Reflectivity (Albedo)
-```
-
-In more detail:
+Incident vs. Reflected Metering:
 
 | **Dimension** | **Incident Metering (Dome / Diffuser On)** | **Reflected Metering (Lens / Sensor Exposed)** |
 | --- | --- | --- |
 | **Core Definition** | Measures **illuminance**—the total light **falling onto** a surface or subject from external sources (sky, sun, lamps). | Measures **luminance**—the light **bouncing off** (or emitted by) a specific surface toward the observer. |
 | **Use Cases** | For studio portraits, off-camera flash setups, product/still-life shots, or any controlled lighting where you want repeatable, color-neutral readings. | For run-and-gun shooting, street or event work, landscapes, wildlife, or sports |
 
-
-## Formulas
+## Field Measurement Step-by-Step
 
 ### (Optional) Cross-Calibration Offset ($\Delta_{\text{cal}}$)
 
@@ -40,6 +38,47 @@ $$
 $$
 \Delta_{\text{cal}} = \text{EV}_{\text{reflected (gray)}} - \text{EV}_{\text{incident}}
 $$
+
+### Record data
+
+1. **Record environmental metadata:** Date, Time, Phase (Dawn, Noon, Golden Hour, Night, etc), and Sky Condition.
+2. **Measure incident light:** Hold the device flat and level facing straight up at the sky (waist or ground height, away from walls/trees). Record **Lux** (and optionally **Kelvin (K)**, and **Duv** if you also measure color temperature and tint).
+3. **Measure dry surface (reflected meter):** Hold the device **0.5–1.0 m** above the target material pointing **straight down 90°**. Step away from the sun so your shadow never enters the measurement circle (~0.5 m diameter at 1 m height).
+4. **Measure wet surface (reflected meter):** Thoroughly wet a patch at least **0.7 m wide** (or measure naturally rain-soaked pavement), let standing puddles drain so there is no mirror glare, and repeat the 90° downward reading immediately while incident sky Lux is unchanged.
+
+On partly cloudy days, incident Lux can jump 2–3 stops in seconds. Always capture Lux immediately before or after each reflected reading.
+
+You can use this converter, so you don't need to do the math:
+
+::: {.content-visible when-format="html"}
+<iframe src="../../widgets/lux-ev-albedo-converter.html" title="Albedo from Lux and EV converter" width="100%" height="303" style="border:0" loading="lazy"></iframe>
+:::
+
+*Calibration delta $\Delta_{\text{cal}}$ is 0 if you're using one device with both modes. Otherwise you need to use delta you found in previous step.*
+
+Log example:
+
+| Date & Time | Phase | Sky / Weather | Surface | State | Lux | Incident EV | Reflected EV | EV Delta| Albedo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 15-12-2026 13:10 | Afternoon | Heavy Overcast | Concrete Sidewalk | Dry | 4200 | 10.71 | 11.7 | +0.99 | 0.36 |
+| 15-12-2026 13:14 | Afternoon | Heavy Overcast | Concrete Sidewalk | Wet | 4150 | 10.70 | 10.3 | -0.40 | 0.14 |
+
+### Uneven surfaces 
+
+If you try to measure an albedo of grass, for example, you are measuring canopy albedo (light bouncing off the blades plus the tiny micro-shadows trapped between them). Hold the meter slightly higher (1.0 to 1.5 m above the grass): If you hold a 30° reflected meter too close (e.g., 15 cm), it only sees a tiny ~8 cm patch of a few blades and clumps of dirt. Holding it at 1.0 to 1.5 meters averages a 55 to 80 cm circle, smoothing out individual blades, dead thatch, and soil gaps into a reliable field average.
+
+Prefer to measure it in overcast diffuse lighting. Also, heavy rain or morning dew coats the blades with water, so watch out for glares.
+
+**What Your Numbers Should Look Like**
+
+- **Healthy green mown grass (dry):** Typically **`0.18 – 0.25`** (**18% – 25%**)
+- **Dry yellow autumn or winter grass:** Higher, typically **`0.25 – 0.32`** (**25% – 32%**) because dead straw-colored blades reflect more light than dark green chlorophyll.
+- **Dark, dense wet grass:** Drops to **`0.10 – 0.16`** (**10% – 16%**).
+
+## Formulas
+
+Below are the formulas, if you want to know the under the hood details.
+
 
 ### Convert Lux to Incident EV (ISO 100)
 
@@ -71,45 +110,3 @@ $$
 \Delta \text{Albedo} = \text{Albedo}_{\text{wet}} - \text{Albedo}_{\text{dry}}
 $$
 
-## Field Measurement Step-by-Step
-
-Rules:
-
-**Prevent Specular Glare on Wet Surfaces:** 
-
-Wet asphalt and stone act like mirrors at low sun angles. Never aim the reflected meter at an angle toward the sun—always measure straight down 90°.
-
-**Match Test Patch Size to Sensor Cone:** 
-
-At 1 meter height, a 30° meter reads a circle roughly **54 cm wide** ($2 \times 1\text{ m} \times \tan(15^\circ)$). Ensure your wet or uniform test area is wider than that circle so dry edges do not skew the average.
-
-**Re-Check Sky Lux Between Readings:** 
-
-On partly cloudy days, incident Lux can jump 2–3 stops in seconds. Always capture Lux immediately before or after each reflected reading.
-
-Steps:
-
-- [ ]  **Log Environmental Metadata:** Record Date, Time, Phase (Dawn, Noon, Golden Hour, Night, etc), and Sky Condition.
-- [ ]  **Measure Incident Light:** Hold the device flat and level facing straight up at the sky (waist or ground height, away from walls/trees). Record **Lux**, **Kelvin (K)**, and **Duv**.
-- [ ]  **Measure Dry Surface (reflected):** Hold the device **0.5–1.0 m** above the target material pointing **straight down 90°**. Step away from the sun so your shadow never enters the measurement circle (~0.5 m diameter at 1 m height).
-- [ ]  **Measure Wet Surface (reflected):** Thoroughly wet a patch at least **0.7 m wide** (or measure naturally rain-soaked pavement), let standing puddles drain so there is no mirror glare, and repeat the 90° downward reading immediately while incident sky Lux is unchanged.
-
-Example:
-
-| Date & Time | Phase | Sky / Weather | Surface | State | Lux | Incident EV | Reflected EV | EV Delta| Albedo |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 15-12-2026 13:10 | Afternoon | Heavy Overcast | Concrete Sidewalk | Dry | 4200 | 10.71 | 11.7 | +0.99 | 35.8% |
-| 12-15-2026 13:14 | Afternoon | Heavy Overcast | Concrete Sidewalk | Wet | 4150 | 10.70 | 10.3 | -0.40 | 13.6% |
-
-
-### Uneven surfaces measurement
-
-If you try to measure an albedo of grass, for example, you are measuring canopy albedo (light bouncing off the blades plus the tiny micro-shadows trapped between them). Hold the meter slightly higher (1.0 to 1.5 m above the grass): If you hold a 30° reflected meter too close (e.g., 15 cm), it only sees a tiny ~8 cm patch of a few blades and clumps of dirt. Holding it at 1.0 to 1.5 meters averages a 55 to 80 cm circle, smoothing out individual blades, dead thatch, and soil gaps into a reliable field average.
-
-Prefer to measure it in overcast diffuse lighting. Also, heavy rain or morning dew coats the blades with water, so watch out for glares.
-
-**What Your Numbers Should Look Like**
-
-- **Healthy green mown grass (dry):** Typically **`0.18 – 0.25`** (**18% – 25%**)
-- **Dry yellow autumn or winter grass:** Higher, typically **`0.25 – 0.32`** (**25% – 32%**) because dead straw-colored blades reflect more light than dark green chlorophyll.
-- **Dark, dense wet grass:** Drops to **`0.10 – 0.16`** (**10% – 16%**).
