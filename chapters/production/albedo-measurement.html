@@ -500,7 +500,7 @@ window.Quarto = {
 <p>You can use this converter, so you don’t need to do the math:</p>
 <iframe src="../../widgets/lux-ev-albedo-converter.html" title="Albedo from Lux and EV converter" width="100%" height="303" style="border:0" loading="lazy">
 </iframe>
-<p><em>Calibration delta <span class="math inline">\Delta_{\text{cal}}</span> is 0 if you’re using one device with both modes. Otherwise you need to use delta you found in previous step.</em></p>
+<p><em>Calibration offset <span class="math inline">\Delta_{\text{cal}}</span> is 0 if you’re using one device with both modes. Otherwise you need to use the value you found in previous step.</em></p>
 <p>Log example:</p>
 <table class="caption-top table">
 <colgroup>
@@ -560,8 +560,8 @@ window.Quarto = {
 <section id="uneven-surfaces" class="level3" data-number="20.1.3">
 <h3 data-number="20.1.3" class="anchored" data-anchor-id="uneven-surfaces"><span class="header-section-number">20.1.3</span> Uneven surfaces</h3>
 <p>If you try to measure an albedo of grass, for example, you are measuring canopy albedo (light bouncing off the blades plus the tiny micro-shadows trapped between them). Hold the meter slightly higher (1.0 to 1.5 m above the grass): If you hold a 30° reflected meter too close (e.g., 15 cm), it only sees a tiny ~8 cm patch of a few blades and clumps of dirt. Holding it at 1.0 to 1.5 meters averages a 55 to 80 cm circle, smoothing out individual blades, dead thatch, and soil gaps into a reliable field average.</p>
-<p>Prefer to measure it in overcast diffuse lighting. Also, heavy rain or morning dew coats the blades with water, so watch out for glares.</p>
-<p><strong>What Your Numbers Should Look Like</strong></p>
+<p>Consider to measure it in overcast diffuse lighting. Also, heavy rain or morning dew coats the blades with water, so watch out for glares.</p>
+<p><strong>What your numbers should look like:</strong></p>
 <ul>
 <li><strong>Healthy green mown grass (dry):</strong> Typically <strong><code>0.18 – 0.25</code></strong> (<strong>18% – 25%</strong>)</li>
 <li><strong>Dry yellow autumn or winter grass:</strong> Higher, typically <strong><code>0.25 – 0.32</code></strong> (<strong>25% – 32%</strong>) because dead straw-colored blades reflect more light than dark green chlorophyll.</li>
