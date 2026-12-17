@@ -152,19 +152,18 @@ How far along the book is. The numbers are counted live from the published chapt
          (next ? fmt(next.words - t.main) + ' words to go until ' + next.name + ' (' + fmt(next.words) + ', ' + (t.main / next.words * 100).toFixed(1) + '% there).'
                : 'All goals reached!') + '</p>';
     h += '<p class="mab-pages">About ' + fmt(pages) + ' pages (estimate).</p>';
-    h += '<table class="table table-sm"><thead><tr><th>Chapter</th><th class="num">Words</th><th></th><th class="num">Sources</th><th class="num">Images</th></tr></thead><tbody>';
+    h += '<table class="table table-sm"><thead><tr><th>Chapter</th><th class="num">Words</th><th></th><th class="num">Images</th></tr></thead><tbody>';
     groups.forEach(function (g) {
       if (g.name) {
         var gw = g.pages.reduce(function (s, p) { return s + p.c.main; }, 0);
-        h += '<tr class="mab-part"><td>' + g.name + '</td><td class="num">' + (g.pages.length ? fmt(gw) : '') + '</td><td></td><td></td><td></td></tr>';
-        if (!g.pages.length) h += '<tr class="mab-empty"><td colspan="5">Not started yet</td></tr>';
+        h += '<tr class="mab-part"><td>' + g.name + '</td><td class="num">' + (g.pages.length ? fmt(gw) : '') + '</td><td></td><td></td></tr>';
+        if (!g.pages.length) h += '<tr class="mab-empty"><td colspan="4">Not started yet</td></tr>';
       }
       g.pages.forEach(function (p) {
         h += '<tr' + (p.c.main ? '' : ' class="mab-empty"') + '><td><a href="' + p.url + '">' + p.title + '</a>' +
              (p.c.error ? ' <span class="mab-muted">(could not be read)</span>' : '') + '</td>' +
              '<td class="num">' + fmt(p.c.main) + '</td>' +
              '<td><div class="mab-mini"><div style="width:' + (p.c.main / maxMain * 100) + '%"></div></div></td>' +
-             '<td class="num">' + (p.c.sources ? fmt(p.c.sources) : '') + '</td>' +
              '<td class="num">' + (p.c.images ? p.c.images : '') + '</td></tr>';
       });
     });

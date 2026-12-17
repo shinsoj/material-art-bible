@@ -54,7 +54,7 @@ You can use this converter, so you don't need to do the math:
 <iframe src="../../widgets/lux-ev-albedo-converter.html" title="Albedo from Lux and EV converter" width="100%" height="303" style="border:0" loading="lazy"></iframe>
 :::
 
-*Calibration delta $\Delta_{\text{cal}}$ is 0 if you're using one device with both modes. Otherwise you need to use delta you found in previous step.*
+*Calibration offset $\Delta_{\text{cal}}$ is 0 if you're using one device with both modes. Otherwise you need to use the value you found in previous step.*
 
 Log example:
 
@@ -67,9 +67,9 @@ Log example:
 
 If you try to measure an albedo of grass, for example, you are measuring canopy albedo (light bouncing off the blades plus the tiny micro-shadows trapped between them). Hold the meter slightly higher (1.0 to 1.5 m above the grass): If you hold a 30° reflected meter too close (e.g., 15 cm), it only sees a tiny ~8 cm patch of a few blades and clumps of dirt. Holding it at 1.0 to 1.5 meters averages a 55 to 80 cm circle, smoothing out individual blades, dead thatch, and soil gaps into a reliable field average.
 
-Prefer to measure it in overcast diffuse lighting. Also, heavy rain or morning dew coats the blades with water, so watch out for glares.
+Consider to measure it in overcast diffuse lighting. Also, heavy rain or morning dew coats the blades with water, so watch out for glares.
 
-**What Your Numbers Should Look Like**
+**What your numbers should look like:**
 
 - **Healthy green mown grass (dry):** Typically **`0.18 – 0.25`** (**18% – 25%**)
 - **Dry yellow autumn or winter grass:** Higher, typically **`0.25 – 0.32`** (**25% – 32%**) because dead straw-colored blades reflect more light than dark green chlorophyll.
@@ -78,7 +78,6 @@ Prefer to measure it in overcast diffuse lighting. Also, heavy rain or morning d
 ## Formulas
 
 Below are the formulas, if you want to know the under the hood details.
-
 
 ### Convert Lux to Incident EV (ISO 100)
 

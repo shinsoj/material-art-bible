@@ -6,6 +6,11 @@ Updates are planned to happen weekly, as I have most of the core chaptrers draft
 
 Log will combine all the changes done during the week on Sundays.
 
+## 2026-12-17 {#sec-changelog-2026-12-17 .unnumbered}
+
+- Added Albedo Measurement.
+- Updated Base Color.
+
 ## 2026-12-13 {#sec-changelog-2026-12-13 .unnumbered}
 
 - Update for albedo diagram to look cleaner.

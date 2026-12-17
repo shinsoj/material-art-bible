@@ -9,9 +9,23 @@ aliases:
 
 Base color (also called diffuse color) not only defines the color of the material but also how this surface reflects light. That’s why it’s important to keep the values in correct ranges.
 
-Materials on the scene should represent the real materials, this will help you to avoid completely relighting the scene when proper materials appear. Working with bad materials may affect the lighting quality significantly. Having albedo values too dark is a common mistake, out of range values would not give enough of GI, breaking the lighting. Doesn't matter if your game is stylized or not, following PBR workflow will improve your lighting quality and help you achieve your stylized yet believable result.
+Materials on the scene should represent the real materials, this will help you to avoid completely relighting the scene when proper materials appear. Working with incorrect materials may affect the lighting quality significantly. Having albedo values too dark is a common mistake, out of range values would not give enough of GI, breaking the lighting. Doesn't matter if your game is stylized or not, following PBR workflow will improve your lighting quality and help you achieve your stylized yet believable result.
 
-Even seemingly flat-colored materials should have variety of hues, some paint splashes, glitter that adds realism to the sand accumulated in the crevices, some use and wear should be shown on the surface, it should not be perfect. Without it the surface would feel very flat, superficial and boring.
+![Clara.Hoke, CC0, via Wikimedia Commons](../../images/base-color/textures-08.jpg){#fig-grey-texture}
+
+Even seemingly flat-colored materials should have variety of hues, some paint splashes, dirt or sand accumulated in the crevices, some use and wear should be shown on the surface, it should not be perfect. Without it the surface would feel very flat, superficial and boring.
+
+Take a look at this painted metal, notice value variety and tiny marks of white and red. These details will immediately make your material more interesting and real. 
+
+![Painted metal. Laurent.Jamaire, CC0, via Wikimedia Commons](../../images/base-color/green-texture.jpg){#fig-painted-green-metal-texture}
+
+For base color to look believable it should represent the details characteristic for particular surface. For example knobs on wood planks, damage on old paint, revealing layers of repaint or primer, and surface under it (wood or metal).
+
+![Painted wood texture. Clara.Hoke, CC0, via Wikimedia Commons](../../images/base-color/painted-weared-wood-texture.jpg){#fig-painted-weared-wood-texture}
+
+
+
+![Raw wooden floor. Texture: [Charlotte Baglioni, Poly Haven](https://polyhaven.com/a/raw_wooden_floor_01), CC0.](../../images/base-color/raw-wooden-floor-01.png){#fig-base-color-wooden-floor fig-alt="Worn wooden planks with dark knots and pale stains."}
 
 ### **Guidance**
 
