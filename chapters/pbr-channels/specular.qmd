@@ -24,6 +24,8 @@ $$
 
 That is why the slider covers 0% to 8%. Specular 0.5 gives F0 = 0.04, which means that 4% of the light hitting the surface head-on is reflected. And that is a reflectance of most common materials. 
 
+![Specular from 0 to 1, Roughness = 0](../../images/specular/specular-0-1-spheres.png){#fig-specular-spheres}
+
 It then blends that value with Base Color by Metallic. For a non-metal, F0 is a gray number, and for a metal, F0 is the Base Color itself, and Specular is not read.
 
 
@@ -82,8 +84,6 @@ The exceptions are easy to remember:
 - For everything else — leave the default and spend your time on roughness.
 
 You don’t need to memorize hair value as it’s using its own shading model and it uses correct keratin IOR.
-
-![Specular and Roughness, notice how reflections disappear on low Specular values.](../../images/specular/spec-rough-grid.png)
 
 ### Cavity
 
