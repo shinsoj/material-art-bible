@@ -21,11 +21,16 @@ Take a look at this painted metal, notice value variety and tiny marks of white 
 
 For base color to look believable it should represent the details characteristic for particular surface. For example knobs on wood planks, damage on old paint, revealing layers of repaint or primer, and surface under it (wood or metal).
 
-![Painted wood texture. Clara.Hoke, CC0, via Wikimedia Commons](../../images/base-color/painted-weared-wood-texture.jpg){#fig-painted-weared-wood-texture}
-
-
-
 ![Raw wooden floor. Texture: [Charlotte Baglioni, Poly Haven](https://polyhaven.com/a/raw_wooden_floor_01), CC0.](../../images/base-color/raw-wooden-floor-01.png){#fig-base-color-wooden-floor fig-alt="Worn wooden planks with dark knots and pale stains."}
+
+### **Color schemes**
+
+**Observe** the materials around you and train your eyes to spot the variety and details, as well as color schemes, especially in the movies where the scenes are thoroughly designed.
+
+Think not only about particular material colors, but the scene colors as a whole, everything should be **coherent**.
+
+![66 Diner, Albuquerque, New Mexico. Tony Hisgett from Birmingham, UK, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons](../../images/base-color/66-diner-color-scheme.jpg){#fig-66-diner-color-scheme}
+
 
 ### **Guidance**
 
