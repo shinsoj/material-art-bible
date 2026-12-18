@@ -1,0 +1,86 @@
+# Art Theory {#sec-art-theory}
+
+## Art Background
+
+As an Artist, you need to have a strong background in Art History, Color Theory, Composition. These are the basics.
+
+Art theory can sound far away from node graphs and texture sets, but almost every piece of feedback a material artist gets has art theory behind it. “It looks noisy” is about visual hierarchy. “It reads as plastic” is about light and surface response. “It doesn’t sit in the scene” is about color and value. 
+
+#### Value, light and form
+
+Value is how light or dark something is, separate from its color. Learn how light falls on form: the light side, the shadow side, the core shadow, reflected light, cast shadows and highlights. Learn how a smooth surface and a rough one respond differently to the same light.
+
+**For materials:** roughness, normal maps and base color all change how a surface breaks up light. A material with good value structure reads clearly in grayscale and at a distance. One without it turns to mush.
+
+**Practice:** look at your materials and references in grayscale, and squint at them. If you can’t tell the main forms and zones apart in grayscale, color won’t save it.
+
+#### Color theory
+
+Hue, saturation and value; color temperature; color harmony and schemes; simultaneous contrast (how neighboring colors change each other); how atmosphere desaturates and shifts distant colors.
+
+**For materials:** base color is local color, the color of the surface itself without lighting, and it has to work in every lighting condition the game uses. Color theory is also what makes a set of materials feel like one palette instead of a pile of individually nice texturesthat don't work together.
+
+**Practice:** take a screenshot from a game or film you admire and pick out its palette, five to seven colors. Then check which of your own materials would fit into that palette and which would break it.Try to reproduce the scene with palette you pick.
+
+#### Shape and form language
+
+The overall shapes of things, their silhouettes and proportions, and the character they carry: sharp and angular versus soft and rounded, heavy versus light.
+
+**For materials:** normal maps, height maps and wear patterns carry shape language too. Chipped, angular damage tells a different story from soft, rounded erosion.
+
+#### Art history and styles
+
+Art movements, architectural styles and decorative arts from different periods and regions.
+
+**For materials:** environments are full of specific styles, and getting them right is what makes a place believable. A 1900s Sicilian interior needs the patterns and color schemes of Stile Liberty, not a generic “old” look. Knowing the history also gives you vocabulary to find better references.
+
+**Practice:** for each project, spend time on the real-world period and region it is based on: architecture, interiors, craft techniques and materials used at the time.
+
+#### How materials behave and age
+
+This is the material science part: how different materials reflect and absorb light, how they react to water, heat, sun and use, and how they were made in the first place.
+
+**For materials:** it is the difference between a texture that looks generic and one that is right. Rust, patina, wet surfaces and wear all follow physical rules, covered in the chapters on metals, roughness and wetness.
+
+**Practice:** photograph the same surface in different conditions, dry and wet, in sun and in shade, new and old, and compare what changes.
+
+#### Photography basics
+
+Exposure, white balance, lenses and how a camera sees differently from the eye.
+
+**For materials:** almost every reference you use is a photograph. Knowing how exposure and white balance shift colors and values helps you read references correctly and take your own calibrated ones.
+
+#### The language of critique
+
+The vocabulary to talk about images: value, saturation, contrast, rhythm, focal point, readability.
+
+**For materials:** feedback from a lead or art director is given in this language. If “push the value contrast in the wear” or “it’s too busy at mid-distance” doesn’t translate into concrete changes in your graph, you will struggle with every review. Being able to describe your own work in these terms also makes you a better reviewer for others.
+
+#### Where to start
+
+A few classic books cover most of this:
+
+- *Color and Light*, James Gurney: the most directly useful for material artists.
+- *Interaction of Color*, Josef Albers: how colors affect each other.
+- *Drawing on the Right Side of the Brain*, Betty Edwards: a good start for learning to observe.
+- *Framed Ink*, Marcos Mateu-Mestre: composition, in a way that translates well to games.
+
+
+### **Lack of art background consequences**
+
+Later in my career I started noticing more and more examples when artists seem lacking that actual art background, which is surprising. My assumption is that nowadays the technologies become more and more available, so anyone can start creating, without spending too much time studying.
+
+But we seem to forget that **not the tools are doing the art, we are doing it.**
+
+<aside>
+
+Not the tools are doing the art, we are doing it.
+
+</aside>
+
+Even though we’re all working in digital art and a lot of things are done automatically for us — **lack of understanding of art theory is visible in what you do.**
+
+Knowing how to combine few nodes to get some material and apply it on an asset, doesn’t make you a material artist, it’s a “programmers art”, purely technical. A good material artist must have **artistic vision and taste,** which they apply to building those graphs.
+
+If you don’t know the difference between materials, your materials will look superficial, plastic and outdated. **If you don’t know or understand certain art theory, you would not be able to address the feedback given by your Lead or Art Director.** Which is a drawback.
+

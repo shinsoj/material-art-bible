@@ -8,8 +8,8 @@ Log will combine all the changes done during the week on Sundays.
 
 ## 2026-12-17 {#sec-changelog-2026-12-17 .unnumbered}
 
-- Added Albedo Measurement.
-- Updated Base Color.
+- Added Albedo Measurement chapter.
+- Updated Base Color, Basics and Art Theory.
 
 ## 2026-12-13 {#sec-changelog-2026-12-13 .unnumbered}
 
