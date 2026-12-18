@@ -48,7 +48,10 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6dd6e6706e21cf2a1e9efd8cfbfe4482.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-398ade4177bda8dd612a4b8ca3bb6912.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -137,12 +140,6 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">References and research</span></span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../chapters/foundations/texture.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Texture</span></span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -154,25 +151,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/pbr-channels/base-color.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Base Color</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Base Color</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/pbr-channels/specular.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Specular</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Specular</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/pbr-channels/metallic.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Metallic</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Metallic</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/pbr-channels/normal.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Normal Map</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Normal Map</span></span></a>
   </div>
 </li>
       </ul>
@@ -183,6 +180,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Building materials</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/texture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Textures</span></span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/building-materials/decals.html" class="sidebar-item-text sidebar-link">
@@ -345,9 +348,14 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#art-background" id="toc-art-background" class="nav-link active" data-scroll-target="#art-background"><span class="header-section-number">1.1</span> Art Background</a>
+  <li><a href="#importance-of-color" id="toc-importance-of-color" class="nav-link active" data-scroll-target="#importance-of-color"><span class="header-section-number">1.1</span> Importance of color</a>
   <ul class="collapse">
-  <li><a href="#lack-of-art-background-consequences" id="toc-lack-of-art-background-consequences" class="nav-link" data-scroll-target="#lack-of-art-background-consequences"><span class="header-section-number">1.1.1</span> <strong>Lack of art background consequences</strong></a></li>
+  <li><a href="#color-schemes" id="toc-color-schemes" class="nav-link" data-scroll-target="#color-schemes"><span class="header-section-number">1.1.1</span> <strong>Color schemes</strong></a></li>
+  <li><a href="#guidance" id="toc-guidance" class="nav-link" data-scroll-target="#guidance"><span class="header-section-number">1.1.2</span> <strong>Guidance</strong></a></li>
+  </ul></li>
+  <li><a href="#art-background" id="toc-art-background" class="nav-link" data-scroll-target="#art-background"><span class="header-section-number">1.2</span> Art Background</a>
+  <ul class="collapse">
+  <li><a href="#lack-of-art-background-consequences" id="toc-lack-of-art-background-consequences" class="nav-link" data-scroll-target="#lack-of-art-background-consequences"><span class="header-section-number">1.2.1</span> <strong>Lack of art background consequences</strong></a></li>
   </ul></li>
   </ul>
 </nav>
@@ -374,10 +382,67 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="importance-of-color" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="importance-of-color"><span class="header-section-number">1.1</span> Importance of color</h2>
+<p>Base color (also called diffuse color) not only defines the color of the material but also how this surface reflects light. That’s why it’s important to keep the values in correct ranges.</p>
+<p>Materials on the scene should represent the real materials, this will help you to avoid completely relighting the scene when proper materials appear. Working with incorrect materials may affect the lighting quality significantly. Having albedo values too dark is a common mistake, out of range values would not give enough of GI, breaking the lighting. Doesn’t matter if your game is stylized or not, following PBR workflow will improve your lighting quality and help you achieve your stylized yet believable result.</p>
+<div id="fig-grey-texture" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-grey-texture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../images/base-color/textures-08.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1.1: Clara.Hoke, CC0, via Wikimedia Commons"><img src="../../images/base-color/textures-08.jpg" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-grey-texture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: Clara.Hoke, CC0, via Wikimedia Commons
+</figcaption>
+</figure>
+</div>
+<p>Even seemingly flat-colored materials should have variety of hues, some paint splashes, dirt or sand accumulated in the crevices, some use and wear should be shown on the surface, it should not be perfect. Without it the surface would feel very flat, superficial and boring.</p>
+<p>Take a look at this painted metal, notice value variety and tiny marks of white and red. These details will immediately make your material more interesting and real.</p>
+<div id="fig-painted-green-metal-texture" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-painted-green-metal-texture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../images/base-color/green-texture.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1.2: Painted metal. Laurent.Jamaire, CC0, via Wikimedia Commons"><img src="../../images/base-color/green-texture.jpg" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-painted-green-metal-texture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: Painted metal. Laurent.Jamaire, CC0, via Wikimedia Commons
+</figcaption>
+</figure>
+</div>
+<p>For base color to look believable it should represent the details characteristic for particular surface. For example knobs on wood planks, damage on old paint, revealing layers of repaint or primer, and surface under it (wood or metal).</p>
+<div id="fig-base-color-wooden-floor" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Worn wooden planks with dark knots and pale stains.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-base-color-wooden-floor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../images/base-color/raw-wooden-floor-01.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;1.3: Raw wooden floor. Texture: Charlotte Baglioni, Poly Haven, CC0."><img src="../../images/base-color/raw-wooden-floor-01.png" class="img-fluid figure-img" alt="Worn wooden planks with dark knots and pale stains."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-base-color-wooden-floor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: Raw wooden floor. Texture: <a href="https://polyhaven.com/a/raw_wooden_floor_01">Charlotte Baglioni, Poly Haven</a>, CC0.
+</figcaption>
+</figure>
+</div>
+<section id="color-schemes" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="color-schemes"><span class="header-section-number">1.1.1</span> <strong>Color schemes</strong></h3>
+<p><strong>Observe</strong> the materials around you and train your eyes to spot the variety and details, as well as color schemes, especially in the movies where the scenes are thoroughly designed.</p>
+<p>Think not only about particular material colors, but the scene colors as a whole, everything should be <strong>coherent</strong>.</p>
+<div id="fig-66-diner-color-scheme" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-66-diner-color-scheme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../images/base-color/66-diner-color-scheme.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;1.4: 66 Diner, Albuquerque, New Mexico. Tony Hisgett from Birmingham, UK, CC BY 2.0, via Wikimedia Commons"><img src="../../images/base-color/66-diner-color-scheme.jpg" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-66-diner-color-scheme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.4: 66 Diner, Albuquerque, New Mexico. Tony Hisgett from Birmingham, UK, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="guidance" class="level3" data-number="1.1.2">
+<h3 data-number="1.1.2" class="anchored" data-anchor-id="guidance"><span class="header-section-number">1.1.2</span> <strong>Guidance</strong></h3>
+<p>Colors are also used to guide the player. Certain colors and decals are often selected by developers to mark the interactables and ledges. For example, in God of War Ragnarök, yellow color is showing something we can move, and decals of runes showing the ledges.</p>
+</section>
+</section>
+<section id="art-background" class="level2 page-columns page-full" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="art-background"><span class="header-section-number">1.2</span> Art Background</h2>
 <p>As an Artist, you need to have a strong background in Art History, Color Theory, Composition. These are the basics.</p>
 <p>Art theory can sound far away from node graphs and texture sets, but almost every piece of feedback a material artist gets is art theory in disguise. “It looks noisy” is about visual hierarchy. “It reads as plastic” is about light and surface response. “It doesn’t sit in the scene” is about color and value. These are the areas worth studying, what each one gives you, and a simple way to practice it.</p>
-<section id="art-background" class="level2 page-columns page-full" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="art-background"><span class="header-section-number">1.1</span> Art Background</h2>
 <section id="value-light-and-form" class="level4">
 <h4 class="anchored" data-anchor-id="value-light-and-form">Value, light and form</h4>
 <p>Value is how light or dark something is, separate from its color. Learn how light falls on form: the light side, the shadow side, the core shadow, reflected light, cast shadows and highlights. Learn how a smooth surface and a rough one respond differently to the same light.</p>
@@ -427,8 +492,8 @@ ul.task-list li input[type="checkbox"] {
 <li><em>Framed Ink</em>, Marcos Mateu-Mestre: composition, in a way that translates well to games.</li>
 </ul>
 </section>
-<section id="lack-of-art-background-consequences" class="level3 page-columns page-full" data-number="1.1.1">
-<h3 data-number="1.1.1" class="anchored" data-anchor-id="lack-of-art-background-consequences"><span class="header-section-number">1.1.1</span> <strong>Lack of art background consequences</strong></h3>
+<section id="lack-of-art-background-consequences" class="level3 page-columns page-full" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="lack-of-art-background-consequences"><span class="header-section-number">1.2.1</span> <strong>Lack of art background consequences</strong></h3>
 <p>Later in my career I started noticing more and more examples when artists seem lacking that actual art background, which is surprising. My assumption is that nowadays the technologies become more and more available, so anyone can start creating, without spending too much time studying.</p>
 <p>But we seem to forget that <strong>not the tools are doing the art, we are doing it.</strong></p>
 <aside>
@@ -985,6 +1050,38 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
