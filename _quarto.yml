@@ -17,7 +17,8 @@ book:
     - index.qmd
     - part: "Part I: Foundations"
       chapters:
-        - chapters/foundations/basics.qmd
+        - chapters/foundations/art-theory.qmd
+        - chapters/foundations/importance-of-color.qmd
         - chapters/foundations/references-research.qmd
     - part: "Part II: The PBR channels"
       chapters:
