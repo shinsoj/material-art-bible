@@ -5,37 +5,6 @@ aliases:
 
 # Base Color {#sec-base-color}
 
-## Importance of color
-
-Base color (also called diffuse color) not only defines the color of the material but also how this surface reflects light. That’s why it’s important to keep the values in correct ranges.
-
-Materials on the scene should represent the real materials, this will help you to avoid completely relighting the scene when proper materials appear. Working with incorrect materials may affect the lighting quality significantly. Having albedo values too dark is a common mistake, out of range values would not give enough of GI, breaking the lighting. Doesn't matter if your game is stylized or not, following PBR workflow will improve your lighting quality and help you achieve your stylized yet believable result.
-
-![Clara.Hoke, CC0, via Wikimedia Commons](../../images/base-color/textures-08.jpg){#fig-grey-texture}
-
-Even seemingly flat-colored materials should have variety of hues, some paint splashes, dirt or sand accumulated in the crevices, some use and wear should be shown on the surface, it should not be perfect. Without it the surface would feel very flat, superficial and boring.
-
-Take a look at this painted metal, notice value variety and tiny marks of white and red. These details will immediately make your material more interesting and real. 
-
-![Painted metal. Laurent.Jamaire, CC0, via Wikimedia Commons](../../images/base-color/green-texture.jpg){#fig-painted-green-metal-texture}
-
-For base color to look believable it should represent the details characteristic for particular surface. For example knobs on wood planks, damage on old paint, revealing layers of repaint or primer, and surface under it (wood or metal).
-
-![Raw wooden floor. Texture: [Charlotte Baglioni, Poly Haven](https://polyhaven.com/a/raw_wooden_floor_01), CC0.](../../images/base-color/raw-wooden-floor-01.png){#fig-base-color-wooden-floor fig-alt="Worn wooden planks with dark knots and pale stains."}
-
-### **Color schemes**
-
-**Observe** the materials around you and train your eyes to spot the variety and details, as well as color schemes, especially in the movies where the scenes are thoroughly designed.
-
-Think not only about particular material colors, but the scene colors as a whole, everything should be **coherent**.
-
-![66 Diner, Albuquerque, New Mexico. Tony Hisgett from Birmingham, UK, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons](../../images/base-color/66-diner-color-scheme.jpg){#fig-66-diner-color-scheme}
-
-
-### **Guidance**
-
-Colors are also used to guide the player. Certain colors and decals are often selected by developers to mark the interactables and ledges. For example, in God of War Ragnarök, yellow color is showing something we can move, and decals of runes showing the ledges.
-
 ## sRGB and Linear color spaces
 
 The texture stores numbers in sRGB. The engine converts them to linear before any lighting math, because light adds up in linear.

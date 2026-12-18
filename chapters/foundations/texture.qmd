@@ -3,7 +3,7 @@ aliases:
   - ../texture.html
 ---
 
-# Texture {#sec-texture}
+# Textures {#sec-textures}
 
 ## What is a texture
 

@@ -5,7 +5,7 @@ aliases:
 
 # References and research {#sec-references-research}
 
-One of the requirements is “ability to work with concepts and references”, and it might sound basic, but in reality it’s also a skill not everyone has by default.
+One of the requirements for Material Art role is “ability to work with concepts and references”, and it might sound basic, but in reality it’s also a skill not everyone has by default.
 
 You need to have good eye on details, be able to deconstruct what you see and **reconstruct** it in a material precisely, **with an artistic touch**, to fit the **art direction**. And for this to happen, you need to do a lot of research and train your eye.
 

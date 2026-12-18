@@ -19,7 +19,6 @@ book:
       chapters:
         - chapters/foundations/basics.qmd
         - chapters/foundations/references-research.qmd
-        - chapters/foundations/texture.qmd
     - part: "Part II: The PBR channels"
       chapters:
         - chapters/pbr-channels/base-color.qmd
@@ -28,6 +27,7 @@ book:
         - chapters/pbr-channels/normal.qmd
     - part: "Part III: Building materials"
       chapters:
+        - chapters/foundations/texture.qmd
         - chapters/building-materials/decals.qmd
     - part: "Part IV: Surfaces"
       chapters:
