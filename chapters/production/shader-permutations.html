@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>18&nbsp; Art Bible – Material Art Bible</title>
+<title>20&nbsp; Shader Permutations – Material Art Bible</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,7 +26,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -36,8 +56,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../chapters/production/technical-style-guide.html" rel="next">
-<link href="../../chapters/production/look-dev.html" rel="prev">
+<link href="../../chapters/production/albedo-measurement.html" rel="next">
+<link href="../../chapters/production/performance-optimization.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -48,7 +68,10 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f17cd317818031d342e29ff3e1a00095.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-398ade4177bda8dd612a4b8ca3bb6912.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -101,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/production/material-artist-role.html">Part VII: Production</a></li><li class="breadcrumb-item"><a href="../../chapters/production/art-bible.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Art Bible</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/production/material-artist-role.html">Part VII: Production</a></li><li class="breadcrumb-item"><a href="../../chapters/production/shader-permutations.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Shader Permutations</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -285,20 +308,20 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/production/art-bible.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Art Bible</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../chapters/production/technical-style-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/production/performance-optimization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/production/shader-permutations.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Shader Permutations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -346,15 +369,32 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#an-example" id="toc-an-example" class="nav-link active" data-scroll-target="#an-example"><span class="header-section-number">20.0.1</span> An example</a></li>
+  <li><a href="#multipliers" id="toc-multipliers" class="nav-link" data-scroll-target="#multipliers"><span class="header-section-number">20.1</span> Multipliers</a>
+  <ul class="collapse">
+  <li><a href="#the-override-checkbox-trap" id="toc-the-override-checkbox-trap" class="nav-link" data-scroll-target="#the-override-checkbox-trap"><span class="header-section-number">20.1.1</span> The override checkbox trap</a></li>
+  </ul></li>
+  <li><a href="#where-the-cost-shows-up" id="toc-where-the-cost-shows-up" class="nav-link" data-scroll-target="#where-the-cost-shows-up"><span class="header-section-number">20.2</span> Where the cost shows up</a></li>
+  <li><a href="#static-or-dynamic" id="toc-static-or-dynamic" class="nav-link" data-scroll-target="#static-or-dynamic"><span class="header-section-number">20.3</span> Static or dynamic</a></li>
+  <li><a href="#working-rules" id="toc-working-rules" class="nav-link" data-scroll-target="#working-rules"><span class="header-section-number">20.4</span> Working rules</a>
+  <ul class="collapse">
+  <li><a href="#while-designing-a-master-material" id="toc-while-designing-a-master-material" class="nav-link" data-scroll-target="#while-designing-a-master-material"><span class="header-section-number">20.4.1</span> While designing a master material</a></li>
+  </ul></li>
+  <li><a href="#material-analyzer" id="toc-material-analyzer" class="nav-link" data-scroll-target="#material-analyzer"><span class="header-section-number">20.5</span> Material Analyzer</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/production/material-artist-role.html">Part VII: Production</a></li><li class="breadcrumb-item"><a href="../../chapters/production/art-bible.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Art Bible</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/production/material-artist-role.html">Part VII: Production</a></li><li class="breadcrumb-item"><a href="../../chapters/production/shader-permutations.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Shader Permutations</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="seq-art-bible" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Art Bible</span></span></h1>
+<h1 class="title"><span id="sec-shader-permutations" class="quarto-section-identifier"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Shader Permutations</span></span></h1>
 </div>
 
 
@@ -371,8 +411,244 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>You are taught that material instances are cheap, and that is true for scalar, vector and texture parameters. Changing a color or a roughness value doesn’t compile anything, the instance just feeds different numbers into the same shader.</p>
+<p>Static parameters are different. Epic’s documentation says that a new material is compiled for every combination of static parameters that instances use, and recommends keeping both the number of static parameters and the number of combinations in use to a minimum <span class="citation" data-cites="epic-instanced-materials epic-material-parameter-expressions"><a href="../../references.html#ref-epic-instanced-materials" role="doc-biblioref">[1]</a>, <a href="../../references.html#ref-epic-material-parameter-expressions" role="doc-biblioref">[2]</a></span>.</p>
+<p>Nobody decides to create 200 shaders. One artist ticks Moss on an instance, someone else ticks Snow and Wetness, a third turns Detail Normal off to save a texture sample, and each new combination quietly becomes a new shader.</p>
+<ul>
+<li>1 static switch: 2 versions</li>
+<li>3 static switches: 2 × 2 × 2 = 8 versions</li>
+<li>5 static switches: 32 versions</li>
+<li>10 static switches: 1,024 versions</li>
+</ul>
+<p>These are the possible combinations, but the engine compiles only the combinations that instances actually use <span class="citation" data-cites="epic-instanced-materials"><a href="../../references.html#ref-epic-instanced-materials" role="doc-biblioref">[1]</a></span>, so the real count depends on how the instances are set up, which is exactly the part you control.</p>
+<section id="an-example" class="level3" data-number="20.0.1">
+<h3 data-number="20.0.1" class="anchored" data-anchor-id="an-example"><span class="header-section-number">20.0.1</span> An example</h3>
+<p>Take a typical rock master material with five static switches: Moss, Snow, Wetness, Detail Normal and Vertex Paint. That is 32 possible combinations. It is used on static meshes, and someone once previewed it on a skeletal mesh, so it is also flagged for skeletal meshes.</p>
+<ul>
+<li><strong>Unmanaged:</strong> 60 rock instances across the project, each made by whoever needed one, each with its own switch settings. In practice they end up using 20 different combinations. Two vertex factories double that to 40 compiled material variants, and every one of those is then multiplied again by passes, quality levels and platforms.</li>
+<li><strong>Managed:</strong> the same 60 instances, but switches are set only on a handful of parent instances (<code>MI_Rock_Master_Clean</code>, <code>MI_Rock_Master_Moss</code>, <code>MI_Rock_Master_Snow</code>, <code>MI_Rock_Master_Wet</code>), and every rock instance inherits from one of them without touching switches. That is 4 combinations, and with the skeletal mesh flag removed, 4 variants instead of 40.</li>
+</ul>
+<div id="fig-shader-permutations-used" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two grids of 32 squares, one per combination of 5 static switches. In the unmanaged grid 20 squares are filled; in the managed grid 4 squares are filled.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-shader-permutations-used-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../images/shader-permutations/shader-permutations-used.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;20.1: The same 60 rock instances. Unmanaged, every artist sets switches on their own instance and 20 of the 32 combinations get used. Managed, switches live on four named parent instances and only 4 do."><img src="../../images/shader-permutations/shader-permutations-used.png" class="img-fluid figure-img" alt="Two grids of 32 squares, one per combination of 5 static switches. In the unmanaged grid 20 squares are filled; in the managed grid 4 squares are filled."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-shader-permutations-used-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.1: The same 60 rock instances. Unmanaged, every artist sets switches on their own instance and 20 of the 32 combinations get used. Managed, switches live on four named parent instances and only 4 do.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="multipliers" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="multipliers"><span class="header-section-number">20.1</span> Multipliers</h2>
+<p>The same material is compiled separately for each of these:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Multiplier</th>
+<th>Description</th>
+<th>Who usually controls it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Static Switch and Static Bool parameters</td>
+<td>Each combination that instances use becomes its own version.</td>
+<td>Material artist</td>
+</tr>
+<tr class="even">
+<td>Static Component Mask parameters</td>
+<td>Same as switches: each combination used is compiled separately.</td>
+<td>Material artist</td>
+</tr>
+<tr class="odd">
+<td>Material Layers that differ from the parent</td>
+<td>Only the structure of the layer stack counts: which layer asset sits in each slot (each Material Layer Instance is its own asset), which blend asset sits between layers, and each layer’s visibility. Instances with identical stacks share the same compiled shaders. Values inside layers (tints, roughness, textures) are ordinary parameters and add nothing; a static switch inside a layer counts like any static switch</td>
+<td>Material artist</td>
+</tr>
+<tr class="even">
+<td>Usage flags (Used with Skeletal Mesh, Niagara Sprites, Instanced Static Meshes, Static Lighting…)</td>
+<td>Each kind of geometry needs its own vertex shader setup, called a vertex factory, so each flag adds a set of versions.</td>
+<td>Material artist, or the editor automatically</td>
+</tr>
+<tr class="odd">
+<td>Base property overrides on instances</td>
+<td>Blend mode, shading model, two-sided, thin surface, dithered LOD transition, cast dynamic shadow as masked, translucent velocity, pixel animation, tessellation, opacity mask clip value, displacement scaling, displacement fade, fade range and max World Position Offset displacement. 5.8 also adds per-instance usage flags.</td>
+<td>Material artist</td>
+</tr>
+<tr class="even">
+<td>Render passes</td>
+<td>Base pass, depth, shadows, velocity and others each need their own shader.</td>
+<td>Engine</td>
+</tr>
+<tr class="odd">
+<td>Project features</td>
+<td>Static lighting, low quality lightmaps, point light shadows, skin cache and similar options decide which families of shaders exist at all.</td>
+<td>Tech art, Project Settings</td>
+</tr>
+<tr class="even">
+<td>Quality levels</td>
+<td>A Quality Switch node adds a version for each quality input that is wired differently from Default.</td>
+<td>Material Artist and Tech Art</td>
+</tr>
+<tr class="odd">
+<td>Platforms</td>
+<td>Each shader platform (PC DirectX 12, Vulkan, consoles, mobile) is compiled separately.</td>
+<td>Tech art, build setup</td>
+</tr>
+</tbody>
+</table>
+<section id="the-override-checkbox-trap" class="level3" data-number="20.1.1">
+<h3 data-number="20.1.1" class="anchored" data-anchor-id="the-override-checkbox-trap"><span class="header-section-number">20.1.1</span> The override checkbox trap</h3>
+<p>An instance gets its own static permutation as soon as any static parameter override is ticked, even if you tick it and leave the value the same as the parent’s. So untick every static override you don’t actually change.</p>
+<p>Base property overrides work differently - the value decides. For blend mode, shading model, two-sided, opacity mask clip value, usage flags and the rest:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Ticked, same value as parent</th>
+<th>Ticked, different value</th>
+<th>Unticked, any value left in the field</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Static switch / mask</td>
+<td>permutation</td>
+<td>permutation</td>
+<td>no permutation, parent’s value used</td>
+</tr>
+<tr class="even">
+<td>Base property</td>
+<td>no permutation</td>
+<td>permutation</td>
+<td>no permutation, parent’s value used</td>
+</tr>
+</tbody>
+</table>
+<p>Important detail - the Material Analyzer counts checkboxes, not values. An instance with a ticked base property at the parent’s value shows up in the Analyzer, even though the engine compiles nothing new for it. It’s harmless but misleading: unticking it cleans up the report without changing any shaders.</p>
+</section>
+</section>
+<section id="where-the-cost-shows-up" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="where-the-cost-shows-up"><span class="header-section-number">20.2</span> Where the cost shows up</h2>
+<p>Permutations cost shows up in three places, and only one of them is visible while you work:</p>
+<ul>
+<li><strong>Iteration time.</strong> Every version has to compile. Each instance permutation’s shader map is keyed to the base material’s current state, so when you change one node in a big master material, every combination in use has to rebuild.</li>
+<li><strong>Build size and memory.</strong> Every compiled version is stored in the shader cache and shipped with the game.</li>
+<li><strong>Stutter in the shipped game.</strong> On PC, the GPU driver turns shader bytecode into machine code for the installed GPU, combined with the render state of the draw (a Pipeline State Object, PSO). If a PSO hasn’t been prepared when it is first needed, the frame can stall while it compiles <span class="citation" data-cites="terelst2025"><a href="../../references.html#ref-terelst2025" role="doc-biblioref">[3]</a></span>.</li>
+</ul>
+</section>
+<section id="static-or-dynamic" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="static-or-dynamic"><span class="header-section-number">20.3</span> Static or dynamic</h2>
+<p>The alternative to a static switch is a regular parameter - a scalar used as a lerp alpha or a multiplier. It doesn’t create a new version, but the cost would be the same regardless of the result being visible or not.</p>
+<p>So every switch is a trade between runtime cost and permutation count. A rough guide:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Use a static switch when</th>
+<th>Use a regular parameter when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The feature is expensive: extra texture samples, a second UV set, parallax, complex blending.</td>
+<td>The feature is cheap: a tint, a multiplier, a small adjustment.</td>
+</tr>
+<tr class="even">
+<td>Most instances leave it off.</td>
+<td>Most instances use it anyway.</td>
+</tr>
+<tr class="odd">
+<td>It is set once per family of assets and rarely changes.</td>
+<td>Artists tweak it per instance, or it has to change at runtime.</td>
+</tr>
+<tr class="even">
+<td>Turning it off actually removes work from the shader.</td>
+<td>It only changes values, not the amount of work.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-rules" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="working-rules"><span class="header-section-number">20.4</span> Working rules</h2>
+<section id="while-designing-a-master-material" class="level3" data-number="20.4.1">
+<h3 data-number="20.4.1" class="anchored" data-anchor-id="while-designing-a-master-material"><span class="header-section-number">20.4.1</span> While designing a master material</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Don’t</th>
+<th>Do instead</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Add a static switch for a cheap feature.</td>
+<td>Use a regular parameter for tints, multipliers and small adjustments.</td>
+<td>A switch doubles the possible versions; a cheap feature saves almost nothing at runtime.</td>
+</tr>
+<tr class="even">
+<td>Build one master with dozens of switches for everypossible use case.</td>
+<td>Make a few focused masters.</td>
+<td>Every unusual combination someone picks becomes a new shader set.</td>
+</tr>
+<tr class="odd">
+<td>Wire every Quality Switch input “just in case”.</td>
+<td>Wire only the quality levels that really need different logic, agreed with Tech Art.</td>
+<td>Each input wired differently from Default adds a version.</td>
+</tr>
+<tr class="even">
+<td>Leave usage flags the material doesn’t need.</td>
+<td>Tick only the geometry types the material is meant for.</td>
+<td>Each usage flag adds vertex factory versions.</td>
+</tr>
+<tr class="odd">
+<td>Leave Automatically Set Usage in Editor on for shared masters.</td>
+<td>Turn it off on masters and set the flags on purpose.</td>
+<td>One accidental preview adds flags to the master or creates a new permutation on an instance.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="material-analyzer" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="material-analyzer"><span class="header-section-number">20.5</span> Material Analyzer</h2>
+<p>You can find it in Tools &gt; Audit &gt; Material Analyzer.</p>
+<p>Pick a material in Material to Analyze. It lists every descendant instance with columns for children, base property overrides, material layer parameters, static switch parameters and static component mask parameters, and can export the list to CSV. Below the list, it groups instances that have identical static permutations and recommends reparenting them so only dynamic parameters differ. After reparenting, remove the static overrides from the children, or each one still keeps its own data.</p>
 
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-epic-instanced-materials" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Epic Games, <span>“Instanced materials in <span>Unreal Engine</span>.”</span> Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-materials-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-materials-in-unreal-engine</a></div>
+</div>
+<div id="ref-epic-material-parameter-expressions" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Epic Games, <span>“Material parameter expressions in <span>Unreal Engine</span>.”</span> Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/material-parameter-expressions-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/material-parameter-expressions-in-unreal-engine</a></div>
+</div>
+<div id="ref-terelst2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline"><span class="nocase">K. ter Elst, D. Vettorel, A. Bentham, and M. Balta</span>, <span>“Game engines and shader stuttering: <span>Unreal Engine</span>’s solution to the problem.”</span> Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem">https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem</a></div>
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -893,13 +1169,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../../chapters/production/look-dev.html" class="pagination-link" aria-label="Look-dev Technical Artist">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Look-dev Technical Artist</span></span>
+      <a href="../../chapters/production/performance-optimization.html" class="pagination-link" aria-label="Performance &amp; Optimization">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../chapters/production/technical-style-guide.html" class="pagination-link" aria-label="Technical Style Guide">
-        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../chapters/production/albedo-measurement.html" class="pagination-link" aria-label="Albedo Measurement">
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Albedo Measurement</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -917,6 +1193,38 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

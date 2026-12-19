@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>20&nbsp; Performance &amp; Optimization – Material Art Bible</title>
+<title>19&nbsp; Performance &amp; Optimization – Material Art Bible</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../chapters/production/albedo-measurement.html" rel="next">
+<link href="../../chapters/production/shader-permutations.html" rel="next">
 <link href="../../chapters/production/technical-style-guide.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f17cd317818031d342e29ff3e1a00095.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-398ade4177bda8dd612a4b8ca3bb6912.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -101,7 +101,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/production/material-artist-role.html">Part VII: Production</a></li><li class="breadcrumb-item"><a href="../../chapters/production/performance-optimization.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/production/material-artist-role.html">Part VII: Production</a></li><li class="breadcrumb-item"><a href="../../chapters/production/performance-optimization.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -285,20 +285,20 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/production/art-bible.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Art Bible</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../chapters/production/technical-style-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/production/performance-optimization.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/production/shader-permutations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Shader Permutations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -351,9 +351,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#performance-budgets" id="toc-performance-budgets" class="nav-link active" data-scroll-target="#performance-budgets"><span class="header-section-number">20.1</span> Performance Budgets</a>
+  <li><a href="#performance-budgets" id="toc-performance-budgets" class="nav-link active" data-scroll-target="#performance-budgets"><span class="header-section-number">19.1</span> Performance Budgets</a>
   <ul class="collapse">
-  <li><a href="#budget-resolution-by-asset-type" id="toc-budget-resolution-by-asset-type" class="nav-link" data-scroll-target="#budget-resolution-by-asset-type"><span class="header-section-number">20.1.1</span> Budget resolution by asset type</a></li>
+  <li><a href="#budget-resolution-by-asset-type" id="toc-budget-resolution-by-asset-type" class="nav-link" data-scroll-target="#budget-resolution-by-asset-type"><span class="header-section-number">19.1.1</span> Budget resolution by asset type</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -361,9 +361,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/production/material-artist-role.html">Part VII: Production</a></li><li class="breadcrumb-item"><a href="../../chapters/production/performance-optimization.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/production/material-artist-role.html">Part VII: Production</a></li><li class="breadcrumb-item"><a href="../../chapters/production/performance-optimization.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-performance-optimization" class="quarto-section-identifier"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></span></h1>
+<h1 class="title"><span id="sec-performance-optimization" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Performance &amp; Optimization</span></span></h1>
 </div>
 
 
@@ -380,11 +380,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="performance-budgets" class="level2" data-number="20.1">
-<h2 data-number="20.1" class="anchored" data-anchor-id="performance-budgets"><span class="header-section-number">20.1</span> Performance Budgets</h2>
+<section id="performance-budgets" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="performance-budgets"><span class="header-section-number">19.1</span> Performance Budgets</h2>
 <p>You should establish the budgets for your game and follow them during production to avoid huge optimization passes and cuts later in post-production, when the project would not run well on target pratforms.</p>
-<section id="budget-resolution-by-asset-type" class="level3" data-number="20.1.1">
-<h3 data-number="20.1.1" class="anchored" data-anchor-id="budget-resolution-by-asset-type"><span class="header-section-number">20.1.1</span> Budget resolution by asset type</h3>
+<section id="budget-resolution-by-asset-type" class="level3" data-number="19.1.1">
+<h3 data-number="19.1.1" class="anchored" data-anchor-id="budget-resolution-by-asset-type"><span class="header-section-number">19.1.1</span> Budget resolution by asset type</h3>
 <p>The values below are example starting points, not rules. Agree on your own with the art director and tech art, and adjust them per platform.</p>
 <table class="caption-top table">
 <colgroup>
@@ -968,12 +968,12 @@ ul.task-list li input[type="checkbox"] {
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/production/technical-style-guide.html" class="pagination-link" aria-label="Technical Style Guide">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Technical Style Guide</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../chapters/production/albedo-measurement.html" class="pagination-link" aria-label="Albedo Measurement">
-        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Albedo Measurement</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../chapters/production/shader-permutations.html" class="pagination-link" aria-label="Shader Permutations">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Shader Permutations</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
