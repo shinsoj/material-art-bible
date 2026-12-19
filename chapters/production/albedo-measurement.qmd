@@ -1,6 +1,12 @@
 # Albedo Measurement {#sec-albedo-measurement}
 
-To gather your own references, you need a light meter with incident and reflected metering.
+## Using colorimeter
+
+
+
+## Using light meter
+
+To measure albedo with light meter, it should have incident and reflected metering.
 
 ::: {.callout-tip}
 ## Reflected - Incident = Albedo
@@ -15,8 +21,6 @@ Incident vs. Reflected Metering:
 | --- | --- | --- |
 | **Core Definition** | Measures **illuminance**—the total light **falling onto** a surface or subject from external sources (sky, sun, lamps). | Measures **luminance**—the light **bouncing off** (or emitted by) a specific surface toward the observer. |
 | **Use Cases** | For studio portraits, off-camera flash setups, product/still-life shots, or any controlled lighting where you want repeatable, color-neutral readings. | For run-and-gun shooting, street or event work, landscapes, wildlife, or sports |
-
-## Field Measurement Step-by-Step
 
 ### (Optional) Cross-Calibration Offset ($\Delta_{\text{cal}}$)
 

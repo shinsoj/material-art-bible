@@ -29,3 +29,4 @@ Think not only about particular material colors, but the scene colors as a whole
 
 Colors are also used to guide the player. Certain colors and decals are often selected by developers to mark the interactables and ledges. For example, in God of War Ragnarök, yellow color is showing something we can move, and decals of runes showing the ledges.
 
+![Trail marker. [Michal Klajban](https://commons.wikimedia.org/wiki/File:Trail_mark,_Karpaz,_Northern_Cyprus.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons](../../images/importance-of-color/trail-mark-cyprus.jpg)

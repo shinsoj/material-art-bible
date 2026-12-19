@@ -5,7 +5,7 @@ aliases:
 
 # Normal Map {#sec-normal}
 
-Normal maps are important for representing the surface of the material, whether it’s smooth and polished, or rough and damaged. Normal map is important to represent the surface, to distinguish sheet of metal from a rough slab of cement. Without a good normal map you get blobby and flat results.
+Normal maps are important for defining the surface of the material, whether it’s smooth and polished, or rough and damaged. Normal map is important to distinguish sheet of metal from a rough slab of cement. Without a good normal map you get blobby and flat results.
 
 ## Packing Normal
 

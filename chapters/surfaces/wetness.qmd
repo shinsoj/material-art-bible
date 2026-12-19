@@ -78,3 +78,4 @@ The model follows Lagarde [@lagarde2013b]:
 
 The water dripping adds extra nice touch for the rainy scenes, making them much more alive.
 
+![Raindrops](../../images/wetness/raindrops-on-water.jpg)
