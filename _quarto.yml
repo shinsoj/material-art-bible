@@ -48,9 +48,9 @@ book:
       chapters:
       - chapters/production/material-artist-role.qmd
       - chapters/production/look-dev.qmd
-      - chapters/production/art-bible.qmd
       - chapters/production/technical-style-guide.qmd
       - chapters/production/performance-optimization.qmd
+      - chapters/production/shader-permutations.qmd
       - chapters/production/albedo-measurement.qmd
     - references.qmd
   appendices:

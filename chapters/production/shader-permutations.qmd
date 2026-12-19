@@ -1,0 +1,91 @@
+# Shader Permutations {#sec-shader-permutations}
+
+You are taught that material instances are cheap, and that is true for scalar, vector and texture parameters. Changing a color or a roughness value doesn't compile anything, the instance just feeds different numbers into the same shader.
+
+Static parameters are different. Epic's documentation says that a new material is compiled for every combination of static parameters that instances use, and recommends keeping both the number of static parameters and the number of combinations in use to a minimum [@epic-instanced-materials; @epic-material-parameter-expressions].
+
+Nobody decides to create 200 shaders. One artist ticks Moss on an instance, someone else ticks Snow and Wetness, a third turns Detail Normal off to save a texture sample, and each new combination quietly becomes a new shader.
+
+- 1 static switch: 2 versions
+- 3 static switches: 2 × 2 × 2 = 8 versions
+- 5 static switches: 32 versions
+- 10 static switches: 1,024 versions
+
+These are the possible combinations, but the engine compiles only the combinations that instances actually use [@epic-instanced-materials], so the real count depends on how the instances are set up, which is exactly the part you control.
+
+### An example
+
+Take a typical rock master material with five static switches: Moss, Snow, Wetness, Detail Normal and Vertex Paint. That is 32 possible combinations. It is used on static meshes, and someone once previewed it on a skeletal mesh, so it is also flagged for skeletal meshes.
+
+- **Unmanaged:** 60 rock instances across the project, each made by whoever needed one, each with its own switch settings. In practice they end up using 20 different combinations. Two vertex factories double that to 40 compiled material variants, and every one of those is then multiplied again by passes, quality levels and platforms.
+- **Managed:** the same 60 instances, but switches are set only on a handful of parent instances (`MI_Rock_Master_Clean`, `MI_Rock_Master_Moss`, `MI_Rock_Master_Snow`, `MI_Rock_Master_Wet`), and every rock instance inherits from one of them without touching switches. That is 4 combinations, and with the skeletal mesh flag removed, 4 variants instead of 40.
+
+![The same 60 rock instances. Unmanaged, every artist sets switches on their own instance and 20 of the 32 combinations get used. Managed, switches live on four named parent instances and only 4 do.](../../images/shader-permutations/shader-permutations-used.png){#fig-shader-permutations-used fig-alt="Two grids of 32 squares, one per combination of 5 static switches. In the unmanaged grid 20 squares are filled; in the managed grid 4 squares are filled."}
+
+## Multipliers
+
+The same material is compiled separately for each of these:
+
+| Multiplier | Description | Who usually controls it |
+| --- | --- | --- |
+| Static Switch and Static Bool parameters | Each combination that instances use becomes its own version. | Material artist |
+| Static Component Mask parameters | Same as switches: each combination used is compiled separately. | Material artist |
+| Material Layers that differ from the parent | Only the structure of the layer stack counts: which layer asset sits in each slot (each Material Layer Instance is its own asset), which blend asset sits between layers, and each layer's visibility. Instances with identical stacks share the same compiled shaders. Values inside layers (tints, roughness, textures) are ordinary parameters and add nothing; a static switch inside a layer counts like any static switch | Material artist |
+| Usage flags (Used with Skeletal Mesh, Niagara Sprites, Instanced Static Meshes, Static Lighting…) | Each kind of geometry needs its own vertex shader setup, called a vertex factory, so each flag adds a set of versions. | Material artist, or the editor automatically |
+| Base property overrides on instances | Blend mode, shading model, two-sided, thin surface, dithered LOD transition, cast dynamic shadow as masked, translucent velocity, pixel animation, tessellation, opacity mask clip value, displacement scaling, displacement fade, fade range and max World Position Offset displacement. 5.8 also adds per-instance usage flags. | Material artist |
+| Render passes | Base pass, depth, shadows, velocity and others each need their own shader. | Engine |
+| Project features | Static lighting, low quality lightmaps, point light shadows, skin cache and similar options decide which families of shaders exist at all. | Tech art, Project Settings |
+| Quality levels | A Quality Switch node adds a version for each quality input that is wired differently from Default. | Material Artist and Tech Art |
+| Platforms | Each shader platform (PC DirectX 12, Vulkan, consoles, mobile) is compiled separately. | Tech art, build setup |
+
+### The override checkbox trap
+
+An instance gets its own static permutation as soon as any static parameter override is ticked, even if you tick it and leave the value the same as the parent's. So untick every static override you don't actually change.
+
+Base property overrides work differently - the value decides. For blend mode, shading model, two-sided, opacity mask clip value, usage flags and the rest:
+
+|  | Ticked, same value as parent | Ticked, different value | Unticked, any value left in the field |
+| --- | --- | --- | --- |
+| Static switch / mask | permutation | permutation | no permutation, parent's value used |
+| Base property | no permutation | permutation | no permutation, parent's value used |
+
+Important detail - the Material Analyzer counts checkboxes, not values. An instance with a ticked base property at the parent's value shows up in the Analyzer, even though the engine compiles nothing new for it. It's harmless but misleading: unticking it cleans up the report without changing any shaders.
+
+## Where the cost shows up
+
+Permutations cost shows up in three places, and only one of them is visible while you work:
+
+- **Iteration time.** Every version has to compile. Each instance permutation's shader map is keyed to the base material's current state, so when you change one node in a big master material, every combination in use has to rebuild.
+- **Build size and memory.** Every compiled version is stored in the shader cache and shipped with the game.
+- **Stutter in the shipped game.** On PC, the GPU driver turns shader bytecode into machine code for the installed GPU, combined with the render state of the draw (a Pipeline State Object, PSO). If a PSO hasn't been prepared when it is first needed, the frame can stall while it compiles [@terelst2025].
+
+## Static or dynamic
+
+The alternative to a static switch is a regular parameter - a scalar used as a lerp alpha or a multiplier. It doesn't create a new version, but the cost would be the same regardless of the result being visible or not.
+
+So every switch is a trade between runtime cost and permutation count. A rough guide:
+
+| Use a static switch when | Use a regular parameter when |
+| --- | --- |
+| The feature is expensive: extra texture samples, a second UV set, parallax, complex blending. | The feature is cheap: a tint, a multiplier, a small adjustment. |
+| Most instances leave it off. | Most instances use it anyway. |
+| It is set once per family of assets and rarely changes. | Artists tweak it per instance, or it has to change at runtime. |
+| Turning it off actually removes work from the shader. | It only changes values, not the amount of work. |
+
+## Working rules
+
+### While designing a master material
+
+| Don't | Do instead | Why |
+| --- | --- | --- |
+| Add a static switch for a cheap feature. | Use a regular parameter for tints, multipliers and small adjustments. | A switch doubles the possible versions; a cheap feature saves almost nothing at runtime. |
+| Build one master with dozens of switches for everypossible use case. | Make a few focused masters. | Every unusual combination someone picks becomes a new shader set. |
+| Wire every Quality Switch input "just in case". | Wire only the quality levels that really need different logic, agreed with Tech Art. | Each input wired differently from Default adds a version. |
+| Leave usage flags the material doesn't need. | Tick only the geometry types the material is meant for. | Each usage flag adds vertex factory versions. |
+| Leave Automatically Set Usage in Editor on for shared masters. | Turn it off on masters and set the flags on purpose. | One accidental preview adds flags to the master or creates a new permutation on an instance. |
+
+## Material Analyzer
+
+You can find it in Tools > Audit > Material Analyzer.
+
+Pick a material in Material to Analyze. It lists every descendant instance with columns for children, base property overrides, material layer parameters, static switch parameters and static component mask parameters, and can export the list to CSV. Below the list, it groups instances that have identical static permutations and recommends reparenting them so only dynamic parameters differ. After reparenting, remove the static overrides from the children, or each one still keeps its own data.
