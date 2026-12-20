@@ -572,16 +572,15 @@ window.Quarto = {
 <p>Log example:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -593,7 +592,6 @@ window.Quarto = {
 <th>Lux</th>
 <th>Incident EV</th>
 <th>Reflected EV</th>
-<th>EV Delta</th>
 <th>Albedo</th>
 </tr>
 </thead>
@@ -607,7 +605,6 @@ window.Quarto = {
 <td>4200</td>
 <td>10.71</td>
 <td>11.7</td>
-<td>+0.99</td>
 <td>0.36</td>
 </tr>
 <tr class="even">
@@ -619,7 +616,6 @@ window.Quarto = {
 <td>4150</td>
 <td>10.70</td>
 <td>10.3</td>
-<td>-0.40</td>
 <td>0.14</td>
 </tr>
 </tbody>
@@ -730,10 +726,14 @@ window.Quarto = {
 </section>
 <section id="wet-vs.-dry-albedo-shift" class="level4">
 <h4 class="anchored" data-anchor-id="wet-vs.-dry-albedo-shift">Wet vs.&nbsp;Dry Albedo Shift</h4>
-<p>To measure how much wetness darkens a surface:</p>
+<p>Having both albedos as linear values, the relative darkening is:</p>
 <p><span class="math display">
-\Delta \text{Albedo} = \text{Albedo}_{\text{wet}} - \text{Albedo}_{\text{dry}}
+\text{darkening (\%)} = \left(1 - \frac{\rho_{\text{wet}}}{\rho_{\text{dry}}}\right) \cdot 100
 </span></p>
+<p><strong>​If you measured with a light meter, you don’t need the albedos at all.</strong> Read both states in the same light. The darkening then comes straight from the two reflected EV readings, and the meter’s constants and the gray card cancel out:</p>
+<p><span class="math display">\text{darkening (\%)} = \left(1 - 2^{\,\mathrm{EV_{wet}} - \mathrm{EV_{dry}}}\right) \cdot 100</span></p>
+<p>For example, if the wet surface reads 1 EV lower than the dry one, it’s 50% darker.</p>
+<p>If the light changed between the two readings, correct each reading with its own incident EV first: use (EV wet − EV incident, wet) − (EV dry − EV incident, dry).</p>
 
 
 </section>
