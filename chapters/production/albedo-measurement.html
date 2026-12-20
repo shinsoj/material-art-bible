@@ -397,15 +397,14 @@ window.Quarto = {
   <li><a href="#using-colorimeter" id="toc-using-colorimeter" class="nav-link active" data-scroll-target="#using-colorimeter"><span class="header-section-number">21.1</span> Using colorimeter</a></li>
   <li><a href="#using-light-meter" id="toc-using-light-meter" class="nav-link" data-scroll-target="#using-light-meter"><span class="header-section-number">21.2</span> Using light meter</a>
   <ul class="collapse">
-  <li><a href="#optional-cross-calibration-offset-delta_textcal" id="toc-optional-cross-calibration-offset-delta_textcal" class="nav-link" data-scroll-target="#optional-cross-calibration-offset-delta_textcal"><span class="header-section-number">21.2.1</span> (Optional) Cross-Calibration Offset (<span class="math inline">\Delta_{\text{cal}}</span>)</a></li>
+  <li><a href="#cross-calibration-offset" id="toc-cross-calibration-offset" class="nav-link" data-scroll-target="#cross-calibration-offset"><span class="header-section-number">21.2.1</span> Cross-Calibration Offset</a></li>
   <li><a href="#record-data" id="toc-record-data" class="nav-link" data-scroll-target="#record-data"><span class="header-section-number">21.2.2</span> Record data</a></li>
   <li><a href="#uneven-surfaces" id="toc-uneven-surfaces" class="nav-link" data-scroll-target="#uneven-surfaces"><span class="header-section-number">21.2.3</span> Uneven surfaces</a></li>
   </ul></li>
-  <li><a href="#formulas" id="toc-formulas" class="nav-link" data-scroll-target="#formulas"><span class="header-section-number">21.3</span> Formulas</a>
+  <li><a href="#under-the-hood-formulas" id="toc-under-the-hood-formulas" class="nav-link" data-scroll-target="#under-the-hood-formulas"><span class="header-section-number">21.3</span> Under the hood: Formulas</a>
   <ul class="collapse">
-  <li><a href="#convert-lux-to-incident-ev-iso-100" id="toc-convert-lux-to-incident-ev-iso-100" class="nav-link" data-scroll-target="#convert-lux-to-incident-ev-iso-100"><span class="header-section-number">21.3.1</span> Convert Lux to Incident EV (ISO 100)</a></li>
-  <li><a href="#calibrated-surface-albedo" id="toc-calibrated-surface-albedo" class="nav-link" data-scroll-target="#calibrated-surface-albedo"><span class="header-section-number">21.3.2</span> Calibrated Surface Albedo</a></li>
-  <li><a href="#wet-vs.-dry-albedo-shift" id="toc-wet-vs.-dry-albedo-shift" class="nav-link" data-scroll-target="#wet-vs.-dry-albedo-shift"><span class="header-section-number">21.3.3</span> Wet vs.&nbsp;Dry Albedo Shift</a></li>
+  <li><a href="#ev-and-calibration" id="toc-ev-and-calibration" class="nav-link" data-scroll-target="#ev-and-calibration"><span class="header-section-number">21.3.1</span> EV and calibration</a></li>
+  <li><a href="#getting-albedo-from-light-meters" id="toc-getting-albedo-from-light-meters" class="nav-link" data-scroll-target="#getting-albedo-from-light-meters"><span class="header-section-number">21.3.2</span> Getting albedo from light meters</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -432,28 +431,92 @@ window.Quarto = {
 </header>
 
 
+<p>You can measure albedo of a surface by using either a light meter or colorimeter.</p>
+<p>A colorimeter touches a small flat patch, lights it with its own lamp at a fixed angle, and gives you a full color (XYZ / Lab, so luminance and hue). A light meter compares the light falling on a surface with the light coming off it, and gives you one number, the luminance reflectance, with no color. For things a colorimeter can’t touch or can’t average (grass, snow, gravel, a whole wet road, a puddle) the light meter is the only option.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Colorimeter / spectrophotometer</th>
+<th>Light meter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Physical quantity</td>
+<td>Reflectance of the sample relative to a white calibration tile, under the device’s own light</td>
+<td>Illuminance E (lux, or incident EV) and luminance L (cd/m², or reflected EV), under whatever light is there</td>
+</tr>
+<tr class="even">
+<td>Output</td>
+<td>XYZ, Lab, sRGB; a spectrophotometer also gives the reflectance curve (usually 400–700 nm in 10 nm steps)</td>
+<td>Two EV numbers; reflectance is calculated from them</td>
+</tr>
+<tr class="odd">
+<td>Color</td>
+<td>Yes (full color)</td>
+<td>No (luminance only)</td>
+</tr>
+<tr class="even">
+<td>Light source</td>
+<td>Built in, stable</td>
+<td>Sun, sky or lamps; changes with clouds and time</td>
+</tr>
+<tr class="odd">
+<td>Geometry</td>
+<td>Fixed by the device: 45°/0°, or d/8 with SCE or SCI</td>
+<td>Depends on how you hold the meter</td>
+</tr>
+<tr class="even">
+<td>Shine (specular)</td>
+<td>Left out (45°/0°, SCE) or counted (SCI), by choice</td>
+<td>Counted whenever the surface reflects something bright toward the meter</td>
+</tr>
+<tr class="odd">
+<td>Area measured</td>
+<td>A circle of 2–8 mm</td>
+<td>From tens of centimeters to meters, depending on angle and height</td>
+</tr>
+<tr class="even">
+<td>Contact</td>
+<td>Yes, pressed against a flat solid patch</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
 <section id="using-colorimeter" class="level2" data-number="21.1">
 <h2 data-number="21.1" class="anchored" data-anchor-id="using-colorimeter"><span class="header-section-number">21.1</span> Using colorimeter</h2>
+<p>Colorimeter gives you sRGB, CIE Lab, and LRV</p>
 </section>
 <section id="using-light-meter" class="level2" data-number="21.2">
 <h2 data-number="21.2" class="anchored" data-anchor-id="using-light-meter"><span class="header-section-number">21.2</span> Using light meter</h2>
-<p>To measure albedo with light meter, it should have incident and reflected metering.</p>
+<p>To measure albedo with a light meter, it should have incident and reflected metering.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Reflected - Incident = Albedo
+<span class="screen-reader-only">Tip</span>Incident vs.&nbsp;Reflected
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>Incident</strong> = Light Arriving<br>
 <strong>Reflected</strong> = Light Bouncing Back<br>
-<strong>Albedo</strong> = Surface Reflectivity = Reflected - Incident</p>
+</p>
 </div>
 </div>
-<p>Incident vs.&nbsp;Reflected Metering:</p>
+<p>This is the whole light-meter method in one line:</p>
+<p><span class="math display">
+\rho = \frac{\pi L}{E}
+</span></p>
+<p>Which means: reflectance equals pi times the surface’s luminance ( the light coming off the surface), divided by illuminance (the light falling on it). [S1]</p>
+<p>Incident and reflected metering use cases and definition:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -480,37 +543,32 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<section id="optional-cross-calibration-offset-delta_textcal" class="level3" data-number="21.2.1">
-<h3 data-number="21.2.1" class="anchored" data-anchor-id="optional-cross-calibration-offset-delta_textcal"><span class="header-section-number">21.2.1</span> (Optional) Cross-Calibration Offset (<span class="math inline">\Delta_{\text{cal}}</span>)</h3>
-<p>Do this step if you’re using separate devices (one with incident and other with reflected metering), to eliminate factory bias between the sensors. Measure a reference surface under diffused overcast light or indoor overhead lighting.</p>
+<section id="cross-calibration-offset" class="level3" data-number="21.2.1">
+<h3 data-number="21.2.1" class="anchored" data-anchor-id="cross-calibration-offset"><span class="header-section-number">21.2.1</span> Cross-Calibration Offset</h3>
+<p>Calibrate against a known target. Usually a 18% grey card. That’s needed to eliminate factory bias between the sensors. Measure a reference surface under diffused <strong>overcast light</strong> or indoor overhead lighting (avoid direct sun or angled lamps).</p>
 <ol type="1">
-<li>Place a clean, matte sheet of <strong>A4 white office paper</strong> (or an 18% gray card) flat on a ground-level surface outdoors under an <strong>overcast sky</strong> (avoid direct sun or angled lamps).</li>
-<li>Set the incident light meter flat on the paper facing straight up and record the <strong>Lux</strong> value.</li>
-<li>Hold the reflected light meter roughly <strong>15–20 cm</strong> above the center of the sheet pointing straight down 90°, ensuring the paper completely fills the sensor cone (check the specifications, it’s usually around 30-40°) and no body shadow falls on the paper. Record the <strong>EV</strong> value.</li>
-<li>Apply both values into the <span class="math inline">\Delta_{\text{cal}}</span> formula below and save that constant in your database.</li>
+<li>Place an 18% gray card flat on a ground-level surface. It must fill the meter’s reflected angle: a 40° lens covers a circle about 0.73 × the distance wide (computed), so an A4 card has to be read from about 25 cm.</li>
+<li>Set the incident light meter flat on the card facing straight up and record the <strong>Lux</strong> or <strong>incident EV</strong> value (depends on a device).</li>
+<li>Hold the reflected light meter roughly <strong>15–20 cm</strong> above the center of the sheet pointing straight down at 90°, ensuring the paper completely fills the sensor cone (check the specifications, it’s usually around 30-40°) and no body shadow falls on the paper. Record the <strong>EV</strong> value.</li>
+<li>Apply both values into the <strong>offset</strong> formula below and <strong>save that constant in your database</strong>.</li>
 </ol>
-<p><strong>Using standard 80gsm white printer paper (~75% albedo, <span class="math inline">+2.06\text{ EV}</span> above middle gray):</strong></p>
+<p><strong>Using an 18% photography gray card:</strong></p>
 <p><span class="math display">
-\Delta_{\text{cal}} = \text{EV}_{\text{reflected (paper)}} - \left(\text{EV}_{\text{incident}} + 2.06\right)
-</span></p>
-<p><strong>Using an 18% photography gray card (<span class="math inline">0.00\text{ EV}</span> offset):</strong></p>
-<p><span class="math display">
-\Delta_{\text{cal}} = \text{EV}_{\text{reflected (gray)}} - \text{EV}_{\text{incident}}
+\text{offset} = \text{EV}_{\text{reflected from gray card}} - \text{EV}_{\text{incident}}
 </span></p>
 </section>
 <section id="record-data" class="level3" data-number="21.2.2">
 <h3 data-number="21.2.2" class="anchored" data-anchor-id="record-data"><span class="header-section-number">21.2.2</span> Record data</h3>
 <ol type="1">
 <li><strong>Record environmental metadata:</strong> Date, Time, Phase (Dawn, Noon, Golden Hour, Night, etc), and Sky Condition.</li>
-<li><strong>Measure incident light:</strong> Hold the device flat and level facing straight up at the sky (waist or ground height, away from walls/trees). Record <strong>Lux</strong> (and optionally <strong>Kelvin (K)</strong>, and <strong>Duv</strong> if you also measure color temperature and tint).</li>
+<li><strong>Measure incoming light:</strong> Hold the device flat and level facing straight up at the sky (waist or ground height, away from walls/trees). Record <strong>Lux</strong> (and optionally <strong>Kelvin (K)</strong>, and <strong>Duv</strong> if you also measure color temperature and tint) or incident EV (depending on your device’s output), either will work.</li>
 <li><strong>Measure dry surface (reflected meter):</strong> Hold the device <strong>0.5–1.0 m</strong> above the target material pointing <strong>straight down 90°</strong>. Step away from the sun so your shadow never enters the measurement circle (~0.5 m diameter at 1 m height).</li>
 <li><strong>Measure wet surface (reflected meter):</strong> Thoroughly wet a patch at least <strong>0.7 m wide</strong> (or measure naturally rain-soaked pavement), let standing puddles drain so there is no mirror glare, and repeat the 90° downward reading immediately while incident sky Lux is unchanged.</li>
 </ol>
 <p>On partly cloudy days, incident Lux can jump 2–3 stops in seconds. Always capture Lux immediately before or after each reflected reading.</p>
-<p>You can use this converter, so you don’t need to do the math:</p>
+<p>You can use this converter, so you don’t need to do the math. Lux and incident EV are converting into each other automatically, so you need only one of them:</p>
 <iframe src="../../widgets/lux-ev-albedo-converter.html" title="Albedo from Lux and EV converter" width="100%" height="303" style="border:0" loading="lazy">
 </iframe>
-<p><em>Calibration offset <span class="math inline">\Delta_{\text{cal}}</span> is 0 if you’re using one device with both modes. Otherwise you need to use the value you found in previous step.</em></p>
 <p>Log example:</p>
 <table class="caption-top table">
 <colgroup>
@@ -579,35 +637,106 @@ window.Quarto = {
 </ul>
 </section>
 </section>
-<section id="formulas" class="level2" data-number="21.3">
-<h2 data-number="21.3" class="anchored" data-anchor-id="formulas"><span class="header-section-number">21.3</span> Formulas</h2>
-<p>Below are the formulas, if you want to know the under the hood details.</p>
-<section id="convert-lux-to-incident-ev-iso-100" class="level3" data-number="21.3.1">
-<h3 data-number="21.3.1" class="anchored" data-anchor-id="convert-lux-to-incident-ev-iso-100"><span class="header-section-number">21.3.1</span> Convert Lux to Incident EV (ISO 100)</h3>
-<p>If your device shows Lux, and not EV, you can conver it. Using the standard Sekonic incident calibration constant (<span class="math inline">C = 2.5</span>) here:</p>
+<section id="under-the-hood-formulas" class="level2" data-number="21.3">
+<h2 data-number="21.3" class="anchored" data-anchor-id="under-the-hood-formulas"><span class="header-section-number">21.3</span> Under the hood: Formulas</h2>
+<p>Below are all the formulas used in calculations, if you want to know the under the hood details.</p>
+<section id="ev-and-calibration" class="level3" data-number="21.3.1">
+<h3 data-number="21.3.1" class="anchored" data-anchor-id="ev-and-calibration"><span class="header-section-number">21.3.1</span> EV and calibration</h3>
+<section id="how-a-photo-meter-turns-light-into-ev" class="level4">
+<h4 class="anchored" data-anchor-id="how-a-photo-meter-turns-light-into-ev">How a photo meter turns light into EV</h4>
+<p>A photo meter doesn’t show lux or cd/m² in reflected mode; it shows EV. It gets there with its two calibration constants. At ISO 100:</p>
 <p><span class="math display">
-\text{EV}_{\text{incident}} = \log_2\left(\frac{\text{Lux}}{2.5}\right)
+\mathrm{EV_{incident}} = \log_2\!\left(\frac{E \cdot 100}{C}\right)
+\qquad
+\mathrm{EV_{reflected}} = \log_2\!\left(\frac{L \cdot 100}{K}\right)
+</span></p>
+<p>This means the two readings can only be compared through K and C.</p>
+</section>
+<section id="the-meters-agreement-point-πkc" class="level4">
+<h4 class="anchored" data-anchor-id="the-meters-agreement-point-πkc">The meter’s “agreement point”: πK/C</h4>
+<p>This formula answers for which surface do the incident and the reflected reading show the same EV.</p>
+<p><span class="math display">
+\rho_{\text{agree}} = \frac{\pi L}{E} = \frac{\pi K}{C}
+</span></p>
+<p>So the line R = πL/E = πK/C that you may see in sources is two statements in one. The first part (πL/E) is true for any matte surface: it is the albedo formula. The second part (= πK/C) is true only for the one surface on which both readings agree. πK/C is a fixed property of the meter, not of anything you measure. [S4]</p>
+</section>
+</section>
+<section id="getting-albedo-from-light-meters" class="level3" data-number="21.3.2">
+<h3 data-number="21.3.2" class="anchored" data-anchor-id="getting-albedo-from-light-meters"><span class="header-section-number">21.3.2</span> Getting albedo from light meters</h3>
+<section id="which-albedo-formula-to-use" class="level4">
+<h4 class="anchored" data-anchor-id="which-albedo-formula-to-use">Which albedo formula to use</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Your setup</th>
+<th>Formula</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lux meter + luminance meter</td>
+<td>ρ = π L / E</td>
+<td>Direct, no constants</td>
+</tr>
+<tr class="even">
+<td>Photo meter, no reference card</td>
+<td>Formula 1: ρ = (πK/C) · 2^(EV reflected − EV incident)</td>
+<td>Depends on the maker’s K and C</td>
+</tr>
+<tr class="odd">
+<td>Photo meter with a card of known reflectance</td>
+<td>Formula 2: ρ = ρ card · 2^(EV surface − EV incident − offset)</td>
+<td>Recommended, constants cancel out</td>
+</tr>
+<tr class="even">
+<td>Two flat lux meters, up and down</td>
+<td>albedo = E down / E up</td>
+<td>No matte assumption</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="albedo-formula-1-from-two-ev-readings-using-the-meters-constants" class="level4">
+<h4 class="anchored" data-anchor-id="albedo-formula-1-from-two-ev-readings-using-the-meters-constants">Albedo formula 1: from two EV readings, using the meter’s constants</h4>
+<p>Each stop the surface reads above or below the incident reading doubles or halves the reflectance, starting from the agreement point:</p>
+<p><span class="math display">
+\rho = \frac{\pi K}{C} \cdot 2^{\,\mathrm{EV_{reflected}} - \mathrm{EV_{incident}}}
+</span></p>
+<p>This is more correct than 18 × 2^ΔEV, but only as good as K and C provided by meter’s maker. Use it when you have no reference card.</p>
+</section>
+<section id="albedo-formula-2-calibrated-with-a-gray-card-recommended" class="level4">
+<h4 class="anchored" data-anchor-id="albedo-formula-2-calibrated-with-a-gray-card-recommended">Albedo formula 2: calibrated with a gray card (recommended)</h4>
+<p>With a card of known reflectance, the meter’s constants cancel out, and the result depends only on the card and the two readings.</p>
+<p><strong>Step 1. Get ρ card.</strong> You can either buy a 18% grey card, or measure a surface with colorimeter or spectrophotometer (ρ card = Y / 100).</p>
+<p>The card must be matte and large enough to fill the meter’s reflected angle: a 40° lens covers a circle about 0.73 × the distance wide (computed), so an A4 card has to be read from about 25 cm, without your shadow on it.</p>
+<p><strong>Step 2. Measure the offset.</strong> In the same light, read the incident EV and the card’s reflected EV:</p>
+<p><span class="math display">
+\text{offset} = \mathrm{EV}_{\text{reflected from card}} - \mathrm{EV}_{\text{incident}}
+</span></p>
+<p><strong>Step 3. Measure surfaces.</strong> If the card is still in front of you, compare the surface with the card directly:</p>
+<p><span class="math display">
+\rho = \rho_{\text{card}} \cdot 2^{\,\mathrm{EV_{surface}} - \mathrm{EV_{card}}}
+</span></p>
+<p>Without the card, use the offset instead. Since EV card = EV incident + offset:</p>
+<p><span class="math display">
+\rho = \rho_{\text{card}} \cdot 2^{\,\mathrm{EV_{surface}} - \mathrm{EV_{incident}} - \text{offset}}
 </span></p>
 </section>
-<section id="calibrated-surface-albedo" class="level3" data-number="21.3.2">
-<h3 data-number="21.3.2" class="anchored" data-anchor-id="calibrated-surface-albedo"><span class="header-section-number">21.3.2</span> Calibrated Surface Albedo</h3>
-<p>Because photographic meters calibrate middle gray (<span class="math inline">0\text{ EV}</span> difference) to <strong>18% reflectance</strong>, surface albedo is calculated as:</p>
-<p><span class="math display">
-\text{Albedo} = 0.18 \times 2^{\Delta\text{EV}}
-</span></p>
-<p>where EV delta is:</p>
-<p><span class="math display">
-\Delta\text{EV} = \text{EV}{\text{reflected}} - \text{EV}{\text{incident}} - \Delta_{\text{cal}}
-</span></p>
-</section>
-<section id="wet-vs.-dry-albedo-shift" class="level3" data-number="21.3.3">
-<h3 data-number="21.3.3" class="anchored" data-anchor-id="wet-vs.-dry-albedo-shift"><span class="header-section-number">21.3.3</span> Wet vs.&nbsp;Dry Albedo Shift</h3>
+<section id="wet-vs.-dry-albedo-shift" class="level4">
+<h4 class="anchored" data-anchor-id="wet-vs.-dry-albedo-shift">Wet vs.&nbsp;Dry Albedo Shift</h4>
 <p>To measure how much wetness darkens a surface:</p>
 <p><span class="math display">
 \Delta \text{Albedo} = \text{Albedo}_{\text{wet}} - \text{Albedo}_{\text{dry}}
 </span></p>
 
 
+</section>
 </section>
 </section>
 
