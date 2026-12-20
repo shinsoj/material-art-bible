@@ -76,10 +76,10 @@ You can use this converter, so you don't need to do the math. Lux and incident E
 
 Log example:
 
-| Date & Time | Phase | Sky / Weather | Surface | State | Lux | Incident EV | Reflected EV | EV Delta| Albedo |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 15-12-2026 13:10 | Afternoon | Heavy Overcast | Concrete Sidewalk | Dry | 4200 | 10.71 | 11.7 | +0.99 | 0.36 |
-| 15-12-2026 13:14 | Afternoon | Heavy Overcast | Concrete Sidewalk | Wet | 4150 | 10.70 | 10.3 | -0.40 | 0.14 |
+| Date & Time | Phase | Sky / Weather | Surface | State | Lux | Incident EV | Reflected EV | Albedo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 15-12-2026 13:10 | Afternoon | Heavy Overcast | Concrete Sidewalk | Dry | 4200 | 10.71 | 11.7 | 0.36 |
+| 15-12-2026 13:14 | Afternoon | Heavy Overcast | Concrete Sidewalk | Wet | 4150 | 10.70 | 10.3 | 0.14 |
 
 ### Uneven surfaces 
 
@@ -170,9 +170,16 @@ $$
 
 #### Wet vs. Dry Albedo Shift
 
-To measure how much wetness darkens a surface:
+Having both albedos as linear values, the relative darkening is:
 
 $$
-\Delta \text{Albedo} = \text{Albedo}_{\text{wet}} - \text{Albedo}_{\text{dry}}
+\text{darkening (\%)} = \left(1 - \frac{\rho_{\text{wet}}}{\rho_{\text{dry}}}\right) \cdot 100
 $$
 
+**​If you measured with a light meter, you don't need the albedos at all.** Read both states in the same light. The darkening then comes straight from the two reflected EV readings, and the meter's constants and the gray card cancel out:
+
+$$\text{darkening (\%)} = \left(1 - 2^{\,\mathrm{EV_{wet}} - \mathrm{EV_{dry}}}\right) \cdot 100$$
+
+For example, if the wet surface reads 1 EV lower than the dry one, it's 50% darker.
+
+If the light changed between the two readings, correct each reading with its own incident EV first: use (EV wet − EV incident, wet) − (EV dry − EV incident, dry).
