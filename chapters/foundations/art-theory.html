@@ -49,6 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-398ade4177bda8dd612a4b8ca3bb6912.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -393,6 +396,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="color-theory" class="level4">
 <h4 class="anchored" data-anchor-id="color-theory">Color theory</h4>
 <p>Hue, saturation and value; color temperature; color harmony and schemes; simultaneous contrast (how neighboring colors change each other); how atmosphere desaturates and shifts distant colors.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../../images/art-theory/color-schemes.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Color relationships"><img src="../../images/art-theory/color-schemes.png" class="img-fluid figure-img" alt="Color relationships"></a></p>
+<figcaption>Color relationships</figcaption>
+</figure>
+</div>
 <p><strong>For materials:</strong> base color is local color, the color of the surface itself without lighting, and it has to work in every lighting condition the game uses. Color theory is also what makes a set of materials feel like one palette instead of a pile of individually nice texturesthat don’t work together.</p>
 <p><strong>Practice:</strong> take a screenshot from a game or film you admire and pick out its palette, five to seven colors. Then check which of your own materials would fit into that palette and which would break it.Try to reproduce the scene with palette you pick.</p>
 </section>
@@ -991,6 +1000,38 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
