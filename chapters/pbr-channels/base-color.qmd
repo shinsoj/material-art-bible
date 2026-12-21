@@ -82,14 +82,7 @@ Exact sRGB to linear conversion compared with the gamma 2.2 shortcut
 
 ## Albedo and PBR
 
-### Albedo range
-
-- A range for albedo for non-metals is from 0.04 to 0.87 (56-240 sRGB).
-- Albedo values for metals range from 0.5 to 0.98 (180 to 250 sRGB).
-
-![The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.](../../images/base-color/albedo-tiers.png){#fig-albedo-tiers fig-alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."}
-
-Summary:
+Correct Base Color is important for correct lighting.
 
 - **Albedo that is too dark** does not give a good global illumination. Very dark surfaces return almost no indirect light, it dies after one or two bounces, shadows go black, and the scene needs extra fill lights to look right.
 - **Albedo that is too bright** keeps too much light in the scene. Indirect light stays strong, contrast flattens, and highlights clip.
@@ -98,6 +91,15 @@ Summary:
 ![Alt text](../../images/base-color/bounce-grid.png){#fig-bounce-grid}
 
 This is true whether the game is realistic or stylized. A stylized look built on believable albedo values gets better lighting for free, and the style comes from color and shape, not from breaking the light.
+
+### Albedo range
+
+- A range for albedo for non-metals is from 0.04 to 0.87 (56-240 sRGB).
+- Albedo values for metals range from 0.5 to 0.98 (180 to 250 sRGB).
+
+![The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.](../../images/base-color/albedo-tiers.png){#fig-albedo-tiers fig-alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."}
+
+Below are some of the surfaces brightness for reference:
 
 ::: {.content-visible when-format="html"}
 ::: {#fig-albedo-range}
@@ -108,7 +110,7 @@ Albedo of common non-metal surfaces on an sRGB axis. The hatched areas outside t
 :::
 
 
-### Measuring albedo
+### Validating albedo
 
 **Luminance** is used to find the albedo value, it weights the channels by how much each one contributes to perceived brightness. 
 
