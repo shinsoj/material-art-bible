@@ -7,6 +7,8 @@ aliases:
 
 Normal maps are important for defining the surface of the material, whether it’s smooth and polished, or rough and damaged. Normal map is important to distinguish sheet of metal from a rough slab of cement. Without a good normal map you get blobby and flat results.
 
+![Cliff side normal. [Dario Barresi (Photography), James Ray Cock (Photography), Jenelle van Heerden (Processing)](https://commons.wikimedia.org/wiki/File:Cliff_side_nor_gl_16k_(Dario_Barresi,_James_Ray_Cock_and_Jenelle_van_Heerden_via_Poly_Haven).jpg), CC0, via Wikimedia Commons](../../images/normal/cliff-side-normal.jpg)
+
 ## Packing Normal
 
 A common layout puts the normal's X and Y in R and G, because those are the only two channels a normal needs, and uses B and A for the next two maps. Usually, ambient occlusion and roughness.
@@ -21,4 +23,3 @@ A common layout puts the normal's X and Y in R and G, because those are the only
 ![MF_UnpackNOR](../../images/normal/normal-nor-unpack.png)
 
 A packed map is set to **Masks (no sRGB)**, or to **BC7**, with sRGB off.
-

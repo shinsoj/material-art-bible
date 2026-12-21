@@ -27,7 +27,7 @@ Everyone has their own idea in their mind, everyone has their own kind of imagin
 
 It’s even more important, when you’re working on recreating specific areas, biomes, interiors or centuries.
 
-**Ignoring references leads to inefficiency and inconsistency in quality and style.** Without concept and references you would create random materials that might still look nice by it’s own but won’t match each other on the level and **will not create a coherent image.** This will end up in **extended development times** with **reworks** and constant adjustments.
+**Ignoring references leads to inefficiency and inconsistency in quality and style.** Without concept and references you would create random materials that might still look nice on it’s own but won’t match each other on the level and **will not create a coherent image.** This will end up in **extended development times** with **reworks** and constant adjustments.
 
 ### Quality expectations and feedback
 

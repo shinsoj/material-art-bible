@@ -1,2 +1,41 @@
 # HDR in unreal engine {#sec-hdr}
 
+## Output devices, gamuts and nits
+
+### Output device (`r.HDR.Display.OutputDevice`)
+
+| Value | Device | Type | Notes |
+| --- | --- | --- | --- |
+| 0 | sRGB | SDR | Default |
+| 1 | Rec709 | SDR |  |
+| 2 | Explicit gamma mapping | SDR | Gamma from `r.TonemapperGamma`, or 2.2 if that is 0. On Apple platforms the 2.2 default is applied to every device, so sRGB and Rec709 also turn into Explicit Gamma there. |
+| 3 | ACES 1000 nit ST-2084 (PQ) | HDR | PQ-encoded output |
+| 4 | ACES 2000 nit ST-2084 (PQ) | HDR | PQ-encoded output |
+| 5 | ACES 1000 nit scRGB | HDR | Linear, white = 80 nits |
+| 6 | ACES 2000 nit scRGB | HDR | Linear, white = 80 nits |
+| 7 | Linear EXR | HDR | For capture: graded color, no tone curve, PQ-encoded. The tonemapper writes a 32-bit float target. |
+| 8 | Linear final color, no tone curve | HDR | Graded color only (16-bit float target) |
+| 9 | Linear final color with tone curve | (linear) | No device gamma |
+
+### Color gamut (`r.HDR.Display.ColorGamut`)
+
+| Value | Gamut |
+| --- | --- |
+| 0 | Rec709 / sRGB, D65 (default) |
+| 1 | DCI-P3, D65 |
+| 2 | Rec2020 / BT2020, D65 |
+| 3 | ACES, D60 |
+| 4 | ACEScg, D60 |
+
+### Brightness (nits) and paper white
+
+| Cvar | Default | Meaning |
+| --- | --- | --- |
+| `r.HDR.Display.MaxLuminance` | 0 | Configured peak nits when HDR output is on. Set by code from game user settings, not meant to be set by hand. |
+| `r.HDR.Display.MinLuminanceLog10` | −4 | Minimum display level (log10 nits), so 0.0001 nit. |
+| `r.HDR.Display.MidLuminance` | 15 | Display level for 18% gray. It feeds the ACES 1.3 tone-curve parameters; the 5.8 ACES 2.0 shader path does not read it. |
+| `r.HDR.Display.OverrideOSMaxLuminance` | false | Use the cvar peak instead of the one the OS reports. |
+| `r.HDR.PaperWhite` | 203 | Reference white in nits (BT.2408). |
+| `r.HDR.PaperWhite.Mode` | 0 | 0: platform paper white if available, otherwise the cvar; 1: always the cvar. |
+| `r.HDR.Aces.SceneColorMultiplier` | 1.5 | Multiplier on scene color before the ACES transform. |
+| `r.HDR.Aces.GamutCompression` | 0 | "HDR equivalent of BlueCorrection": bright blue desaturates instead of going violet. Used only by the ACES 1.3 parameters; the ACES 2.0 path does not read it. |

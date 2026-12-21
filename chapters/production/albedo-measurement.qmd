@@ -1,6 +1,6 @@
 # Albedo Measurement {#sec-albedo-measurement}
 
-You can measure albedo of a surface by using either a light meter or colorimeter.
+You can measure albedo of a surface by using either a **light meter** or a **colorimeter**.
 
 A colorimeter touches a small flat patch, lights it with its own lamp at a fixed angle, and gives you a full color (XYZ / Lab, so luminance and hue). A light meter compares the light falling on a surface with the light coming off it, and gives you one number, the luminance reflectance, with no color. For things a colorimeter can't touch or can't average (grass, snow, gravel, a whole wet road, a puddle) the light meter is the only option.
 
@@ -17,7 +17,12 @@ A colorimeter touches a small flat patch, lights it with its own lamp at a fixed
 
 ## Using colorimeter
 
-Colorimeter gives you sRGB, CIE Lab, and LRV
+|  | Specular | Use |
+| --- | --- | --- |
+| **45°/0°** (lit at 45°, read straight on) and **SCE** (specular component excluded) | They leave out the mirror reflection.  | This is for non-metal albedo measurement, and it is close to a cross-polarized photo. |
+| **SCI**  (specular component included) | Adds the surface reflection, about 4% for most non-metals. Glossy non-metals read lighter than their albedo.  | SCI is the useful for flat clean metals, where the reflection *is* the color. |
+
+On matte surfaces SCE and SCI are close, on glossy ones they differ.
 
 ## Using light meter
 
@@ -35,7 +40,7 @@ $$
 \rho = \frac{\pi L}{E}
 $$
 
-Which means: reflectance equals pi times the surface's luminance ( the light coming off the surface), divided by illuminance (the light falling on it). [S1] 
+Which means: reflectance equals pi times the surface's luminance (the light coming off the surface), divided by illuminance (the light falling on it). [S1] 
 
 Incident and reflected metering use cases and definition:
 
@@ -97,7 +102,7 @@ Consider to measure it in overcast diffuse lighting. Also, heavy rain or morning
 
 Below are all the formulas used in calculations, if you want to know the under the hood details.
 
-### EV and calibration
+### Getting EV 
 
 #### How a photo meter turns light into EV
 

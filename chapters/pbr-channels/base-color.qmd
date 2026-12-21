@@ -82,6 +82,32 @@ Exact sRGB to linear conversion compared with the gamma 2.2 shortcut
 
 ## Albedo and PBR
 
+### Albedo range
+
+- A range for albedo for non-metals is from 0.04 to 0.87 (56-240 sRGB).
+- Albedo values for metals range from 0.5 to 0.98 (180 to 250 sRGB).
+
+![The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.](../../images/base-color/albedo-tiers.png){#fig-albedo-tiers fig-alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."}
+
+Summary:
+
+- **Albedo that is too dark** does not give a good global illumination. Very dark surfaces return almost no indirect light, it dies after one or two bounces, shadows go black, and the scene needs extra fill lights to look right.
+- **Albedo that is too bright** keeps too much light in the scene. Indirect light stays strong, contrast flattens, and highlights clip.
+- **The effect is cumulative.** One dark material barely matters. A whole environment of dark materials changes the lighting of everything in it.
+
+![Alt text](../../images/base-color/bounce-grid.png){#fig-bounce-grid}
+
+This is true whether the game is realistic or stylized. A stylized look built on believable albedo values gets better lighting for free, and the style comes from color and shape, not from breaking the light.
+
+::: {.content-visible when-format="html"}
+::: {#fig-albedo-range}
+<iframe src="../../widgets/albedo-range-explorer-vertical.html" title="Albedo of common surfaces against the safe range" width="100%" height="1070" style="border:0" loading="lazy"></iframe>
+
+Albedo of common non-metal surfaces on an sRGB axis. The hatched areas outside the dashed lines are beyond the safe range, from coal (linear 0.04, sRGB 56) up to sRGB 240. Drag the handle to read an sRGB value and its linear equivalent.
+:::
+:::
+
+
 ### Measuring albedo
 
 **Luminance** is used to find the albedo value, it weights the channels by how much each one contributes to perceived brightness. 
@@ -100,33 +126,17 @@ Which means all these options would give the same result:
 
 ![How to calculate luminance](../../images/base-color/luminance-nodes.png){#fig-luminance-nodes}
 
-### Albedo range
-
-- A range for albedo for non-metals is from 0.04 to 0.87 (56-240 sRGB).
-- Albedo values for metals range from 0.5 to 0.98 (180 to 250 sRGB).
-
-![The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.](../../images/base-color/albedo-tiers.png){#fig-albedo-tiers fig-alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."}
-
-Summary:
-
-- **Albedo that is too dark** does not give a good global illumination. Very dark surfaces return almost no indirect light, it dies after one or two bounces, shadows go black, and the scene needs extra fill lights to look right.
-- **Albedo that is too bright** keeps too much light in the scene. Indirect light stays strong, contrast flattens, and highlights clip.
-- **The effect is cumulative.** One dark material barely matters. A whole environment of dark materials changes the lighting of everything in it.
-
-This is true whether the game is realistic or stylized. A stylized look built on believable albedo values gets better lighting for free, and the style comes from color and shape, not from breaking the light.
-
-::: {.content-visible when-format="html"}
-::: {#fig-albedo-range}
-<iframe src="../../widgets/albedo-range-explorer-vertical.html" title="Albedo of common surfaces against the safe range" width="100%" height="1070" style="border:0" loading="lazy"></iframe>
-
-Albedo of common non-metal surfaces on an sRGB axis. The hatched areas outside the dashed lines are beyond the safe range, from coal (linear 0.04, sRGB 56) up to sRGB 240. Drag the handle to read an sRGB value and its linear equivalent.
-:::
-:::
 
 ## From Base Color to the light you see
 
 Each color channel loses light separately, so bounced light becomes more saturated with every bounce.
 
-What you get at the end is an amount of light, in linear numbers. Before it reaches your screen it is multiplied by the exposure, passed through the tone mapper and converted back to sRGB.
+::: {.content-visible when-format="html"}
+::: {#fig-color-bleed-ray-path}
+<iframe src="../../widgets/color-bleed-ray-path.html" title="Color bleed: one light path, bounce by bounce" width="100%" height="400" style="border:0" loading="lazy"></iframe>
 
-![Alt text](../../images/base-color/bounce-grid.png){#fig-bounce-grid}
+Color bleed in bounce lighting. White light bounces five times between a colored wall and a white floor. Each hit multiplies the light by the surface albedo, so the light gets darker and takes on more of the wall color.
+:::
+:::
+
+What you get at the end is an amount of light, in linear numbers. Before it reaches your screen it is multiplied by the exposure, passed through the tone mapper and converted back to sRGB.
