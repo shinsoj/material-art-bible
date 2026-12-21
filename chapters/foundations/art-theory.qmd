@@ -18,6 +18,8 @@ Value is how light or dark something is, separate from its color. Learn how ligh
 
 Hue, saturation and value; color temperature; color harmony and schemes; simultaneous contrast (how neighboring colors change each other); how atmosphere desaturates and shifts distant colors.
 
+![Color relationships](../../images/art-theory/color-schemes.png)
+
 **For materials:** base color is local color, the color of the surface itself without lighting, and it has to work in every lighting condition the game uses. Color theory is also what makes a set of materials feel like one palette instead of a pile of individually nice texturesthat don't work together.
 
 **Practice:** take a screenshot from a game or film you admire and pick out its palette, five to seven colors. Then check which of your own materials would fit into that palette and which would break it.Try to reproduce the scene with palette you pick.

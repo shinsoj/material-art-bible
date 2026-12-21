@@ -76,7 +76,7 @@ So every switch is a trade between runtime cost and permutation count. A rough g
 
 ### While designing a master material
 
-| Don't | Do instead | Why |
+| Don't ❌ | Do instead ✔️ | Why |
 | --- | --- | --- |
 | Add a static switch for a cheap feature. | Use a regular parameter for tints, multipliers and small adjustments. | A switch doubles the possible versions; a cheap feature saves almost nothing at runtime. |
 | Build one master with dozens of switches for everypossible use case. | Make a few focused masters. | Every unusual combination someone picks becomes a new shader set. |
