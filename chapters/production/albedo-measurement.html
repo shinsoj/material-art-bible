@@ -403,7 +403,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#under-the-hood-formulas" id="toc-under-the-hood-formulas" class="nav-link" data-scroll-target="#under-the-hood-formulas"><span class="header-section-number">21.3</span> Under the hood: Formulas</a>
   <ul class="collapse">
-  <li><a href="#ev-and-calibration" id="toc-ev-and-calibration" class="nav-link" data-scroll-target="#ev-and-calibration"><span class="header-section-number">21.3.1</span> EV and calibration</a></li>
+  <li><a href="#getting-ev" id="toc-getting-ev" class="nav-link" data-scroll-target="#getting-ev"><span class="header-section-number">21.3.1</span> Getting EV</a></li>
   <li><a href="#getting-albedo-from-light-meters" id="toc-getting-albedo-from-light-meters" class="nav-link" data-scroll-target="#getting-albedo-from-light-meters"><span class="header-section-number">21.3.2</span> Getting albedo from light meters</a></li>
   </ul></li>
   </ul>
@@ -431,7 +431,7 @@ window.Quarto = {
 </header>
 
 
-<p>You can measure albedo of a surface by using either a light meter or colorimeter.</p>
+<p>You can measure albedo of a surface by using either a <strong>light meter</strong> or a <strong>colorimeter</strong>.</p>
 <p>A colorimeter touches a small flat patch, lights it with its own lamp at a fixed angle, and gives you a full color (XYZ / Lab, so luminance and hue). A light meter compares the light falling on a surface with the light coming off it, and gives you one number, the luminance reflectance, with no color. For things a colorimeter can’t touch or can’t average (grass, snow, gravel, a whole wet road, a puddle) the light meter is the only option.</p>
 <table class="caption-top table">
 <colgroup>
@@ -491,7 +491,33 @@ window.Quarto = {
 </table>
 <section id="using-colorimeter" class="level2" data-number="21.1">
 <h2 data-number="21.1" class="anchored" data-anchor-id="using-colorimeter"><span class="header-section-number">21.1</span> Using colorimeter</h2>
-<p>Colorimeter gives you sRGB, CIE Lab, and LRV</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Specular</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>45°/0°</strong> (lit at 45°, read straight on) and <strong>SCE</strong> (specular component excluded)</td>
+<td>They leave out the mirror reflection.</td>
+<td>This is for non-metal albedo measurement, and it is close to a cross-polarized photo.</td>
+</tr>
+<tr class="even">
+<td><strong>SCI</strong> (specular component included)</td>
+<td>Adds the surface reflection, about 4% for most non-metals. Glossy non-metals read lighter than their albedo.</td>
+<td>SCI is the useful for flat clean metals, where the reflection <em>is</em> the color.</td>
+</tr>
+</tbody>
+</table>
+<p>On matte surfaces SCE and SCI are close, on glossy ones they differ.</p>
 </section>
 <section id="using-light-meter" class="level2" data-number="21.2">
 <h2 data-number="21.2" class="anchored" data-anchor-id="using-light-meter"><span class="header-section-number">21.2</span> Using light meter</h2>
@@ -515,7 +541,7 @@ window.Quarto = {
 <p><span class="math display">
 \rho = \frac{\pi L}{E}
 </span></p>
-<p>Which means: reflectance equals pi times the surface’s luminance ( the light coming off the surface), divided by illuminance (the light falling on it). [S1]</p>
+<p>Which means: reflectance equals pi times the surface’s luminance (the light coming off the surface), divided by illuminance (the light falling on it). [S1]</p>
 <p>Incident and reflected metering use cases and definition:</p>
 <table class="caption-top table">
 <colgroup>
@@ -636,8 +662,8 @@ window.Quarto = {
 <section id="under-the-hood-formulas" class="level2" data-number="21.3">
 <h2 data-number="21.3" class="anchored" data-anchor-id="under-the-hood-formulas"><span class="header-section-number">21.3</span> Under the hood: Formulas</h2>
 <p>Below are all the formulas used in calculations, if you want to know the under the hood details.</p>
-<section id="ev-and-calibration" class="level3" data-number="21.3.1">
-<h3 data-number="21.3.1" class="anchored" data-anchor-id="ev-and-calibration"><span class="header-section-number">21.3.1</span> EV and calibration</h3>
+<section id="getting-ev" class="level3" data-number="21.3.1">
+<h3 data-number="21.3.1" class="anchored" data-anchor-id="getting-ev"><span class="header-section-number">21.3.1</span> Getting EV</h3>
 <section id="how-a-photo-meter-turns-light-into-ev" class="level4">
 <h4 class="anchored" data-anchor-id="how-a-photo-meter-turns-light-into-ev">How a photo meter turns light into EV</h4>
 <p>A photo meter doesn’t show lux or cd/m² in reflected mode; it shows EV. It gets there with its two calibration constants. At ISO 100:</p>

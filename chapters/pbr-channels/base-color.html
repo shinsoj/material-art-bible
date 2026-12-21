@@ -439,8 +439,8 @@ window.Quarto = {
   </ul></li>
   <li><a href="#albedo-and-pbr" id="toc-albedo-and-pbr" class="nav-link" data-scroll-target="#albedo-and-pbr"><span class="header-section-number">4.2</span> Albedo and PBR</a>
   <ul class="collapse">
-  <li><a href="#measuring-albedo" id="toc-measuring-albedo" class="nav-link" data-scroll-target="#measuring-albedo"><span class="header-section-number">4.2.1</span> Measuring albedo</a></li>
-  <li><a href="#albedo-range" id="toc-albedo-range" class="nav-link" data-scroll-target="#albedo-range"><span class="header-section-number">4.2.2</span> Albedo range</a></li>
+  <li><a href="#albedo-range" id="toc-albedo-range" class="nav-link" data-scroll-target="#albedo-range"><span class="header-section-number">4.2.1</span> Albedo range</a></li>
+  <li><a href="#measuring-albedo" id="toc-measuring-albedo" class="nav-link" data-scroll-target="#measuring-albedo"><span class="header-section-number">4.2.2</span> Measuring albedo</a></li>
   </ul></li>
   <li><a href="#from-base-color-to-the-light-you-see" id="toc-from-base-color-to-the-light-you-see" class="nav-link" data-scroll-target="#from-base-color-to-the-light-you-see"><span class="header-section-number">4.3</span> From Base Color to the light you see</a></li>
   </ul>
@@ -553,38 +553,8 @@ Figure&nbsp;4.4: Exact sRGB to linear conversion compared with the gamma 2.2 sho
 </section>
 <section id="albedo-and-pbr" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="albedo-and-pbr"><span class="header-section-number">4.2</span> Albedo and PBR</h2>
-<section id="measuring-albedo" class="level3" data-number="4.2.1">
-<h3 data-number="4.2.1" class="anchored" data-anchor-id="measuring-albedo"><span class="header-section-number">4.2.1</span> Measuring albedo</h3>
-<p><strong>Luminance</strong> is used to find the albedo value, it weights the channels by how much each one contributes to perceived brightness.</p>
-<p>Luminance Y of an image is calculated by applying a weighted formula to the linear RGB values of each pixel to match human perception, heavily favoring green:</p>
-<p><span class="math display">
-Y = (0.2126 * linearR + 0.7152 * linearG + 0.0722 * linearB)
-</span></p>
-<p>The formula is a dot product. Desaturation node with default parameters gives exactly the same result:</p>
-<div id="fig-desaturation-node" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-desaturation-node-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../images/base-color/desaturation-node.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;4.5: Alt text"><img src="../../images/base-color/desaturation-node.png" class="img-fluid figure-img"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-desaturation-node-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.5: Alt text
-</figcaption>
-</figure>
-</div>
-<p>Which means all these options would give the same result:</p>
-<div id="fig-luminance-nodes" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-luminance-nodes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../images/base-color/luminance-nodes.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;4.6: How to calculate luminance"><img src="../../images/base-color/luminance-nodes.png" class="img-fluid figure-img"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-luminance-nodes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.6: How to calculate luminance
-</figcaption>
-</figure>
-</div>
-</section>
-<section id="albedo-range" class="level3" data-number="4.2.2">
-<h3 data-number="4.2.2" class="anchored" data-anchor-id="albedo-range"><span class="header-section-number">4.2.2</span> Albedo range</h3>
+<section id="albedo-range" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="albedo-range"><span class="header-section-number">4.2.1</span> Albedo range</h3>
 <ul>
 <li>A range for albedo for non-metals is from 0.04 to 0.87 (56-240 sRGB).</li>
 <li>Albedo values for metals range from 0.5 to 0.98 (180 to 250 sRGB).</li>
@@ -592,10 +562,10 @@ Figure&nbsp;4.6: How to calculate luminance
 <div id="fig-albedo-tiers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-albedo-tiers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../images/base-color/albedo-tiers.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4.7: The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30."><img src="../../images/base-color/albedo-tiers.png" class="img-fluid figure-img" alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."></a>
+<a href="../../images/base-color/albedo-tiers.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;4.5: The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30."><img src="../../images/base-color/albedo-tiers.png" class="img-fluid figure-img" alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-albedo-tiers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.7: The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.
+Figure&nbsp;4.5: The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.
 </figcaption>
 </figure>
 </div>
@@ -605,6 +575,16 @@ Figure&nbsp;4.7: The albedo tiers on an sRGB axis. The safe range is linear 0.04
 <li><strong>Albedo that is too bright</strong> keeps too much light in the scene. Indirect light stays strong, contrast flattens, and highlights clip.</li>
 <li><strong>The effect is cumulative.</strong> One dark material barely matters. A whole environment of dark materials changes the lighting of everything in it.</li>
 </ul>
+<div id="fig-bounce-grid" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bounce-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../images/base-color/bounce-grid.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;4.6: Alt text"><img src="../../images/base-color/bounce-grid.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bounce-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.6: Alt text
+</figcaption>
+</figure>
+</div>
 <p>This is true whether the game is realistic or stylized. A stylized look built on believable albedo values gets better lighting for free, and the style comes from color and shape, not from breaking the light.</p>
 <div id="fig-albedo-range" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -613,7 +593,37 @@ Figure&nbsp;4.7: The albedo tiers on an sRGB axis. The safe range is linear 0.04
 </iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-albedo-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.8: Albedo of common non-metal surfaces on an sRGB axis. The hatched areas outside the dashed lines are beyond the safe range, from coal (linear 0.04, sRGB 56) up to sRGB 240. Drag the handle to read an sRGB value and its linear equivalent.
+Figure&nbsp;4.7: Albedo of common non-metal surfaces on an sRGB axis. The hatched areas outside the dashed lines are beyond the safe range, from coal (linear 0.04, sRGB 56) up to sRGB 240. Drag the handle to read an sRGB value and its linear equivalent.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="measuring-albedo" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="measuring-albedo"><span class="header-section-number">4.2.2</span> Measuring albedo</h3>
+<p><strong>Luminance</strong> is used to find the albedo value, it weights the channels by how much each one contributes to perceived brightness.</p>
+<p>Luminance Y of an image is calculated by applying a weighted formula to the linear RGB values of each pixel to match human perception, heavily favoring green:</p>
+<p><span class="math display">
+Y = (0.2126 * linearR + 0.7152 * linearG + 0.0722 * linearB)
+</span></p>
+<p>The formula is a dot product. Desaturation node with default parameters gives exactly the same result:</p>
+<div id="fig-desaturation-node" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-desaturation-node-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../images/base-color/desaturation-node.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4.8: Alt text"><img src="../../images/base-color/desaturation-node.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-desaturation-node-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.8: Alt text
+</figcaption>
+</figure>
+</div>
+<p>Which means all these options would give the same result:</p>
+<div id="fig-luminance-nodes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-luminance-nodes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../images/base-color/luminance-nodes.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4.9: How to calculate luminance"><img src="../../images/base-color/luminance-nodes.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-luminance-nodes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.9: How to calculate luminance
 </figcaption>
 </figure>
 </div>
@@ -622,17 +632,18 @@ Figure&nbsp;4.8: Albedo of common non-metal surfaces on an sRGB axis. The hatche
 <section id="from-base-color-to-the-light-you-see" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="from-base-color-to-the-light-you-see"><span class="header-section-number">4.3</span> From Base Color to the light you see</h2>
 <p>Each color channel loses light separately, so bounced light becomes more saturated with every bounce.</p>
-<p>What you get at the end is an amount of light, in linear numbers. Before it reaches your screen it is multiplied by the exposure, passed through the tone mapper and converted back to sRGB.</p>
-<div id="fig-bounce-grid" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-color-bleed-ray-path" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-bounce-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../images/base-color/bounce-grid.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4.9: Alt text"><img src="../../images/base-color/bounce-grid.png" class="img-fluid figure-img"></a>
+<div aria-describedby="fig-color-bleed-ray-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe src="../../widgets/color-bleed-ray-path.html" title="Color bleed: one light path, bounce by bounce" width="100%" height="400" style="border:0" loading="lazy">
+</iframe>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bounce-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.9: Alt text
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-color-bleed-ray-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.10: Color bleed in bounce lighting. White light bounces five times between a colored wall and a white floor. Each hit multiplies the light by the surface albedo, so the light gets darker and takes on more of the wall color.
 </figcaption>
 </figure>
 </div>
+<p>What you get at the end is an amount of light, in linear numbers. Before it reaches your screen it is multiplied by the exposure, passed through the tone mapper and converted back to sRGB.</p>
 
 
 </section>
