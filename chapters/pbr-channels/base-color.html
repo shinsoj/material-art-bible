@@ -440,7 +440,7 @@ window.Quarto = {
   <li><a href="#albedo-and-pbr" id="toc-albedo-and-pbr" class="nav-link" data-scroll-target="#albedo-and-pbr"><span class="header-section-number">4.2</span> Albedo and PBR</a>
   <ul class="collapse">
   <li><a href="#albedo-range" id="toc-albedo-range" class="nav-link" data-scroll-target="#albedo-range"><span class="header-section-number">4.2.1</span> Albedo range</a></li>
-  <li><a href="#measuring-albedo" id="toc-measuring-albedo" class="nav-link" data-scroll-target="#measuring-albedo"><span class="header-section-number">4.2.2</span> Measuring albedo</a></li>
+  <li><a href="#validating-albedo" id="toc-validating-albedo" class="nav-link" data-scroll-target="#validating-albedo"><span class="header-section-number">4.2.2</span> Validating albedo</a></li>
   </ul></li>
   <li><a href="#from-base-color-to-the-light-you-see" id="toc-from-base-color-to-the-light-you-see" class="nav-link" data-scroll-target="#from-base-color-to-the-light-you-see"><span class="header-section-number">4.3</span> From Base Color to the light you see</a></li>
   </ul>
@@ -553,6 +553,23 @@ Figure&nbsp;4.4: Exact sRGB to linear conversion compared with the gamma 2.2 sho
 </section>
 <section id="albedo-and-pbr" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="albedo-and-pbr"><span class="header-section-number">4.2</span> Albedo and PBR</h2>
+<p>Correct Base Color is important for correct lighting.</p>
+<ul>
+<li><strong>Albedo that is too dark</strong> does not give a good global illumination. Very dark surfaces return almost no indirect light, it dies after one or two bounces, shadows go black, and the scene needs extra fill lights to look right.</li>
+<li><strong>Albedo that is too bright</strong> keeps too much light in the scene. Indirect light stays strong, contrast flattens, and highlights clip.</li>
+<li><strong>The effect is cumulative.</strong> One dark material barely matters. A whole environment of dark materials changes the lighting of everything in it.</li>
+</ul>
+<div id="fig-bounce-grid" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bounce-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../images/base-color/bounce-grid.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;4.5: Alt text"><img src="../../images/base-color/bounce-grid.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bounce-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.5: Alt text
+</figcaption>
+</figure>
+</div>
+<p>This is true whether the game is realistic or stylized. A stylized look built on believable albedo values gets better lighting for free, and the style comes from color and shape, not from breaking the light.</p>
 <section id="albedo-range" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="albedo-range"><span class="header-section-number">4.2.1</span> Albedo range</h3>
 <ul>
@@ -562,30 +579,14 @@ Figure&nbsp;4.4: Exact sRGB to linear conversion compared with the gamma 2.2 sho
 <div id="fig-albedo-tiers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-albedo-tiers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../images/base-color/albedo-tiers.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;4.5: The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30."><img src="../../images/base-color/albedo-tiers.png" class="img-fluid figure-img" alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."></a>
+<a href="../../images/base-color/albedo-tiers.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;4.6: The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30."><img src="../../images/base-color/albedo-tiers.png" class="img-fluid figure-img" alt="Three bars on an sRGB axis from 0 to 255 showing the safe range 56 to 240, the acceptable range 30 to 240, and the measured extremes 39 to 232."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-albedo-tiers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.5: The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.
+Figure&nbsp;4.6: The albedo tiers on an sRGB axis. The safe range is linear 0.04 to 0.87 (sRGB 56 to 240). Darker materials such as soot can go down to about sRGB 30.
 </figcaption>
 </figure>
 </div>
-<p>Summary:</p>
-<ul>
-<li><strong>Albedo that is too dark</strong> does not give a good global illumination. Very dark surfaces return almost no indirect light, it dies after one or two bounces, shadows go black, and the scene needs extra fill lights to look right.</li>
-<li><strong>Albedo that is too bright</strong> keeps too much light in the scene. Indirect light stays strong, contrast flattens, and highlights clip.</li>
-<li><strong>The effect is cumulative.</strong> One dark material barely matters. A whole environment of dark materials changes the lighting of everything in it.</li>
-</ul>
-<div id="fig-bounce-grid" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-bounce-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../images/base-color/bounce-grid.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;4.6: Alt text"><img src="../../images/base-color/bounce-grid.png" class="img-fluid figure-img"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bounce-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.6: Alt text
-</figcaption>
-</figure>
-</div>
-<p>This is true whether the game is realistic or stylized. A stylized look built on believable albedo values gets better lighting for free, and the style comes from color and shape, not from breaking the light.</p>
+<p>Below are some of the surfaces brightness for reference:</p>
 <div id="fig-albedo-range" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-albedo-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -598,8 +599,8 @@ Figure&nbsp;4.7: Albedo of common non-metal surfaces on an sRGB axis. The hatche
 </figure>
 </div>
 </section>
-<section id="measuring-albedo" class="level3" data-number="4.2.2">
-<h3 data-number="4.2.2" class="anchored" data-anchor-id="measuring-albedo"><span class="header-section-number">4.2.2</span> Measuring albedo</h3>
+<section id="validating-albedo" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="validating-albedo"><span class="header-section-number">4.2.2</span> Validating albedo</h3>
 <p><strong>Luminance</strong> is used to find the albedo value, it weights the channels by how much each one contributes to perceived brightness.</p>
 <p>Luminance Y of an image is calculated by applying a weighted formula to the linear RGB values of each pixel to match human perception, heavily favoring green:</p>
 <p><span class="math display">
