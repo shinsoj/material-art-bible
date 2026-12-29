@@ -103,7 +103,7 @@ Keep it subtle, because darkening both outputs strongly in the same crevices mak
 | **Zero** | The material loses its reflection entirely and looks unlit and painted on. | Set to 0 on diffuse surfaces such as fabric, dust, or concrete. | Never use 0 for a real material. Use high roughness. |
 | **Too high** (above about 0.65 on a non-metal) | Plastic-coated, shrink-wrapped, glowing edges. | Raised to get “more shine,” or carried over from an older specular-map workflow. | Back to 0.5. Lower roughness for shine and add roughness variation. |
 | **Fake metal** | Pale, hard reflections that are neither metal nor plastic. | Specular pushed to 1 to make something look metallic. | Use the Metallic input with a black and white mask. |
-| **Specular on metals** | No change at all. | Specular does nothing at Metallic 1. | Control a metal with base color and roughness. |
+| **Specular on metals** | No change at all. | Specular does nothing at Metallic 1. | Control a metal with base color and roughness. Having Specular parameter on metals is misleading even thogh harmless. |
 
 Sometimes Artists are reasoning the change of Specular in various ways. Some examples:
 
@@ -114,11 +114,14 @@ Sometimes Artists are reasoning the change of Specular in various ways. Some exa
 - “I want it shinier”
 - “It is wet”
 
-The more you hack, the more difficult and time consuming it gets to fix everything later, because more and more dependencies are created between each hacked solution, which start to fall apart as you try to fix one of them.
+The more you hack, the more difficult and time consuming it gets to fix everything later, because more and more dependencies are created between each fake solution, which start to fall apart as you try to fix one of them.
 
 Check the base color. Fix noisy highlights in the normal and roughness. Fix lighting, especially check the reflections with a chrome sphere.
 
-**Never work around a broken lighting by breaking materials.**
+::: {.callout-note}
+## Remember
+Never work around a broken lighting by breaking materials.
+:::
 
 ## Specular in Hair ️Shading model
 

@@ -12,7 +12,7 @@ Take a look at this painted metal, notice value variety and tiny marks of white 
 
 ![Painted metal. Laurent.Jamaire, CC0, via Wikimedia Commons](../../images/base-color/green-texture.jpg){#fig-painted-green-metal-texture}
 
-For base color to look believable it should represent the details characteristic for particular surface. For example knobs on wood planks, damage on old paint, revealing layers of repaint or primer, and surface under it (wood or metal).
+For base color to look believable it should represent the details characteristic for particular surface. For example knots on wood planks, damage on old paint, revealing layers of repaint or primer, and surface under it (wood or metal).
 
 ![Raw wooden floor. Texture: [Charlotte Baglioni, Poly Haven](https://polyhaven.com/a/raw_wooden_floor_01), CC0.](../../images/base-color/raw-wooden-floor-01.png){#fig-base-color-wooden-floor fig-alt="Worn wooden planks with dark knots and pale stains."}
 

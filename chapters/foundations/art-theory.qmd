@@ -20,7 +20,7 @@ Hue, saturation and value; color temperature; color harmony and schemes; simulta
 
 ![Color relationships](../../images/art-theory/color-schemes.png)
 
-**For materials:** base color is local color, the color of the surface itself without lighting, and it has to work in every lighting condition the game uses. Color theory is also what makes a set of materials feel like one palette instead of a pile of individually nice texturesthat don't work together.
+**For materials:** base color is local color, the color of the surface itself without lighting, and it has to work in every lighting condition the game uses. Color theory is also what makes a set of materials feel like one palette instead of a pile of individually nice textures that don't work together.
 
 **Practice:** take a screenshot from a game or film you admire and pick out its palette, five to seven colors. Then check which of your own materials would fit into that palette and which would break it.Try to reproduce the scene with palette you pick.
 
@@ -63,7 +63,6 @@ The vocabulary to talk about images: value, saturation, contrast, rhythm, focal 
 A few classic books cover most of this:
 
 - *Color and Light*, James Gurney: the most directly useful for material artists.
-- *Interaction of Color*, Josef Albers: how colors affect each other.
 - *Drawing on the Right Side of the Brain*, Betty Edwards: a good start for learning to observe.
 - *Framed Ink*, Marcos Mateu-Mestre: composition, in a way that translates well to games.
 
@@ -74,11 +73,10 @@ Later in my career I started noticing more and more examples when artists seem l
 
 But we seem to forget that **not the tools are doing the art, we are doing it.**
 
-<aside>
-
+::: {.callout-note}
+## Remember
 Not the tools are doing the art, we are doing it.
-
-</aside>
+:::
 
 Even though we’re all working in digital art and a lot of things are done automatically for us — **lack of understanding of art theory is visible in what you do.**
 

@@ -37,6 +37,7 @@ book:
         - chapters/surfaces/subsurface-scattering.qmd
     - part: "Part V: Characters"
       chapters:
+        - chapters/characters/skin.qmd
         - chapters/characters/hair-and-fur.qmd
     - part: "Part VI: Lighting and rendering"
       chapters:
@@ -54,7 +55,7 @@ book:
       - chapters/production/albedo-measurement.qmd
     - references.qmd
   appendices:
-    - appendices/recommended-reading.qmd
+    - appendices/recommended-resources.qmd
     - appendices/changelog.qmd
     - appendices/progress.qmd
 

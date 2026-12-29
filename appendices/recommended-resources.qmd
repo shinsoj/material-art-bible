@@ -1,3 +1,8 @@
+---
+aliases:
+  - recommended-reading.html
+---
+
 # Recommended Resources {#sec-recommended-reading .unnumbered}
 
 This appendix collects the books and conference talks that stand behind this book's topics. The books are for learning to *see* materials and to understand why they look the way they do. The talks are for learning how studios turned that understanding into shipping shaders.
@@ -128,6 +133,10 @@ This appendix collects the books and conference talks that stand behind this boo
 | [The Technical Art of The Last of Us Part II](https://advances.realtimerendering.com/s2020/index.html) | Brinck, Tang (Naughty Dog) | Advances in Real-Time Rendering, SIGGRAPH 2020 | Wetness, snow, uber-shader |
 | [Rendering the Hellscape of Doom Eternal](https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf) | Geffroy, Wang, Gneiting | Advances in Real-Time Rendering, SIGGRAPH 2020 | Performance, decals |
 | The Technology behind the Unreal Engine 4 Elemental Demo | Mittring | Advances in Real-Time Rendering, SIGGRAPH 2012 | Decals, Unreal materials |
+
+## Video channels {#sec-resources-video .unnumbered}
+
+- **[Ben Cloward](https://www.youtube.com/@BenCloward)** on YouTube. Shader and material tutorials for artists, built node by node in Unreal Engine's Material Editor and Unity's Shader Graph side by side. The videos start from the basics (shader math, texture maps) and build up to advanced materials and terrain and landscape shaders, with each node explained as it is used. Ben has been making shaders since 2003, worked at BioWare on titles such as *Star Wars: The Old Republic* and *Anthem*, and has spoken at SIGGRAPH and GDC. The *Shader Graph Basics* series is a good place to start.
 
 # Blogs
 

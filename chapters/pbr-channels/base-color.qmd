@@ -105,7 +105,7 @@ Below are some of the surfaces brightness for reference:
 ::: {#fig-albedo-range}
 <iframe src="../../widgets/albedo-range-explorer-vertical.html" title="Albedo of common surfaces against the safe range" width="100%" height="1070" style="border:0" loading="lazy"></iframe>
 
-Albedo of common non-metal surfaces on an sRGB axis. The hatched areas outside the dashed lines are beyond the safe range, from coal (linear 0.04, sRGB 56) up to sRGB 240. Drag the handle to read an sRGB value and its linear equivalent.
+Albedo of common non-metal surfaces on an sRGB axis. From coal (linear 0.04, sRGB 56) up to sRGB 240. Drag the handle to read an sRGB value and its linear equivalent.
 :::
 :::
 
