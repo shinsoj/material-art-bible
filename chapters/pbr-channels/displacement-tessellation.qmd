@@ -1,0 +1,50 @@
+# Displacement and tessellation {#sec-displacement-tessellation}
+
+Displacement adds the detail normals can't give - it moves the surface itself. It is also one of the easiest ways to spend a large part of your frame on something the player doesn't notice.
+
+- **Tessellation** splits triangles into smaller ones. On its own it changes nothing you can see: a flat wall made of a million triangles is still a flat wall.
+- **Displacement** moves points of the surface along its normal, by an amount read from a height map. Without enough points to move, it has nothing to work with.
+
+## Two ways to do it in Unreal
+
+Both work only on Nanite meshes, and Epic labels both as experimental [D1]. The old tessellation settings of Unreal Engine 4 are gone from the material.
+
+|  | Static displacement | Nanite tessellation |
+| --- | --- | --- |
+| Where you set it up | Static Mesh Editor, Nanite Settings | The material |
+| When it happens | Once, when the mesh is built | Every frame, on the GPU |
+| Can it animate or react? | No | Yes, it is part of the material graph |
+| What it costs | Build time and mesh data; it renders like any other Nanite mesh | GPU time every frame |
+| One material on many meshes | Each mesh has its own maps | Yes, the material carries the displacement |
+| Best for | Unique props, statues, hero walls | Tiling ground and walls, landscape, snow and mud that change |
+
+::: {.callout-warning}
+## Rule
+If it never changes and belongs to one mesh, bake it.
+:::
+
+## Displacement Fade
+
+Without a fade, the engine keeps splitting triangles all the way to the horizon. Displacement Fade has two values, and both are measured in pixels on the screen, not in meters:
+
+- **Start Fade Size**, 4 by default. When the largest offset is smaller than this on screen, the displacement starts to flatten.
+- **End Fade Size**, 1 by default. When it is smaller than this, displacement is off, and the mesh goes back to the normal Nanite path.
+
+|  | Default |  |
+| --- | --- | --- |
+| Start Fade Size | 4 | When the largest offset is smaller than this on screen, the displacement starts to flatten. |
+| End Fade Size | 1 | When it is smaller than this, displacement is off, and the mesh goes back to the normal Nanite path. |
+
+Pixels are hard to picture, so here is what the defaults mean as a distance:
+
+| Magnitude | Center | Largest offset | Fade starts (4 px) | Displacement is off (1 px) |
+| --- | --- | --- | --- | --- |
+| 2 | 0.5 | 1 cm | 2.4 m | 9.6 m |
+| 4 | 0.5 | 2 cm | 4.8 m | 19.2 m |
+| 4 | 0 | 4 cm | 9.6 m | 38.4 m |
+| 10 | 0.5 | 5 cm | 12 m | 48 m |
+| 20 | 0.5 | 10 cm | 24 m | 96 m |
+
+*Computed for a rendered image of 1920 × 1080 and a 90° horizontal field of view. Double the distances for 3840 × 2160.*
+
+Every doubling of Magnitude doubles the distance at which you pay for it. And going from Center 0.5 to 0 costs as much as doubling the Magnitude.

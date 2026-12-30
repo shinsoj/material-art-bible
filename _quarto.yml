@@ -26,6 +26,7 @@ book:
         - chapters/pbr-channels/specular.qmd
         - chapters/pbr-channels/metallic.qmd
         - chapters/pbr-channels/normal.qmd
+        - chapters/pbr-channels/displacement-tessellation.qmd
     - part: "Part III: Building materials"
       chapters:
         - chapters/foundations/texture.qmd

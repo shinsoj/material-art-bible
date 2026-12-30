@@ -1,2 +1,2 @@
-# Ambient Occlusion and Cavity
+# Ambient Occlusion and Cavity {#sec-ambient-occlusion-cavity}
 
