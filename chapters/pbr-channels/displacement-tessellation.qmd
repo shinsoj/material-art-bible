@@ -2,8 +2,8 @@
 
 Displacement adds the detail normals can't give - it moves the surface itself. It is also one of the easiest ways to spend a large part of your frame on something the player doesn't notice.
 
-- **Tessellation** splits triangles into smaller ones. On its own it changes nothing you can see: a flat wall made of a million triangles is still a flat wall.
-- **Displacement** moves points of the surface along its normal, by an amount read from a height map. Without enough points to move, it has nothing to work with.
+- **Tessellation** increases mesh density by splitting triangles into smaller ones. Does not change the shape: a flat wall made of a million triangles is still a flat wall.
+- **Displacement** moves points of the surface, modifying the actual geometry. 
 
 ## Two ways to do it in Unreal
 
@@ -22,6 +22,24 @@ Both work only on Nanite meshes, and Epic labels both as experimental [D1]. The 
 ## Rule
 If it never changes and belongs to one mesh, bake it.
 :::
+
+## Magnitude and Center
+
+These two numbers decide almost everything: how the surface looks, how much it costs and where it fades out.
+
+$$
+\text{offset} = (\text{height} - \text{Center}) \times \text{Magnitude}
+$$
+
+**Magnitude** is the full distance from the lowest to the highest point. **Center** is the height value that stays where the mesh is.
+
+| Height value | Magnitude 4, Center 0.5 | Magnitude 4, Center 0 | Magnitude 4, Center 1 |
+| --- | --- | --- | --- |
+| 0 (black) | 2 cm in | 0 | 4 cm in |
+| 0.5 | 0 | 2 cm out | 2 cm in |
+| 1 (white) | 2 cm out | 4 cm out | 0 |
+
+0.5 moves the surface in and out equally. It is a safe default. When displacement fades out in the distance, the surface returns to the original mesh. If Center matches the average height, the surface sinks and rises around the mesh and its overall position doesn't shift when it fades.
 
 ## Displacement Fade
 
