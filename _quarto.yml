@@ -9,6 +9,7 @@ book:
   subtitle: "Material art in Unreal Engine"
   author: "Irina (Shinsoj) Katnikova"
   date: last-modified
+  favicon: customization/favicon.svg
   navbar:
     title: ""
     search: true
