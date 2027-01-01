@@ -239,113 +239,124 @@
     ]
   },
   {
-    "objectID": "chapters/pbr-channels/displacement-tessellation.html",
-    "href": "chapters/pbr-channels/displacement-tessellation.html",
-    "title": "8  Displacement and tessellation",
-    "section": "",
-    "text": "8.1 Two ways to do it in Unreal\nDisplacement adds the detail normals can’t give - it moves the surface itself. It is also one of the easiest ways to spend a large part of your frame on something the player doesn’t notice.\nBoth work only on Nanite meshes, and Epic labels both as experimental [D1]. The old tessellation settings of Unreal Engine 4 are gone from the material.",
-    "crumbs": [
-      "Part II: The PBR channels",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Displacement and tessellation</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/pbr-channels/displacement-tessellation.html#two-ways-to-do-it-in-unreal",
-    "href": "chapters/pbr-channels/displacement-tessellation.html#two-ways-to-do-it-in-unreal",
-    "title": "8  Displacement and tessellation",
-    "section": "",
-    "text": "Static displacement\nNanite tessellation\n\n\n\n\nWhere you set it up\nStatic Mesh Editor, Nanite Settings\nThe material\n\n\nWhen it happens\nOnce, when the mesh is built\nEvery frame, on the GPU\n\n\nCan it animate or react?\nNo\nYes, it is part of the material graph\n\n\nWhat it costs\nBuild time and mesh data; it renders like any other Nanite mesh\nGPU time every frame\n\n\nOne material on many meshes\nEach mesh has its own maps\nYes, the material carries the displacement\n\n\nBest for\nUnique props, statues, hero walls\nTiling ground and walls, landscape, snow and mud that change\n\n\n\n\n\n\n\n\n\nWarningRule\n\n\n\nIf it never changes and belongs to one mesh, bake it.",
-    "crumbs": [
-      "Part II: The PBR channels",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Displacement and tessellation</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/pbr-channels/displacement-tessellation.html#displacement-fade",
-    "href": "chapters/pbr-channels/displacement-tessellation.html#displacement-fade",
-    "title": "8  Displacement and tessellation",
-    "section": "8.2 Displacement Fade",
-    "text": "8.2 Displacement Fade\nWithout a fade, the engine keeps splitting triangles all the way to the horizon. Displacement Fade has two values, and both are measured in pixels on the screen, not in meters:\n\nStart Fade Size, 4 by default. When the largest offset is smaller than this on screen, the displacement starts to flatten.\nEnd Fade Size, 1 by default. When it is smaller than this, displacement is off, and the mesh goes back to the normal Nanite path.\n\n\n\n\n\n\n\n\n\n\nDefault\n\n\n\n\n\nStart Fade Size\n4\nWhen the largest offset is smaller than this on screen, the displacement starts to flatten.\n\n\nEnd Fade Size\n1\nWhen it is smaller than this, displacement is off, and the mesh goes back to the normal Nanite path.\n\n\n\nPixels are hard to picture, so here is what the defaults mean as a distance:\n\n\n\n\n\n\n\n\n\n\nMagnitude\nCenter\nLargest offset\nFade starts (4 px)\nDisplacement is off (1 px)\n\n\n\n\n2\n0.5\n1 cm\n2.4 m\n9.6 m\n\n\n4\n0.5\n2 cm\n4.8 m\n19.2 m\n\n\n4\n0\n4 cm\n9.6 m\n38.4 m\n\n\n10\n0.5\n5 cm\n12 m\n48 m\n\n\n20\n0.5\n10 cm\n24 m\n96 m\n\n\n\nComputed for a rendered image of 1920 × 1080 and a 90° horizontal field of view. Double the distances for 3840 × 2160.\nEvery doubling of Magnitude doubles the distance at which you pay for it. And going from Center 0.5 to 0 costs as much as doubling the Magnitude.",
-    "crumbs": [
-      "Part II: The PBR channels",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Displacement and tessellation</span>"
-    ]
-  },
-  {
     "objectID": "chapters/foundations/texture.html",
     "href": "chapters/foundations/texture.html",
-    "title": "9  Textures",
+    "title": "8  Textures",
     "section": "",
-    "text": "9.1 What is a texture\nTextures define the surface details, colors, style,\nA texture represents what the surface is made of, so the renderer can work out the light and reflections. Texture defines how surface feels - is it rough or glossy, dry or wet. Good textures make surfaces believable, while bad ones make them looks fake and generic.\nShadows, ambient occlusion, and highlights that are baked into base color are lighting stored in the wrong place: the engine will add its own shadows and reflections on top, and the surface ends up lit twice. The chapter on albedo covers how to measure whether a base color texture is clean.",
+    "text": "8.1 What is a texture\nTextures define the surface details, colors, style,\nA texture represents what the surface is made of, so the renderer can work out the light and reflections. Texture defines how surface feels - is it rough or glossy, dry or wet. Good textures make surfaces believable, while bad ones make them looks fake and generic.\nShadows, ambient occlusion, and highlights that are baked into base color are lighting stored in the wrong place: the engine will add its own shadows and reflections on top, and the surface ends up lit twice. The chapter on albedo covers how to measure whether a base color texture is clean.",
     "crumbs": [
       "Part III: Building materials",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Textures</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Textures</span>"
     ]
   },
   {
     "objectID": "chapters/foundations/texture.html#what-is-a-texture",
     "href": "chapters/foundations/texture.html#what-is-a-texture",
-    "title": "9  Textures",
+    "title": "8  Textures",
     "section": "",
-    "text": "Map\nW\n\n\n\n\nBase color\nWhat color does this surface scatter diffusely (or, for a metal, reflect)?\n\n\nRoughness\nHow spread out is the reflection?\n\n\nMetallic\nIs this point metal or not?\n\n\nNormal\nWhich way does the small-scale surface face?\n\n\nAmbient occlusion\nHow hidden is this point from ambient light?\n\n\nMask\nWhich layer, or which part of an effect, applies here?\n\n\n\n\n9.1.1 Texture and scale\nA texture size such as 2048 by 2048 means nothing until you say how large the surface is. The useful number is texels per meter, called texel density:\n\n\\text{texel density} = \\frac{\\text{texels across}}{\\text{meters across}}\n\nThe same 2048 texel texture across a 2 meter door gives 1024 texels per meter, about one texel per millimeter. Stretched across a 20 meter wall it gives 102.4 texels per meter, about one texel per centimeter. Same file, same compression, very different sharpness. The Texel Density chapter covers how to choose and enforce a number. For this chapter the point is that every texture carries an unspoken claim about size, and a good texture matches the size of the object it is on.\nScale also tells you which tool should carry which detail. As a guideline, large forms belong in the mesh, medium relief belongs in the normal map, and the finest variation belongs in roughness and base color.\n\nHow far is the gameplay camera?\nAre there any closeups?\nAre there cinematics that require higher quality of the materials?\n\nThe same wall is seen from one meter and from fifty. At fifty meters, many texels fall inside one screen pixel, so the pixel can only show their average. Fine contrast that looked rich up close fades into a flat tone at a distance. That means you should not only focus on the finest details visible only when you’re staring at it up close, but also on larger shapes that woiuld give a good detail on the distance, rather than noise.\nIf you’re working on a project with a very distant camera, then spending time on microdetail is a waste of time, and you should focus of larger detail of the scene.\nIf you’re working on a project with a lot of closeups, you should consider having a transition between micto and macro details in materials to support different distances of camera.\n\n\n9.1.2 Tiling or unique\nA tiling texture repeats across a surface and gets its variety from the material. A unique texture is painted or baked for one object. Tiling saves memory and keeps density high. Unique textures give control over every area and cost memory in proportion to their size. Real projects use both, and the tiling and breakup chapter is where the working methods live.",
+    "text": "Map\nW\n\n\n\n\nBase color\nWhat color does this surface scatter diffusely (or, for a metal, reflect)?\n\n\nRoughness\nHow spread out is the reflection?\n\n\nMetallic\nIs this point metal or not?\n\n\nNormal\nWhich way does the small-scale surface face?\n\n\nAmbient occlusion\nHow hidden is this point from ambient light?\n\n\nMask\nWhich layer, or which part of an effect, applies here?\n\n\n\n\n8.1.1 Texture and scale\nA texture size such as 2048 by 2048 means nothing until you say how large the surface is. The useful number is texels per meter, called texel density:\n\n\\text{texel density} = \\frac{\\text{texels across}}{\\text{meters across}}\n\nThe same 2048 texel texture across a 2 meter door gives 1024 texels per meter, about one texel per millimeter. Stretched across a 20 meter wall it gives 102.4 texels per meter, about one texel per centimeter. Same file, same compression, very different sharpness. The Texel Density chapter covers how to choose and enforce a number. For this chapter the point is that every texture carries an unspoken claim about size, and a good texture matches the size of the object it is on.\nScale also tells you which tool should carry which detail. As a guideline, large forms belong in the mesh, medium relief belongs in the normal map, and the finest variation belongs in roughness and base color.\n\nHow far is the gameplay camera?\nAre there any closeups?\nAre there cinematics that require higher quality of the materials?\n\nThe same wall is seen from one meter and from fifty. At fifty meters, many texels fall inside one screen pixel, so the pixel can only show their average. Fine contrast that looked rich up close fades into a flat tone at a distance. That means you should not only focus on the finest details visible only when you’re staring at it up close, but also on larger shapes that woiuld give a good detail on the distance, rather than noise.\nIf you’re working on a project with a very distant camera, then spending time on microdetail is a waste of time, and you should focus of larger detail of the scene.\nIf you’re working on a project with a lot of closeups, you should consider having a transition between micto and macro details in materials to support different distances of camera.\n\n\n8.1.2 Tiling or unique\nA tiling texture repeats across a surface and gets its variety from the material. A unique texture is painted or baked for one object. Tiling saves memory and keeps density high. Unique textures give control over every area and cost memory in proportion to their size. Real projects use both, and the tiling and breakup chapter is where the working methods live.",
     "crumbs": [
       "Part III: Building materials",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Textures</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Textures</span>"
     ]
   },
   {
     "objectID": "chapters/building-materials/decals.html",
     "href": "chapters/building-materials/decals.html",
-    "title": "10  Decals",
+    "title": "9  Decals",
     "section": "",
-    "text": "10.0.1 Material nodes for decals\nThere are four ways to get a decal:\nThey share one material domain and differ in where they write [1], [2].",
+    "text": "9.0.1 Material nodes for decals\nThere are four ways to get a decal:\nThey share one material domain and differ in where they write [1], [2].",
     "crumbs": [
       "Part III: Building materials",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Decals</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Decals</span>"
     ]
   },
   {
     "objectID": "chapters/building-materials/decals.html#dbuffer-decals",
     "href": "chapters/building-materials/decals.html#dbuffer-decals",
-    "title": "10  Decals",
-    "section": "10.1 DBuffer decals",
-    "text": "10.1 DBuffer decals\nInstead of changing the GBuffer after the base pass, DBuffer decals are drawn into three small buffers before the base pass. The base pass then applies them while it shades each opaque object, so the decal is part of the object’s material for lighting, which gives more consistent results with baked lighting.\n\n\n\n\n\n\n\nBuffer\nContents\n\n\n\n\nDBuffer A\nBase Color, RGB premultiplied by alpha, A = one minus alpha\n\n\nDBuffer B\nWorld Normal, same convention\n\n\nDBuffer C\nR Roughness, G Metallic, B Specular, all premultiplied, A = one minus alpha\n\n\n\n\n10.1.1 Turning it on\nThe CVar is r.DBuffer (and r.Mobile.DBuffer for mobile). DBuffer decals are on by default in UE5 projects.\n; DefaultEngine.ini\n[/Script/Engine.RendererSettings]\nr.DBuffer=True\nIn the receiving material you can set the decal response under Material &gt; Advanced. It decides which DBuffer channels that material accepts. It is only editable for Surface-domain materials and only when DBuffer is on. Default: Color Normal Roughness.\n\n\n\nDecal response setting in a material\n\n\nSet each material to only the channels it needs; every channel adds shader instructions.",
+    "title": "9  Decals",
+    "section": "9.1 DBuffer decals",
+    "text": "9.1 DBuffer decals\nInstead of changing the GBuffer after the base pass, DBuffer decals are drawn into three small buffers before the base pass. The base pass then applies them while it shades each opaque object, so the decal is part of the object’s material for lighting, which gives more consistent results with baked lighting.\n\n\n\n\n\n\n\nBuffer\nContents\n\n\n\n\nDBuffer A\nBase Color, RGB premultiplied by alpha, A = one minus alpha\n\n\nDBuffer B\nWorld Normal, same convention\n\n\nDBuffer C\nR Roughness, G Metallic, B Specular, all premultiplied, A = one minus alpha\n\n\n\n\n9.1.1 Turning it on\nThe CVar is r.DBuffer (and r.Mobile.DBuffer for mobile). DBuffer decals are on by default in UE5 projects.\n; DefaultEngine.ini\n[/Script/Engine.RendererSettings]\nr.DBuffer=True\nIn the receiving material you can set the decal response under Material &gt; Advanced. It decides which DBuffer channels that material accepts. It is only editable for Surface-domain materials and only when DBuffer is on. Default: Color Normal Roughness.\n\n\n\nDecal response setting in a material\n\n\nSet each material to only the channels it needs; every channel adds shader instructions.",
     "crumbs": [
       "Part III: Building materials",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Decals</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Decals</span>"
     ]
   },
   {
     "objectID": "chapters/building-materials/decals.html#mesh-decals",
     "href": "chapters/building-materials/decals.html#mesh-decals",
-    "title": "10  Decals",
-    "section": "10.2 Mesh decals",
-    "text": "10.2 Mesh decals\nA mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Deferred Decal, applied to a static or skeletal mesh instead of a Decal Actor, with Translucent, AlphaComposite or Modulate blend.",
+    "title": "9  Decals",
+    "section": "9.2 Mesh decals",
+    "text": "9.2 Mesh decals\nA mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Deferred Decal, applied to a static or skeletal mesh instead of a Decal Actor, with Translucent, AlphaComposite or Modulate blend.",
     "crumbs": [
       "Part III: Building materials",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Decals</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Decals</span>"
     ]
   },
   {
     "objectID": "chapters/building-materials/decals.html#performance-and-quality",
     "href": "chapters/building-materials/decals.html#performance-and-quality",
-    "title": "10  Decals",
-    "section": "10.3 Performance and quality",
-    "text": "10.3 Performance and quality\nThe cost comes from shader complexity and screen pixels covered by the box.\nThat means you should avoid overscaling the decals, box should not cover too large areas. You also should keep amount of decals in view in limits.\nDecal Derivative has high shader cost: Use Decal Derivative sparingly—it has a significant performance impact and should only be applied to decals that actually show 2x2 block artifacts.\n\n10.3.1 The screen-size fade\nSmall, distant decals fade out and are skipped. You can set fade size per decal and r.Decal.FadeScreenSizeMult (default 1) scales it globally.\nCurrentScreenSize = (Radius / Distance) * r.Decal.FadeScreenSizeMult, where Radius is the largest axis scale of the decal’s transform including Decal Size and Distance is the view origin to the decal’s origin. The fade coefficient is FadeScreenSize * FOVFactor, with FOVFactor = (2 / ViewToClip[0][0]) / ViewWidth * 600, so it grows with field of view and shrinks with resolution. Alpha = (CurrentScreenSize - Coeff) / (Coeff * 0.5), clamped 0-1. So a decal is fully visible at 1.5 times the coefficient, fades to 0 at the coefficient, and is skipped at 0.",
+    "title": "9  Decals",
+    "section": "9.3 Performance and quality",
+    "text": "9.3 Performance and quality\nThe cost comes from shader complexity and screen pixels covered by the box.\nThat means you should avoid overscaling the decals, box should not cover too large areas. You also should keep amount of decals in view in limits.\nDecal Derivative has high shader cost: Use Decal Derivative sparingly—it has a significant performance impact and should only be applied to decals that actually show 2x2 block artifacts.\n\n9.3.1 The screen-size fade\nSmall, distant decals fade out and are skipped. You can set fade size per decal and r.Decal.FadeScreenSizeMult (default 1) scales it globally.\nCurrentScreenSize = (Radius / Distance) * r.Decal.FadeScreenSizeMult, where Radius is the largest axis scale of the decal’s transform including Decal Size and Distance is the view origin to the decal’s origin. The fade coefficient is FadeScreenSize * FOVFactor, with FOVFactor = (2 / ViewToClip[0][0]) / ViewWidth * 600, so it grows with field of view and shrinks with resolution. Alpha = (CurrentScreenSize - Coeff) / (Coeff * 0.5), clamped 0-1. So a decal is fully visible at 1.5 times the coefficient, fades to 0 at the coefficient, and is skipped at 0.",
     "crumbs": [
       "Part III: Building materials",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Decals</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Decals</span>"
     ]
   },
   {
     "objectID": "chapters/building-materials/decals.html#common-problems-and-fixes",
     "href": "chapters/building-materials/decals.html#common-problems-and-fixes",
-    "title": "10  Decals",
-    "section": "10.4 Common problems and fixes",
-    "text": "10.4 Common problems and fixes\n\n\n\n\n\n\n\n\nSymptom\nLikely cause\nFix\n\n\n\n\nDecal shows the default grey or wrong material\nMaterial Domain is not Deferred Decal\nSet the domain.\n\n\nDecal does not appear on one object\nReceives Decals is off, or the object’s Decal Response is None\nEnable it, or set a Decal Response with the channels you need.\n\n\nTexture repeats at the box edge\nWrap sampler\nClamp, plus a transparent border.\n\n\nHard edge at the box depth\nOpacity is not tapered\nMake the box deeper than the relief.\n\n\nDecal disappears when you move away\nScreen-size fade\nLower Fade Screen Size.\n\n\nDecal paints through a wall\nBox is too deep\nReduce Decal Size X, or move the box.\n\n\nMetal under the decal turns into plastic\nDecal writes Metallic 0\nDo not write Metallic, or write the metal value.\n\n\nMesh decal flickers or cuts at distance\nDepth precision\nMake the box deeper if the side is too close to the surface. Push it out with a small negative World Position Offset.\n\n\n\n\n\n\n\n[1] Epic Games, “Decal materials in Unreal Engine.” Accessed: Dec. 12, 2026. [Online]. Available: https://dev.epicgames.com/documentation/en-us/unreal-engine/decal-materials-in-unreal-engine\n\n\n[2] Epic Games, “Using mesh decals in Unreal Engine.” Accessed: Dec. 12, 2026. [Online]. Available: https://dev.epicgames.com/documentation/en-us/unreal-engine/using-mesh-decals-in-unreal-engine",
+    "title": "9  Decals",
+    "section": "9.4 Common problems and fixes",
+    "text": "9.4 Common problems and fixes\n\n\n\n\n\n\n\n\nSymptom\nLikely cause\nFix\n\n\n\n\nDecal shows the default grey or wrong material\nMaterial Domain is not Deferred Decal\nSet the domain.\n\n\nDecal does not appear on one object\nReceives Decals is off, or the object’s Decal Response is None\nEnable it, or set a Decal Response with the channels you need.\n\n\nTexture repeats at the box edge\nWrap sampler\nClamp, plus a transparent border.\n\n\nHard edge at the box depth\nOpacity is not tapered\nMake the box deeper than the relief.\n\n\nDecal disappears when you move away\nScreen-size fade\nLower Fade Screen Size.\n\n\nDecal paints through a wall\nBox is too deep\nReduce Decal Size X, or move the box.\n\n\nMetal under the decal turns into plastic\nDecal writes Metallic 0\nDo not write Metallic, or write the metal value.\n\n\nMesh decal flickers or cuts at distance\nDepth precision\nMake the box deeper if the side is too close to the surface. Push it out with a small negative World Position Offset.\n\n\n\n\n\n\n\n[1] Epic Games, “Decal materials in Unreal Engine.” Accessed: Dec. 12, 2026. [Online]. Available: https://dev.epicgames.com/documentation/en-us/unreal-engine/decal-materials-in-unreal-engine\n\n\n[2] Epic Games, “Using mesh decals in Unreal Engine.” Accessed: Dec. 12, 2026. [Online]. Available: https://dev.epicgames.com/documentation/en-us/unreal-engine/using-mesh-decals-in-unreal-engine",
     "crumbs": [
       "Part III: Building materials",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Decals</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Decals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/building-materials/displacement-tessellation.html",
+    "href": "chapters/building-materials/displacement-tessellation.html",
+    "title": "10  Displacement and tessellation",
+    "section": "",
+    "text": "10.1 Two ways to do it in Unreal\nDisplacement adds the detail normals can’t give - it moves the surface itself. It is also one of the easiest ways to spend a large part of your frame on something the player doesn’t notice.\nBoth work only on Nanite meshes, and Epic labels both as experimental [D1]. The old tessellation settings of Unreal Engine 4 are gone from the material.",
+    "crumbs": [
+      "Part III: Building materials",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Displacement and tessellation</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/building-materials/displacement-tessellation.html#two-ways-to-do-it-in-unreal",
+    "href": "chapters/building-materials/displacement-tessellation.html#two-ways-to-do-it-in-unreal",
+    "title": "10  Displacement and tessellation",
+    "section": "",
+    "text": "Static displacement\nNanite tessellation\n\n\n\n\nWhere you set it up\nStatic Mesh Editor, Nanite Settings\nThe material\n\n\nWhen it happens\nOnce, when the mesh is built\nEvery frame, on the GPU\n\n\nCan it animate or react?\nNo\nYes, it is part of the material graph\n\n\nWhat it costs\nBuild time and mesh data; it renders like any other Nanite mesh\nGPU time every frame\n\n\nOne material on many meshes\nEach mesh has its own maps\nYes, the material carries the displacement\n\n\nBest for\nUnique props, statues, hero walls\nTiling ground and walls, landscape, snow and mud that change\n\n\n\n\n\n\n\n\n\nWarningRule\n\n\n\nIf it never changes and belongs to one mesh, bake it.",
+    "crumbs": [
+      "Part III: Building materials",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Displacement and tessellation</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/building-materials/displacement-tessellation.html#magnitude-and-center",
+    "href": "chapters/building-materials/displacement-tessellation.html#magnitude-and-center",
+    "title": "10  Displacement and tessellation",
+    "section": "10.2 Magnitude and Center",
+    "text": "10.2 Magnitude and Center\nThese two numbers decide almost everything: how the surface looks, how much it costs and where it fades out.\n\n\\text{offset} = (\\text{height} - \\text{Center}) \\times \\text{Magnitude}\n\nMagnitude is the full distance from the lowest to the highest point. Center is the height value that stays where the mesh is.\n\n\n\n\n\n\n\n\n\nHeight value\nMagnitude 4, Center 0.5\nMagnitude 4, Center 0\nMagnitude 4, Center 1\n\n\n\n\n0 (black)\n2 cm in\n0\n4 cm in\n\n\n0.5\n0\n2 cm out\n2 cm in\n\n\n1 (white)\n2 cm out\n4 cm out\n0\n\n\n\n0.5 moves the surface in and out equally. It is a safe default. When displacement fades out in the distance, the surface returns to the original mesh. If Center matches the average height, the surface sinks and rises around the mesh and its overall position doesn’t shift when it fades.",
+    "crumbs": [
+      "Part III: Building materials",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Displacement and tessellation</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/building-materials/displacement-tessellation.html#displacement-fade",
+    "href": "chapters/building-materials/displacement-tessellation.html#displacement-fade",
+    "title": "10  Displacement and tessellation",
+    "section": "10.3 Displacement Fade",
+    "text": "10.3 Displacement Fade\nWithout a fade, the engine keeps splitting triangles all the way to the horizon. Displacement Fade has two values, and both are measured in pixels on the screen, not in meters:\n\nStart Fade Size, 4 by default. When the largest offset is smaller than this on screen, the displacement starts to flatten.\nEnd Fade Size, 1 by default. When it is smaller than this, displacement is off, and the mesh goes back to the normal Nanite path.\n\n\n\n\n\n\n\n\n\n\nDefault\n\n\n\n\n\nStart Fade Size\n4\nWhen the largest offset is smaller than this on screen, the displacement starts to flatten.\n\n\nEnd Fade Size\n1\nWhen it is smaller than this, displacement is off, and the mesh goes back to the normal Nanite path.\n\n\n\nPixels are hard to picture, so here is what the defaults mean as a distance:\n\n\n\n\n\n\n\n\n\n\nMagnitude\nCenter\nLargest offset\nFade starts (4 px)\nDisplacement is off (1 px)\n\n\n\n\n2\n0.5\n1 cm\n2.4 m\n9.6 m\n\n\n4\n0.5\n2 cm\n4.8 m\n19.2 m\n\n\n4\n0\n4 cm\n9.6 m\n38.4 m\n\n\n10\n0.5\n5 cm\n12 m\n48 m\n\n\n20\n0.5\n10 cm\n24 m\n96 m\n\n\n\nComputed for a rendered image of 1920 × 1080 and a 90° horizontal field of view. Double the distances for 3840 × 2160.\nEvery doubling of Magnitude doubles the distance at which you pay for it. And going from Center 0.5 to 0 costs as much as doubling the Magnitude.",
+    "crumbs": [
+      "Part III: Building materials",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Displacement and tessellation</span>"
     ]
   },
   {

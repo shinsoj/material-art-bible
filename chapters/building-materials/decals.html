@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>10&nbsp; Decals – Material Art Bible</title>
+<title>9&nbsp; Decals – Material Art Bible</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -56,8 +56,9 @@ div.csl-indent {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../chapters/surfaces/wetness.html" rel="next">
+<link href="../../chapters/building-materials/displacement-tessellation.html" rel="next">
 <link href="../../chapters/foundations/texture.html" rel="prev">
+<link href="../../customization/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -68,7 +69,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f17cd317818031d342e29ff3e1a00095.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-4d634d16a0cbfa8e5240c0564e1848cd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -124,7 +125,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/foundations/texture.html">Part III: Building materials</a></li><li class="breadcrumb-item"><a href="../../chapters/building-materials/decals.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Decals</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/foundations/texture.html">Part III: Building materials</a></li><li class="breadcrumb-item"><a href="../../chapters/building-materials/decals.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Decals</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -198,12 +199,6 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Normal Map</span></span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../chapters/pbr-channels/displacement-tessellation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Displacement and tessellation</span></span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -215,13 +210,19 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/foundations/texture.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Textures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Textures</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/building-materials/decals.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Decals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Decals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/building-materials/displacement-tessellation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Displacement and tessellation</span></span></a>
   </div>
 </li>
       </ul>
@@ -386,26 +387,26 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#material-nodes-for-decals" id="toc-material-nodes-for-decals" class="nav-link active" data-scroll-target="#material-nodes-for-decals"><span class="header-section-number">10.0.1</span> Material nodes for decals</a></li>
-  <li><a href="#dbuffer-decals" id="toc-dbuffer-decals" class="nav-link" data-scroll-target="#dbuffer-decals"><span class="header-section-number">10.1</span> DBuffer decals</a>
+  <li><a href="#material-nodes-for-decals" id="toc-material-nodes-for-decals" class="nav-link active" data-scroll-target="#material-nodes-for-decals"><span class="header-section-number">9.0.1</span> Material nodes for decals</a></li>
+  <li><a href="#dbuffer-decals" id="toc-dbuffer-decals" class="nav-link" data-scroll-target="#dbuffer-decals"><span class="header-section-number">9.1</span> DBuffer decals</a>
   <ul class="collapse">
-  <li><a href="#turning-it-on" id="toc-turning-it-on" class="nav-link" data-scroll-target="#turning-it-on"><span class="header-section-number">10.1.1</span> Turning it on</a></li>
+  <li><a href="#turning-it-on" id="toc-turning-it-on" class="nav-link" data-scroll-target="#turning-it-on"><span class="header-section-number">9.1.1</span> Turning it on</a></li>
   </ul></li>
-  <li><a href="#mesh-decals" id="toc-mesh-decals" class="nav-link" data-scroll-target="#mesh-decals"><span class="header-section-number">10.2</span> Mesh decals</a></li>
-  <li><a href="#performance-and-quality" id="toc-performance-and-quality" class="nav-link" data-scroll-target="#performance-and-quality"><span class="header-section-number">10.3</span> Performance and quality</a>
+  <li><a href="#mesh-decals" id="toc-mesh-decals" class="nav-link" data-scroll-target="#mesh-decals"><span class="header-section-number">9.2</span> Mesh decals</a></li>
+  <li><a href="#performance-and-quality" id="toc-performance-and-quality" class="nav-link" data-scroll-target="#performance-and-quality"><span class="header-section-number">9.3</span> Performance and quality</a>
   <ul class="collapse">
-  <li><a href="#the-screen-size-fade" id="toc-the-screen-size-fade" class="nav-link" data-scroll-target="#the-screen-size-fade"><span class="header-section-number">10.3.1</span> The screen-size fade</a></li>
+  <li><a href="#the-screen-size-fade" id="toc-the-screen-size-fade" class="nav-link" data-scroll-target="#the-screen-size-fade"><span class="header-section-number">9.3.1</span> The screen-size fade</a></li>
   </ul></li>
-  <li><a href="#common-problems-and-fixes" id="toc-common-problems-and-fixes" class="nav-link" data-scroll-target="#common-problems-and-fixes"><span class="header-section-number">10.4</span> Common problems and fixes</a></li>
+  <li><a href="#common-problems-and-fixes" id="toc-common-problems-and-fixes" class="nav-link" data-scroll-target="#common-problems-and-fixes"><span class="header-section-number">9.4</span> Common problems and fixes</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/foundations/texture.html">Part III: Building materials</a></li><li class="breadcrumb-item"><a href="../../chapters/building-materials/decals.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Decals</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/foundations/texture.html">Part III: Building materials</a></li><li class="breadcrumb-item"><a href="../../chapters/building-materials/decals.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Decals</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-decals" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Decals</span></span></h1>
+<h1 class="title"><span id="sec-decals" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Decals</span></span></h1>
 </div>
 
 
@@ -430,8 +431,8 @@ div.csl-indent {
 <li>Substrate decal (the same projection, authored with Substrate).</li>
 </ul>
 <p>They share one material domain and differ in where they write <span class="citation" data-cites="epic-decal-materials epic-mesh-decals"><a href="../../references.html#ref-epic-decal-materials" role="doc-biblioref">[1]</a>, <a href="../../references.html#ref-epic-mesh-decals" role="doc-biblioref">[2]</a></span>.</p>
-<section id="material-nodes-for-decals" class="level3" data-number="10.0.1">
-<h3 data-number="10.0.1" class="anchored" data-anchor-id="material-nodes-for-decals"><span class="header-section-number">10.0.1</span> Material nodes for decals</h3>
+<section id="material-nodes-for-decals" class="level3" data-number="9.0.1">
+<h3 data-number="9.0.1" class="anchored" data-anchor-id="material-nodes-for-decals"><span class="header-section-number">9.0.1</span> Material nodes for decals</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -474,8 +475,8 @@ div.csl-indent {
 </tbody>
 </table>
 </section>
-<section id="dbuffer-decals" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="dbuffer-decals"><span class="header-section-number">10.1</span> DBuffer decals</h2>
+<section id="dbuffer-decals" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="dbuffer-decals"><span class="header-section-number">9.1</span> DBuffer decals</h2>
 <p>Instead of changing the GBuffer after the base pass, DBuffer decals are drawn into three small buffers before the base pass. The base pass then applies them while it shades each opaque object, so the decal is part of the object’s material for lighting, which gives more consistent results with baked lighting.</p>
 <table class="caption-top table">
 <colgroup>
@@ -503,8 +504,8 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
-<section id="turning-it-on" class="level3" data-number="10.1.1">
-<h3 data-number="10.1.1" class="anchored" data-anchor-id="turning-it-on"><span class="header-section-number">10.1.1</span> Turning it on</h3>
+<section id="turning-it-on" class="level3" data-number="9.1.1">
+<h3 data-number="9.1.1" class="anchored" data-anchor-id="turning-it-on"><span class="header-section-number">9.1.1</span> Turning it on</h3>
 <p>The CVar is <code>r.DBuffer</code> (and <code>r.Mobile.DBuffer</code> for mobile). DBuffer decals are on by default in UE5 projects.</p>
 <pre><code>; DefaultEngine.ini
 [/Script/Engine.RendererSettings]
@@ -519,23 +520,23 @@ r.DBuffer=True</code></pre>
 <p>Set each material to only the channels it needs; every channel adds shader instructions.</p>
 </section>
 </section>
-<section id="mesh-decals" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="mesh-decals"><span class="header-section-number">10.2</span> Mesh decals</h2>
+<section id="mesh-decals" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="mesh-decals"><span class="header-section-number">9.2</span> Mesh decals</h2>
 <p>A mesh decal is a mesh whose material is set up as a decal. It can wrap a curved surface, use custom UVs and soft geometric edges that a mask cannot give. Material domain Deferred Decal, applied to a static or skeletal mesh instead of a Decal Actor, with Translucent, AlphaComposite or Modulate blend.</p>
 </section>
-<section id="performance-and-quality" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="performance-and-quality"><span class="header-section-number">10.3</span> Performance and quality</h2>
+<section id="performance-and-quality" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="performance-and-quality"><span class="header-section-number">9.3</span> Performance and quality</h2>
 <p>The cost comes from shader complexity and screen pixels covered by the box.</p>
 <p>That means you should avoid overscaling the decals, box should not cover too large areas. You also should keep amount of decals in view in limits.</p>
 <p>Decal Derivative has high shader cost: Use Decal Derivative sparingly—it has a significant performance impact and should only be applied to decals that actually show 2x2 block artifacts.</p>
-<section id="the-screen-size-fade" class="level3" data-number="10.3.1">
-<h3 data-number="10.3.1" class="anchored" data-anchor-id="the-screen-size-fade"><span class="header-section-number">10.3.1</span> The screen-size fade</h3>
+<section id="the-screen-size-fade" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="the-screen-size-fade"><span class="header-section-number">9.3.1</span> The screen-size fade</h3>
 <p>Small, distant decals fade out and are skipped. You can set fade size per decal and <code>r.Decal.FadeScreenSizeMult</code> (default 1) scales it globally.</p>
 <p><code>CurrentScreenSize = (Radius / Distance) * r.Decal.FadeScreenSizeMult</code>, where Radius is the largest axis scale of the decal’s transform including Decal Size and Distance is the view origin to the decal’s origin. The fade coefficient is <code>FadeScreenSize * FOVFactor</code>, with <code>FOVFactor = (2 / ViewToClip[0][0]) / ViewWidth * 600</code>, so it grows with field of view and shrinks with resolution. <code>Alpha = (CurrentScreenSize - Coeff) / (Coeff * 0.5)</code>, clamped 0-1. So a decal is fully visible at 1.5 times the coefficient, fades to 0 at the coefficient, and is skipped at 0.</p>
 </section>
 </section>
-<section id="common-problems-and-fixes" class="level2" data-number="10.4">
-<h2 data-number="10.4" class="anchored" data-anchor-id="common-problems-and-fixes"><span class="header-section-number">10.4</span> Common problems and fixes</h2>
+<section id="common-problems-and-fixes" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="common-problems-and-fixes"><span class="header-section-number">9.4</span> Common problems and fixes</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1124,12 +1125,12 @@ r.DBuffer=True</code></pre>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../../chapters/foundations/texture.html" class="pagination-link" aria-label="Textures">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Textures</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Textures</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../chapters/surfaces/wetness.html" class="pagination-link" aria-label="Wetness">
-        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Wetness</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../chapters/building-materials/displacement-tessellation.html" class="pagination-link" aria-label="Displacement and tessellation">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Displacement and tessellation</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
